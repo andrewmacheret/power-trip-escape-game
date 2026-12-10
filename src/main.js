@@ -1,5 +1,5 @@
 import chapter from './chapter1.json';
-import { checkAnswer, footprints, plates, singers, goatMarkers, makeRoomCode, cleanRoomCode } from './lib.js';
+import { checkAnswer, footprints, plates, singers, goatMarkers, phoneNumber, signCell, makeRoomCode, cleanRoomCode } from './lib.js';
 import * as audio from './audio.js';
 import { loadState, saveState, clearState, freshState } from './state.js';
 import {
@@ -24,11 +24,12 @@ const puzzles = new Map(chapter.puzzles.map((p) => [p.id, p]));
 const allFootprints = footprints(chapter);
 const allPlates = plates(chapter);
 const allSingers = singers(chapter);
+const allNumbers = chapter.scenes.flatMap((s) => s.hotspots.filter((h) => h.type === 'number'));
 const RING_COUNT = chapter.phone.radii.length;
 
 let state = loadState(chapter);
 if (!scenes.has(state.scene)) state.scene = chapter.start;
-audio.setMuted(state.muted);
+audio.setMusic(state.music !== false);
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -60,6 +61,12 @@ function esc(text) {
 
 function el(tag, className = '', html = '') {
   const node = document.createElement(tag);
+  if (tag === 'video') {
+    // let Mom's videos be heard over the music
+    node.addEventListener('play', () => audio.holdMusic(true));
+    node.addEventListener('pause', () => audio.holdMusic(false));
+    node.addEventListener('ended', () => audio.holdMusic(false));
+  }
   if (className) node.className = className;
   if (html) node.innerHTML = html;
   return node;
@@ -92,7 +99,7 @@ function summary() {
     name: state.name || 'Someone',
     area: chapter.areas[s.area],
     solved: { ...state.solved },
-    counts: { p1: foundCount(allFootprints), p2: foundCount(allSingers), p3: foundCount(allPlates) },
+    counts: { p1: foundCount(allFootprints), p2: foundCount(allSingers), p3: foundCount(allPlates), p4: foundCount(allNumbers) },
     ended: !!state.ended
   };
 }
@@ -226,7 +233,8 @@ function hitRect(s, h) {
     x: pct(h.x, s.w),
     y: pct(h.y, s.h),
     width: pct(h.w, s.w),
-    height: pct(h.h, s.h)
+    height: pct(h.h, s.h),
+    rx: s.w * 0.008
   });
 }
 
@@ -240,7 +248,7 @@ function renderHotspot(s, h) {
     g = svgEl(
       'g',
       { class: 'hot footprint', transform: `translate(${x} ${y}) rotate(${h.rot || 0}) scale(${k}) translate(-30 -60)` },
-      `<rect x="-12" y="-12" width="84" height="124" fill="transparent"/>${footprintShape(h.n)}`
+      `<rect x="-12" y="-12" width="84" height="124" fill="transparent"/>${footprintShape(h.col, h.row)}`
     );
     g.addEventListener('click', () => collectFootprint(h));
   } else if (h.type === 'plate') {
@@ -248,11 +256,11 @@ function renderHotspot(s, h) {
     g = svgEl(
       'g',
       { class: 'hot plate', transform: `translate(${x} ${y}) scale(${k}) translate(-40 -48)` },
-      plateShape(h.n, h.symbol, chapter.symbols[h.color])
+      plateShape(h.n, h.shape, h.count, chapter.symbols[h.color])
     );
     g.addEventListener('click', () => readPlate(s, h));
   } else {
-    g = svgEl('g', { class: `hot ${h.type}`, 'data-id': h.id });
+    g = svgEl('g', { class: `hot ${h.type}${h.type === 'closeup' && !state.found[h.id] ? ' fresh' : ''}`, 'data-id': h.id });
     const w = pct(h.w, s.w);
     const hh = pct(h.h, s.h);
     if (h.draw === 'lockbox') {
@@ -266,6 +274,11 @@ function renderHotspot(s, h) {
   }
   g.setAttribute('role', 'button');
   g.setAttribute('aria-label', h.type === 'footprint' ? 'Something on the ground' : h.id);
+  // touch has no hover, so flash the highlight briefly on tap
+  g.addEventListener('pointerdown', () => {
+    g.classList.add('tapped');
+    setTimeout(() => g.classList.remove('tapped'), 650);
+  });
   return g;
 }
 
@@ -301,15 +314,26 @@ function floatNote(ev) {
 
 function activate(s, h, ev) {
   audio.unlock();
+  if (s.dark && !has('flashlight') && h.type !== 'lock') return caption("It's too dark to see anything. You need a light.");
   switch (h.type) {
     case 'look':
       caption(h.text);
       break;
+    case 'number': {
+      const first = !state.found[h.id];
+      markFound(h.id);
+      addItem('notebook');
+      commit();
+      if (first) audio.sparkle();
+      caption(first ? h.text : `${h.text.split(' You jot')[0]} It's already in your notebook.`, first ? 'good' : '');
+      break;
+    }
     case 'closeup':
       addItem(h.item);
       markFound(h.id);
       commit();
       caption(h.text);
+      els.scene.querySelector(`[data-id="${h.id}"]`)?.classList.remove('fresh');
       openCloseup(h.closeup);
       break;
     case 'sing':
@@ -329,8 +353,7 @@ function activate(s, h, ev) {
       addItem('voicemail');
       markFound(h.id);
       commit();
-      caption(h.text);
-      playVoicemail();
+      playVoicemail(h.text);
       renderScenePanel();
       break;
     case 'lock':
@@ -356,7 +379,7 @@ function collectFootprint(h) {
   renderScene();
   audio.sparkle();
   const n = foundCount(allFootprints);
-  caption(`A Bigfoot footprint with ${h.n} painted on it! Into the backpack it goes. (${n} of ${allFootprints.length})`, 'good');
+  caption(`A Bigfoot footprint, painted with a big ${h.col} and a small ${h.row}! Into the backpack it goes. (${n} of ${allFootprints.length})`, 'good');
 }
 
 function readPlate(s, h) {
@@ -368,7 +391,8 @@ function readPlate(s, h) {
     commit();
     audio.sparkle();
   }
-  caption(`A plate: Tunnel No. ${h.n}. Under it someone painted a ${h.color} ${h.symbol}. You sketch it in your notebook.`, 'good');
+  const shape = h.count === 1 ? h.shape : `${h.shape}s`;
+  caption(`A plate: Tunnel No. ${h.n}. Under it someone painted ${h.count} ${h.color} ${shape}. You sketch it in your notebook.`, 'good');
 }
 
 function sing(s, h, ev) {
@@ -383,7 +407,7 @@ function sing(s, h, ev) {
   const bubble = el(
     'div',
     'bubble',
-    `<strong>#${h.n}</strong>${miniTargetSVG(RING_COUNT, h.ring, 54)}<span>ring ${h.ring}</span>`
+    `<strong>#${h.n}</strong>${miniTargetSVG(RING_COUNT, h.ring, 54)}`
   );
   bubble.style.left = `${h.x + h.w / 2}%`;
   bubble.style.top = `${Math.max(h.y, 14)}%`;
@@ -391,13 +415,18 @@ function sing(s, h, ev) {
   setTimeout(() => bubble.remove(), 5000);
 }
 
-function playVoicemail() {
+// Mom sings the first `clear` notes; the rest are lost in static.
+function playVoicemail(intro = '') {
+  const { melody, rhythm, pitches, clear } = chapter.phone;
   audio.unlock().then(() => {
-    const start = audio.ring();
-    chapter.phone.melody.forEach((ring, i) => {
-      audio.mom(chapter.phone.pitches[ring - 1], 'mom-2', start + 0.3 + chapter.phone.rhythm[i]);
+    const start = audio.ring() + 0.3;
+    audio.duck(rhythm[rhythm.length - 1] + 3.5);
+    melody.forEach((ring, i) => {
+      if (i < clear) audio.mom(pitches[ring - 1], 'mom-2', start + rhythm[i]);
+      else audio.staticBurst(start + rhythm[i], 0.42);
     });
   });
+  caption(`${intro ? `${intro} ` : ''}"Mom, Mom, Mom..." then it breaks up into static. ${melody.length - clear} notes are missing. Maybe somebody on the trail picked them up.`);
 }
 
 // ---------- the "CALL UR MOM" phone ----------
@@ -428,7 +457,7 @@ function renderPhone(s, svg) {
     const lx = cx + mid * Math.cos(angle);
     const ly = cy - mid * Math.sin(angle);
     g.append(svgEl('circle', { cx: lx, cy: ly, r: 22, class: 'ring-num-bg' }));
-    g.append(svgEl('text', { x: lx, y: ly + 9, class: 'ring-num', 'text-anchor': 'middle' }, String(k)));
+    g.append(svgEl('text', { x: lx, y: ly + 9, class: 'ring-num', 'text-anchor': 'middle' }, chapter.phone.labels[k - 1]));
   }
   svg.append(g);
 }
@@ -439,12 +468,13 @@ function pressRing(k, ring, ev) {
   ring.classList.remove('flash');
   void ring.getBBox();
   ring.classList.add('flash');
-  if (state.solved.p2) return caption(`Ring ${k}: "Mom!" Mom already picked up, but the rings still sing.`);
+  const digit = chapter.phone.labels[k - 1];
+  if (state.solved.p2) return caption(`${digit}: "Mom!" Mom already picked up, but the rings still sing.`);
   const melody = chapter.phone.melody;
   if (dial.length >= melody.length) return;
   dial.push(k);
   renderScenePanel();
-  caption(`Ring ${k}.`);
+  caption(`Dialing ${phoneNumber(chapter.phone, dial)}`);
   if (dial.length === melody.length) {
     const ok = dial.every((v, i) => v === melody[i]);
     setTimeout(() => {
@@ -467,7 +497,10 @@ function renderScenePanel() {
   const p = els.panel;
   p.replaceChildren();
   if (s.id === chapter.phone.scene && !state.solved.p2) {
-    const slots = chapter.phone.melody.map((_, i) => `<span class="slot${dial[i] ? ' on' : ''}">${dial[i] ?? '·'}</span>`).join('');
+    const { melody, labels, dash } = chapter.phone;
+    const slots = melody
+      .map((_, i) => `${i === dash ? '<span class="dash">-</span>' : ''}<span class="slot${dial[i] ? ' on' : ''}">${dial[i] ? labels[dial[i] - 1] : '·'}</span>`)
+      .join('');
     p.append(el('span', 'dialer', `📞 <span class="slots">${slots}</span>`));
     p.append(button('Hang up', () => {
       dial = [];
@@ -574,6 +607,7 @@ function openCloseup(kind) {
       crop.append(blur);
     }
     box.append(crop);
+    box.append(signGrid());
     openModal('closeup', box, { wide: true });
   } else if (kind === 'pastry') {
     const box = el('div', 'closeup pastry');
@@ -586,9 +620,7 @@ function openCloseup(kind) {
           'div',
           'treat',
           `<span class="treat-emoji" aria-hidden="true">${t.emoji}</span>
-           <span class="treat-sticker">${symbolSVG(t.symbol, chapter.symbols[t.color], 30, `${t.color} ${t.symbol}`)}</span>
-           <span class="treat-name">${esc(t.name)}</span>
-           <span class="treat-tag">${esc(t.letter)}</span>`
+           <span class="treat-name">${esc(t.name)}</span>`
         )
       );
     }
@@ -597,13 +629,35 @@ function openCloseup(kind) {
   }
 }
 
+// The sign's letters laid out on a numbered grid: columns across the top, rows down the side.
+function signGrid() {
+  const rows = chapter.sign.rows;
+  const cols = Math.max(...rows.map((r) => r.length));
+  const grid = el('div', 'sign-grid');
+  grid.style.setProperty('--cols', cols);
+  grid.setAttribute('role', 'table');
+  grid.setAttribute('aria-label', 'The sign on a grid of numbered columns and rows');
+  grid.append(el('span', 'sg-corner'));
+  for (let c = 1; c <= cols; c++) grid.append(el('span', 'sg-num sg-col', String(c)));
+  rows.forEach((_, r) => {
+    grid.append(el('span', 'sg-num sg-row', String(r + 1)));
+    for (let c = 1; c <= cols; c++) {
+      const ch = signCell(chapter, c, r + 1).trim();
+      grid.append(el('span', `sg-cell${ch && ch !== '?' ? '' : ' blank'}`, ch && ch !== '?' ? esc(ch) : ''));
+    }
+  });
+  const wrap = el('div', 'sign-grid-wrap');
+  wrap.append(el('p', 'small muted', 'Inside the chalet, someone copied the sign onto graph paper. Columns go across the top, rows down the side.'), grid);
+  return wrap;
+}
+
 function openFootprints() {
   const box = el('div', 'closeup');
   box.append(el('h2', '', "Bigfoot's footprints"));
   const found = allFootprints.filter((f) => state.found[f.id]).sort((a, b) => state.found[a.id] - state.found[b.id]);
   box.append(el('p', '', `You've found ${found.length} of ${allFootprints.length}. They're shown at their real sizes, in the order you found them.`));
   const tray = el('div', 'tray');
-  for (const f of found) tray.append(el('div', 'tray-foot', footprintSVG(f.n, 110 * f.size)));
+  for (const f of found) tray.append(el('div', 'tray-foot', footprintSVG(f.col, f.row, 110 * f.size)));
   box.append(tray);
   openModal('footprints', box, { wide: true });
 }
@@ -617,20 +671,40 @@ function openNotebook() {
     const ul = el('ul', 'notes');
     for (const h of sung) {
       const sceneTitle = chapter.scenes.find((s) => s.hotspots.includes(h)).title;
-      ul.append(el('li', '', `<strong>#${h.n}</strong> ${esc(sceneTitle)} ${miniTargetSVG(RING_COUNT, h.ring, 28)} ring ${h.ring}`));
+      ul.append(el('li', '', `<strong>Note #${h.n}</strong> ${esc(sceneTitle)} ${miniTargetSVG(RING_COUNT, h.ring, 28)}`));
     }
     box.append(ul);
+  }
+  const numbers = allNumbers.filter((h) => state.found[h.id]).sort((a, b) => state.found[a.id] - state.found[b.id]);
+  if (numbers.length) {
+    box.append(el('h3', '', 'Numbers'));
+    const ul = el('ul', 'notes');
+    for (const h of numbers) {
+      const label = chapter.numbers.find((n) => n.id === h.id)?.label ?? '';
+      ul.append(el('li', '', `<strong class="note-number">${esc(h.note)}</strong> ${esc(label)}`));
+    }
+    box.append(ul);
+    // the notebook strings the numbers together in trail order, with blanks for the ones still missing
+    const sum = chapter.numbers
+      .map((n, i) => {
+        const h = allNumbers.find((x) => x.id === n.id);
+        const text = state.found[h.id] ? h.note : '____';
+        return i === 0 ? text : h.note.startsWith('x') ? ` ${text}` : ` + ${text}`;
+      })
+      .join('');
+    box.append(el('p', 'equation', `${esc(sum)} = ?`));
   }
   const seen = allPlates.filter((h) => state.found[h.id]).sort((a, b) => state.found[a.id] - state.found[b.id]);
   if (seen.length) {
     box.append(el('h3', '', 'Tunnel plates'));
     const ul = el('ul', 'notes');
     for (const h of seen) {
-      ul.append(el('li', '', `<strong>No. ${h.n}</strong> ${symbolSVG(h.symbol, chapter.symbols[h.color], 26, `${h.color} ${h.symbol}`)} ${esc(h.color)} ${esc(h.symbol)}`));
+      const shapes = Array.from({ length: h.count }, () => symbolSVG(h.shape, chapter.symbols[h.color], 18, h.shape)).join('');
+      ul.append(el('li', '', `<strong>No. ${h.n}</strong> <span class="note-shapes">${shapes}</span> ${h.count} ${esc(h.shape)}${h.count === 1 ? '' : 's'}`));
     }
     box.append(ul);
   }
-  if (!sung.length && !seen.length) box.append(el('p', '', 'Nothing written down yet.'));
+  if (!sung.length && !seen.length && !numbers.length) box.append(el('p', '', 'Nothing written down yet.'));
   openModal('notebook', box);
 }
 
@@ -717,7 +791,7 @@ function openGoat() {
   const cy = pct(g.center[1], s.h);
   const box = el('div', 'goat-box');
   box.append(el('h2', '', '🐐 The goat medallion'));
-  box.append(el('p', '', 'Rocky the mountain goat has been knocked sideways, and the ring of letters around him turns. Little numbered pins stick out of the frame.'));
+  box.append(el('p', '', 'Rocky the mountain goat has been knocked sideways, and the ring of letters around him turns. Little brass digits stick out of the frame.'));
   const dialEl = el('div', 'goat-dial');
   dialEl.style.setProperty('--d', `${D}px`);
   const spin = el('div', 'goat-spin');
@@ -732,10 +806,11 @@ function openGoat() {
     spin.append(letter);
   });
   dialEl.append(spin);
-  [1, 2, 3, 4].forEach((n, i) => {
-    const pin = el('span', 'goat-pin', `<b>${n}</b>`);
-    pin.style.transform = `rotate(${i * 90}deg) translateY(calc(var(--d) / -2 - 50px))`;
-    pin.firstChild.style.transform = `rotate(${-i * 90}deg)`;
+  const pinStep = 360 / g.pins.length;
+  g.pins.forEach((n, i) => {
+    const pin = el('span', 'goat-pin', `<b>${esc(n)}</b>`);
+    pin.style.transform = `rotate(${i * pinStep}deg) translateY(calc(var(--d) / -2 - 50px))`;
+    pin.firstChild.style.transform = `rotate(${-i * pinStep}deg)`;
     dialEl.append(pin);
   });
   box.append(dialEl);
@@ -824,8 +899,7 @@ function openItem(item) {
   if (item === 'pastry') return openCloseup('pastry');
   if (item === 'notebook') return openNotebook();
   if (item === 'voicemail') {
-    caption('You replay Mom\'s voicemail.');
-    return playVoicemail();
+    return playVoicemail("You replay Mom's voicemail.");
   }
   if (item === 'flashlight') return caption('Mom\'s flashlight. In dark places, it points wherever your mouse goes.');
   if (item === 'pass') return caption('A Northwest Forest Pass. Bigfoot says hi.');
@@ -849,7 +923,7 @@ function renderInventory() {
   const feet = allFootprints.filter((f) => state.found[f.id]).sort((a, b) => state.found[a.id] - state.found[b.id]);
   if (feet.length) {
     const b = button(
-      `<span class="mini-feet">${feet.map((f) => footprintSVG(f.n, 30 * f.size)).join('')}</span><span>Footprints ${feet.length}/${allFootprints.length}</span>`,
+      `<span class="mini-feet">${feet.map((f) => footprintSVG(f.col, f.row, 30 * f.size)).join('')}</span><span>Footprints ${feet.length}/${allFootprints.length}</span>`,
       () => openFootprints(),
       'item feet'
     );
@@ -869,7 +943,7 @@ function renderInventory() {
 
 function chips(p) {
   const counts = p.counts || {};
-  const totals = { p1: allFootprints.length, p2: allSingers.length, p3: allPlates.length };
+  const totals = { p1: allFootprints.length, p2: allSingers.length, p3: allPlates.length, p4: allNumbers.length };
   return chapter.puzzles
     .map((pz) => {
       const done = p.solved?.[pz.id];
@@ -1198,7 +1272,7 @@ function openIntro() {
        <li>Arrows walk you around. The 🗺️ map jumps back to places you've been.</li>
        <li>What you pick up goes in your 🎒 backpack at the bottom.</li>
        <li>Stuck? 💡 hints get more direct each time.</li>
-       <li>Sound on! 🔊</li>`
+       <li>Sound on! 🔊 The 🎵 button turns the music off, but Mom always gets through.</li>`
     )
   );
   const row = el('div', 'intro-buttons');
@@ -1250,6 +1324,10 @@ function collectFor(pid) {
     addItem('pastry');
     addItem('notebook');
   }
+  if (pid === 'p4') {
+    allNumbers.forEach((f, i) => (state.found[f.id] ||= now + i));
+    addItem('notebook');
+  }
 }
 
 function renderDev() {
@@ -1281,6 +1359,7 @@ function renderDev() {
     collectFor('p1');
     collectFor('p2');
     collectFor('p3');
+    collectFor('p4');
     commit();
     renderScene();
   }));
@@ -1294,7 +1373,7 @@ function renderDev() {
       const next = chapter.puzzles.find((pz) => !p.solved?.[pz.id]);
       if (!next) continue;
       const area = { p1: 'Iron Goat Trail', p2: 'Tunnels', p3: 'Caboose', p4: 'Caboose' }[next.id];
-      mp.setFake(id, { solved: { ...p.solved, [next.id]: true }, area, counts: { p1: 6, p2: 6, p3: 4 } });
+      mp.setFake(id, { solved: { ...p.solved, [next.id]: true }, area, counts: { p1: allFootprints.length, p2: allSingers.length, p3: allPlates.length, p4: allNumbers.length } });
     }
   }));
   d.append(button('Outlines', () => document.body.classList.toggle('outlines')));
@@ -1306,21 +1385,43 @@ function renderDev() {
 
 // ---------- boot ----------
 
-function setSound() {
-  const b = $('btn-sound');
-  b.textContent = state.muted ? '🔇' : '🔊';
-  b.title = state.muted ? 'Sound off' : 'Sound on';
-  b.setAttribute('aria-label', b.title);
+function setMusicButton() {
+  const b = $('btn-music');
+  const on = state.music !== false;
+  b.classList.toggle('off', !on);
+  b.setAttribute('aria-pressed', String(on));
+  b.title = on ? 'Music on (click to turn off)' : 'Music off (click to turn on)';
+  b.setAttribute('aria-label', on ? 'Music on' : 'Music off');
+}
+
+function openReset() {
+  const box = el('div', 'confirm');
+  box.append(el('h2', '', 'Reset the game?'));
+  box.append(el('p', '', "This wipes your progress on this device: footprints, notebook, solved locks, everything. You'll start over at the Espresso Chalet."));
+  const row = el('div', 'confirm-buttons');
+  row.append(
+    button('Cancel', () => closeModal()),
+    button('Reset game', () => {
+      const keep = { name: state.name, room: state.room, music: state.music, drawerCollapsed: state.drawerCollapsed };
+      clearState();
+      saveState({ ...freshState(chapter), ...keep, introSeen: true });
+      location.reload();
+    }, 'control danger')
+  );
+  box.append(row);
+  openModal('confirm', box);
 }
 
 $('btn-map').addEventListener('click', openMap);
 $('btn-hint').addEventListener('click', openHints);
 $('btn-family').addEventListener('click', () => openFamily());
-$('btn-sound').addEventListener('click', () => {
-  state.muted = !state.muted;
-  audio.setMuted(state.muted);
+$('btn-reset').addEventListener('click', openReset);
+$('btn-music').addEventListener('click', () => {
+  state.music = state.music === false;
+  audio.unlock();
+  audio.setMusic(state.music);
   saveState(state);
-  setSound();
+  setMusicButton();
 });
 
 document.addEventListener('pointerdown', () => audio.unlock(), { once: true });
@@ -1345,7 +1446,7 @@ if (DEV) {
   window.powerTrip = { state: () => state, chapter, mp, solve, go, goatMarkers };
 }
 
-setSound();
+setMusicButton();
 renderScene();
 caption((() => {
   const s = scenes.get(state.scene);

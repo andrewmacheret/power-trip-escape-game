@@ -19,11 +19,15 @@ export function signLetters(text) {
   return text.toUpperCase().replace(/[^A-Z]/g, '');
 }
 
+// Each footprint names a sign cell: big number = column, small number = row (both 1-based).
+export function signCell(chapter, col, row) {
+  return chapter.sign.rows[row - 1]?.[col - 1] ?? '?';
+}
+
 export function footprintWord(chapter) {
-  const letters = signLetters(chapter.sign.text);
   return footprints(chapter)
     .sort((a, b) => a.size - b.size)
-    .map((f) => letters[f.n - 1])
+    .map((f) => signCell(chapter, f.col, f.row))
     .join('');
 }
 
@@ -38,15 +42,29 @@ export function plates(chapter) {
 export function tunnelWord(chapter) {
   return plates(chapter)
     .sort((a, b) => a.n - b.n)
-    .map((p) => chapter.pastry.treats.find((t) => t.symbol === p.symbol && t.color === p.color)?.letter ?? '?')
+    .map((p) => {
+      const treat = chapter.pastry.treats.find((t) => t.shape === p.shape);
+      return treat ? treat.name.toUpperCase()[p.count - 1] : '?';
+    })
     .join('');
 }
 
-// Letters under the numbered markers (12, 3, 6 and 9 o'clock) when the ring is turned `rotation` steps clockwise.
-export function goatMarkers(ring, rotation) {
+// Letters next to the evenly spaced digit pins (clockwise from 12 o'clock) when the ring is turned `rotation` steps clockwise.
+export function goatMarkers(ring, rotation, pins = 4) {
   const n = ring.length;
-  const quarter = n / 4;
-  return [0, 1, 2, 3].map((m) => ring[(((m * quarter - rotation) % n) + n) % n]).join('');
+  const step = n / pins;
+  return Array.from({ length: pins }, (_, m) => ring[(((m * step - rotation) % n) + n) % n]).join('');
+}
+
+// Reads a number with the goat's digit pins: each digit becomes the letter beside its pin, and a 0 is simply an O.
+export function goatDecode(goat, rotation, digits) {
+  const letters = goatMarkers(goat.ring, rotation, goat.pins.length);
+  return [...String(digits)].map((d) => (goat.pins.includes(d) ? letters[goat.pins.indexOf(d)] : d === '0' ? 'O' : '?')).join('');
+}
+
+export function phoneNumber(phone, rings) {
+  const digits = rings.map((r) => phone.labels[r - 1]).join('');
+  return phone.dash ? `${digits.slice(0, phone.dash)}-${digits.slice(phone.dash)}` : digits;
 }
 
 export function semitoneRate(semitones) {

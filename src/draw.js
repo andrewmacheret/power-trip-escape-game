@@ -9,8 +9,8 @@ export function svgEl(tag, attrs = {}, html = '') {
   return el;
 }
 
-// A Bigfoot footprint, 60 wide and 100 tall, with a painted number.
-export function footprintShape(n, color = '#3a2414', paint = '#ffe9b0') {
+// A Bigfoot footprint, 60 wide and 100 tall, painted with a big column number and a small row number.
+export function footprintShape(col, row, color = '#3a2414', paint = '#ffe9b0') {
   const toes = [
     [11, 15, 6],
     [21, 8, 6.5],
@@ -21,11 +21,11 @@ export function footprintShape(n, color = '#3a2414', paint = '#ffe9b0') {
     .map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.15}"/>`)
     .join('');
   return `<g fill="${color}">${toes}<path d="M30 99C15 99 9 86 11 72C13 58 6 48 9 36C11 26 19 21 31 21C43 21 51 27 51 39C51 51 47 60 49 73C51 87 45 99 30 99Z"/></g>
-<text x="30" y="68" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" fill="${paint}">${n}</text>`;
+<text x="30" y="70" text-anchor="middle" font-family="Georgia, serif" font-weight="700" fill="${paint}"><tspan font-size="${String(col).length > 1 ? 22 : 26}">${col}</tspan><tspan font-size="13" dx="1">${row}</tspan></text>`;
 }
 
-export function footprintSVG(n, height) {
-  return `<svg class="footprint-svg" viewBox="0 0 60 100" width="${height * 0.6}" height="${height}" aria-label="Footprint number ${n}">${footprintShape(n)}</svg>`;
+export function footprintSVG(col, row, height) {
+  return `<svg class="footprint-svg" viewBox="0 0 60 100" width="${height * 0.6}" height="${height}" aria-label="Footprint with a big ${col} and a small ${row}">${footprintShape(col, row)}</svg>`;
 }
 
 function starPoints(outer = 0.95, inner = 0.4) {
@@ -43,6 +43,7 @@ const SHAPES = {
   triangle: '<polygon points="0,-0.85 0.9,0.72 -0.9,0.72"/>',
   star: `<polygon points="${starPoints()}"/>`,
   moon: '<path d="M0.35 -0.8A0.85 0.85 0 1 0 0.35 0.8A0.9 0.9 0 0 1 0.35 -0.8Z"/>',
+  crescent: '<path d="M0.35 -0.8A0.85 0.85 0 1 0 0.35 0.8A0.9 0.9 0 0 1 0.35 -0.8Z"/>',
   diamond: '<polygon points="0,-0.92 0.65,0 0,0.92 -0.65,0"/>',
   heart: '<path d="M0 0.8C-0.9 0.1 -0.95 -0.7 -0.42 -0.76C-0.16 -0.79 0 -0.58 0 -0.42C0 -0.58 0.16 -0.79 0.42 -0.76C0.95 -0.7 0.9 0.1 0 0.8Z"/>'
 };
@@ -56,12 +57,30 @@ export function symbolSVG(symbol, color, size = 28, label = '') {
   return `<svg class="symbol-svg" viewBox="-1 -1 2 2" width="${size}" height="${size}" role="img" aria-label="${label || `${symbol}`}">${symbolShape(symbol, color)}</svg>`;
 }
 
-// A tunnel number plate, 80 wide and 96 tall, with a sticker painted under it.
-export function plateShape(n, symbol, color) {
+// Where `count` shapes sit on a plate's 80x56 panel: one row for up to 4, two rows above that.
+function plateSlots(count) {
+  const rows = count > 4 ? 2 : 1;
+  const perRow = Math.ceil(count / rows);
+  const size = rows > 1 ? 8 : Math.min(15, 34 / perRow + 2);
+  const slots = [];
+  for (let i = 0; i < count; i++) {
+    const r = Math.floor(i / perRow);
+    const inRow = Math.min(perRow, count - r * perRow);
+    const gap = 72 / inRow;
+    slots.push({ x: 4 + gap * (i % perRow) + gap / 2, y: rows > 1 ? 58 + r * 22 : 69, size });
+  }
+  return slots;
+}
+
+// A tunnel number plate, 80 wide and 96 tall, with `count` shapes painted on a panel under it.
+export function plateShape(n, shape, count, color) {
+  const shapes = plateSlots(count)
+    .map((s) => `<g transform="translate(${s.x.toFixed(1)} ${s.y}) scale(${s.size})">${symbolShape(shape, color)}</g>`)
+    .join('');
   return `<rect x="4" y="2" width="72" height="34" rx="5" fill="#f4efe1" stroke="#1d2a3a" stroke-width="4"/>
 <text x="40" y="27" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="20" fill="#1d2a3a">No. ${n}</text>
-<rect x="34" y="36" width="12" height="12" fill="#2a2a2a"/>
-<g transform="translate(40 72) scale(22)">${symbolShape(symbol, color)}</g>`;
+<rect x="1" y="44" width="78" height="50" rx="6" fill="rgba(20,22,24,0.72)" stroke="#1d2a3a" stroke-width="2"/>
+${shapes}`;
 }
 
 // The Northwest Forest Pass lockbox, 100 wide and 150 tall.

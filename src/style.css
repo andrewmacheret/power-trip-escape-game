@@ -25,17 +25,24 @@ body {
   gap: 8px 16px;
 }
 
+/* the breadcrumb title itself comes from projects.css (.header, .title-row) */
 .topbar h1 {
-  font-size: 18px;
-  color: var(--bright);
   white-space: nowrap;
 }
 
-.topbar .chapter {
-  margin-left: 6px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
+.topbar p {
+  margin-top: 0.15rem;
+}
+
+.control.round.off {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.control.danger {
+  border-color: rgb(248 113 113 / 0.6);
+  background: rgb(185 28 28 / 0.85);
+  color: #fff;
 }
 
 .tools {
@@ -122,6 +129,52 @@ body {
 
 .marks .hit {
   fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill 0.15s,
+    stroke 0.15s;
+}
+
+/* a soft glow shows what's clickable, on hover or a tap */
+.marks .hot:hover .hit,
+.marks .hot.tapped .hit {
+  fill: rgb(255 248 220 / 0.12);
+  stroke: rgb(255 255 255 / 0.85);
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.55));
+}
+
+.marks .hot.closeup {
+  cursor: zoom-in;
+}
+
+.marks .hot.closeup:hover .hit,
+.marks .hot.closeup.tapped .hit {
+  fill: rgb(255 236 160 / 0.18);
+  stroke: rgb(255 214 90);
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.7));
+  animation: none;
+}
+
+/* close-ups you haven't opened yet shimmer now and then, so the chalet sign doesn't hide in plain sight */
+.marks .hot.closeup.fresh:not(:hover, .tapped) .hit {
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  60%,
+  100% {
+    stroke: transparent;
+  }
+
+  75%,
+  85% {
+    stroke: rgb(255 214 90 / 0.9);
+    filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.6));
+  }
 }
 
 .marks .footprint,
@@ -394,6 +447,11 @@ body {
   font-weight: 700;
 }
 
+.dialer .dash {
+  color: var(--muted);
+  font-weight: 700;
+}
+
 .slot.on {
   color: var(--bright);
   border-color: var(--accent);
@@ -603,6 +661,10 @@ body {
   width: min(820px, calc(100vw - 24px));
 }
 
+.modal.wide:has(.sign-grid) {
+  width: min(920px, calc(100vw - 24px));
+}
+
 .modal::backdrop {
   background: var(--scrim);
   backdrop-filter: blur(3px);
@@ -701,27 +763,76 @@ body {
   font-size: 38px;
 }
 
-.treat-sticker {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-}
-
 .treat-name {
   font-size: 13px;
   font-weight: 600;
 }
 
-.treat-tag {
+/* the sign copied onto graph paper: numbered columns across, rows down */
+.sign-grid-wrap {
+  margin-top: 12px;
+}
+
+.sign-grid-wrap p {
+  margin-bottom: 6px;
+}
+
+.sign-grid {
+  display: grid;
+  grid-template-columns: 26px repeat(var(--cols), minmax(26px, 1fr));
+  gap: 2px;
+  padding: 8px;
+  border-radius: 10px;
+  background:
+    linear-gradient(rgb(59 130 246 / 0.12) 1px, transparent 1px) 0 0 / 100% 14px,
+    #fdfbf4;
+  color: #1d2a3a;
+  overflow-x: auto;
+}
+
+.sg-num {
   display: grid;
   place-items: center;
-  min-width: 28px;
-  height: 24px;
-  padding: 0 4px;
-  border: 1px solid #b08a5a;
-  border-radius: 4px;
+  color: #2563eb;
+  font: 700 11px ui-monospace, Menlo, monospace;
+}
+
+.sg-col {
+  padding-bottom: 2px;
+}
+
+.sg-cell {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border: 1px solid rgb(29 42 58 / 0.25);
+  border-radius: 3px;
   background: #fff;
-  font: 800 16px ui-monospace, Menlo, monospace;
+  font: 800 17px ui-monospace, Menlo, monospace;
+}
+
+.sg-cell.blank {
+  border-style: dashed;
+  border-color: rgb(29 42 58 / 0.12);
+  background: transparent;
+}
+
+.note-shapes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 90px;
+}
+
+.note-number {
+  font: 800 17px ui-monospace, Menlo, monospace;
+  letter-spacing: 0.04em;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .tray {
@@ -1242,7 +1353,10 @@ input.invalid {
     width: min(100%, calc(70dvh * var(--ar)));
   }
 
-  .topbar .chapter,
+  .topbar p {
+    font-size: 12px;
+  }
+
   .tools .control span {
     display: none;
   }
@@ -1308,4 +1422,14 @@ input.invalid {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.equation {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fdfbf4;
+  color: #1d2a3a;
+  font: 800 18px ui-monospace, Menlo, monospace;
+  text-align: center;
 }

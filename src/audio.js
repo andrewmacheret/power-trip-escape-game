@@ -1,12 +1,16 @@
 // "Mom Mom Mom" soundboard: real clips from the trip, pitched live with playbackRate.
+// Three buses: Mom (never muted), sound effects, and the background music (the only thing the 🎵 toggle touches).
 import { semitoneRate } from './lib.js';
+import { createMusic } from './music.js';
 
 const SOUNDS = ['mom-1', 'mom-2', 'mom-3', 'mom-trestle'];
 const base = import.meta.env.BASE_URL;
 
 let ctx;
 let master;
-let muted = false;
+let momBus;
+let music;
+let musicOn = true;
 const buffers = {};
 let loading;
 
@@ -14,8 +18,11 @@ function context() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain();
-    master.gain.value = muted ? 0 : 1;
     master.connect(ctx.destination);
+    momBus = ctx.createGain();
+    momBus.connect(ctx.destination);
+    music = createMusic(ctx);
+    music.setOn(musicOn);
   }
   if (ctx.state === 'suspended') ctx.resume();
   return ctx;
@@ -38,13 +45,18 @@ export function unlock() {
   return loading;
 }
 
-export function setMuted(value) {
-  muted = value;
-  if (master) master.gain.value = muted ? 0 : 1;
+export function setMusic(on) {
+  musicOn = !!on;
+  music?.setOn(musicOn);
 }
 
-export function isMuted() {
-  return muted;
+// Turns the music down for `seconds` (a voicemail), or while `hold` is true (a video clip).
+export function duck(seconds) {
+  music?.duck(seconds);
+}
+
+export function holdMusic(hold) {
+  music?.hold(hold);
 }
 
 // Plays one "Mom" at a pitch, `when` seconds from now.
@@ -57,7 +69,7 @@ export async function mom(semitones = 0, sound = 'mom-2', when = 0, gain = 1) {
   src.playbackRate.value = semitoneRate(semitones);
   const g = ctx.createGain();
   g.gain.value = gain;
-  src.connect(g).connect(master);
+  src.connect(g).connect(momBus);
   src.start(ctx.currentTime + when);
   return buffer.duration / src.playbackRate.value;
 }
@@ -88,6 +100,29 @@ export function ring() {
     tone(480, i * 0.5, 0.35, 'sine', 0.08);
   }
   return 1.1;
+}
+
+// A crackly burst of phone static where a note should be.
+export function staticBurst(when = 0, dur = 0.4) {
+  const c = context();
+  const len = Math.floor(c.sampleRate * dur);
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (Math.random() < 0.08 ? 1 : 0.35);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const band = c.createBiquadFilter();
+  band.type = 'bandpass';
+  band.frequency.value = 1800;
+  band.Q.value = 0.7;
+  const g = c.createGain();
+  const t = c.currentTime + when;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.35, t + 0.03);
+  g.gain.setValueAtTime(0.35, t + dur - 0.08);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(band).connect(g).connect(master);
+  src.start(t);
 }
 
 export function beep() {

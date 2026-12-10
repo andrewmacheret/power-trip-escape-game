@@ -20,8 +20,8 @@
       "toast": "{name} found the Forest Pass 🌲",
       "hints": [
         "Bigfoot left small painted footprints around the Espresso Chalet. Check all five chalet photos, including the ground.",
-        "There are 6 footprints, all different sizes. Open them in your backpack to compare them. The number on each one points to a letter on the big sign.",
-        "Smallest to biggest: 22, 27, 6, 18, 32, 11. Count only the letters on the sign, starting with the B of BUTTERSQUATCH as 1."
+        "There are 6 footprints, all different sizes. Each one has a big number and a small number. Open the sign photo in your backpack: the big number is the column and the small number is the row.",
+        "Smallest to biggest: column 22 row 3, column 11 row 3, column 15 row 4, column 6 row 1, column 8 row 4, column 18 row 1. That spells FOREST."
       ]
     },
     {
@@ -34,8 +34,8 @@
       "toast": "{name} called Mom 📞",
       "hints": [
         "Your phone buzzed somewhere on the trail. Look around the wooden trestle bridge.",
-        "The painted target past the mile post is a phone, and each ring sings one note. Ring 1 is the center. The flowers and critters along the trail sing too, and they're numbered.",
-        "Each numbered singer shows which ring to press. In order 1 to 6, press rings 4, 3, 2, 4, 3, 1."
+        "Mom's voicemail breaks up after three notes. Four critters along the trail sing the missing notes #4 to #7, and each one shows a ring. The painted target past the mile post is the phone, and every ring is a digit.",
+        "Mom's number is 555-0142. Her first three notes are all ring 5, the outer ring. Then the critters give 0, 1, 4, 2."
       ]
     },
     {
@@ -46,8 +46,8 @@
       "toast": "{name} got through the tunnels 🔦",
       "hints": [
         "Move your flashlight slowly around each dark tunnel. Every tunnel has a numbered plate hidden somewhere.",
-        "Each plate has a colored sticker. The pastry case at the chalet (inside, by the Sasquatch carving) labels its treats with stickers and letters. Color matters!",
-        "Plates in order 13, 14, 15, 16: blue star, red triangle, green circle, yellow moon. That's I, R, O, N."
+        "Each plate shows a few painted shapes. Every shape looks like a treat in the chalet's pastry case (inside, by the Sasquatch carving), and the count tells you which letter of its name to take.",
+        "Plates 13 to 16: 2 triangles = pIzza, 2 hearts = pRetzel, 2 circles = dOnut, 8 crescents = croissaNt. That's IRON."
       ]
     },
     {
@@ -59,41 +59,47 @@
       "solvedText": "The door creaks open...",
       "toast": "{name} fired up the Iron Goat 🐐",
       "hints": [
-        "The door wants two 4-letter words. You already know the first one.",
-        "Click the goat logo on the caboose. Turn the ring until the goat stands on his feet, then read the numbered markers.",
-        "With the goat upright, markers 1 to 4 read G, O, A, T. The door code is IRONGOAT."
+        "The door wants six letters, and the goat's frame has digit pins. Your notebook has been collecting numbers: one under the chalet porch, one on the trail, and one painted on the caboose.",
+        "Your notebook strings the numbers together: 1998 + 1715 x294. Multiply first, then add. Turn the ring until Rocky stands on his feet, read the letter next to each digit pin, and a 0 is just an O.",
+        "1998 + 1715 × 294 = 506208. With the goat upright, 5 = T, 6 = P, 2 = M and 8 = M, and 0 reads as O. The code is TOPMOM."
       ]
     }
   ],
   "locks": {
     "p1": {
       "title": "Northwest Forest Pass lockbox",
-      "text": "A lockbox is chained to the trailhead sign. Scratched into the lid: \"Buttersquatch was here. Follow my footprints from smallest to biggest, then read my favorite sign.\"",
+      "text": "A lockbox is chained to the trailhead sign. Scratched into the lid: \"Buttersquatch was here. Follow my footprints from smallest to biggest, then find them on my favorite sign.\"",
       "length": 6,
       "hash": "2d72cba0"
     },
     "p3": {
       "title": "Iron gate",
-      "text": "An iron gate blocks the last tunnel. A tag hangs from the padlock: \"Tunnel crew: read the plates in number order. The chalet uses the same stickers.\"",
+      "text": "An iron gate blocks the last tunnel. A tag hangs from the padlock: \"Tunnel crew: read the plates in number order. Then count your treats.\"",
       "length": 4,
       "hash": "8901f77b"
     },
     "p4": {
       "title": "Caboose door",
-      "text": "A brass plate on the door: \"IRON GOAT LINE. Two words, four letters each. The first one opened the gate. For the second, set the old goat on his feet and read his ring clockwise from 1.\"",
-      "length": 8,
-      "hash": "ff49e95c"
+      "text": "A six-letter lock. A brass plate on the door says: \"IRON GOAT LINE. Crew only.\"",
+      "length": 6,
+      "hash": "34a5ba8b"
     }
   },
   "sign": {
-    "text": "BUTTERSQUATCH LATTE $4.00 BIGFOOT HOODIES & GIFTS TRUFFLES · ICE CREAM · PASTRIES",
+    "title": "The Buttersquatch sign",
+    "text": "BUTTERSQUATCH LATTE $4.00 BIGFOOT HOODIES & GIFTS TRUFFLES-ICE CREAM-PASTRIES",
+    "rows": [
+      " BUTTERSQUATCH LATTE",
+      "           $4.00",
+      " BIGFOOT HOODIES & GIFTS",
+      "TRUFFLES-ICE CREAM-PASTRIES"
+    ],
     "crop": {
       "x": 50,
       "y": 56,
       "w": 41,
       "h": 31
-    },
-    "title": "The Buttersquatch sign"
+    }
   },
   "phone": {
     "scene": "call-your-mom",
@@ -109,6 +115,14 @@
       395,
       455
     ],
+    "labels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
     "pitches": [
       7,
       4,
@@ -118,21 +132,25 @@
       -5
     ],
     "melody": [
-      4,
-      3,
+      6,
+      6,
+      6,
+      1,
       2,
-      4,
-      3,
-      1
+      5,
+      3
     ],
     "rhythm": [
       0,
       0.42,
       0.84,
-      1.5,
-      1.92,
-      2.34
-    ]
+      1.6,
+      2.0,
+      2.4,
+      2.8
+    ],
+    "clear": 3,
+    "dash": 3
   },
   "symbols": {
     "red": "#ef4444",
@@ -144,77 +162,43 @@
   },
   "pastry": {
     "title": "The chalet pastry case",
-    "text": "Every treat wears a sugar sticker and a letter tag.",
+    "text": "Today's treats, each with a little name card.",
     "treats": [
       {
-        "emoji": "🥐",
-        "name": "Croissant",
-        "symbol": "triangle",
-        "color": "red",
-        "letter": "R"
+        "emoji": "🍕",
+        "name": "Pizza",
+        "shape": "triangle"
       },
       {
-        "emoji": "🥧",
-        "name": "Huckleberry pie",
-        "symbol": "star",
-        "color": "red",
-        "letter": "E"
-      },
-      {
-        "emoji": "🍩",
-        "name": "Donut",
-        "symbol": "circle",
-        "color": "green",
-        "letter": "O"
-      },
-      {
-        "emoji": "🍰",
-        "name": "Cake",
-        "symbol": "triangle",
-        "color": "blue",
-        "letter": "A"
-      },
-      {
-        "emoji": "🍫",
-        "name": "Truffle",
-        "symbol": "moon",
-        "color": "green",
-        "letter": "S"
-      },
-      {
-        "emoji": "🧁",
-        "name": "Cupcake",
-        "symbol": "star",
-        "color": "blue",
-        "letter": "I"
+        "emoji": "🧇",
+        "name": "Waffle"
       },
       {
         "emoji": "🥨",
         "name": "Pretzel",
-        "symbol": "circle",
-        "color": "yellow",
-        "letter": "T"
+        "shape": "heart"
       },
       {
-        "emoji": "🍦",
-        "name": "Ice cream",
-        "symbol": "diamond",
-        "color": "purple",
-        "letter": "L"
+        "emoji": "🌭",
+        "name": "Hot dog"
       },
       {
-        "emoji": "🍪",
-        "name": "Cookie",
-        "symbol": "moon",
-        "color": "yellow",
-        "letter": "N"
+        "emoji": "🍩",
+        "name": "Donut",
+        "shape": "circle"
       },
       {
-        "emoji": "🥯",
-        "name": "Bagel",
-        "symbol": "heart",
-        "color": "orange",
-        "letter": "U"
+        "emoji": "🥖",
+        "name": "Baguette"
+      },
+      {
+        "emoji": "🥐",
+        "name": "Croissant",
+        "shape": "crescent"
+      },
+      {
+        "emoji": "🍫",
+        "name": "Chocolate bar"
       }
     ]
   },
@@ -226,8 +210,14 @@
     ],
     "radius": 130,
     "squash": 0.86,
-    "ring": "GBRMNCOKXQVZAPDHSWTFLJKX",
-    "start": 7
+    "ring": "PKRWCMXBZVTLDHSMFJYG",
+    "start": 7,
+    "pins": [
+      "6",
+      "2",
+      "5",
+      "8"
+    ]
   },
   "scenes": [
     {
@@ -263,6 +253,132 @@
       ],
       "hotspots": [
         {
+          "id": "trees",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 55,
+          "text": "Big-leaf maples, bright green in May."
+        },
+        {
+          "id": "wires",
+          "type": "look",
+          "x": 30,
+          "y": 0,
+          "w": 22,
+          "h": 22,
+          "text": "Power lines run along Highway 2. Power Trip, get it?"
+        },
+        {
+          "id": "pole",
+          "type": "look",
+          "x": 50,
+          "y": 5,
+          "w": 5,
+          "h": 58,
+          "text": "A power pole. Every chapter has to start somewhere."
+        },
+        {
+          "id": "peaks",
+          "type": "look",
+          "x": 29,
+          "y": 25,
+          "w": 23,
+          "h": 16,
+          "text": "Jagged peaks poke through the gap in the trees. Snow in May!"
+        },
+        {
+          "id": "far-cars",
+          "type": "look",
+          "x": 33,
+          "y": 60,
+          "w": 10,
+          "h": 14,
+          "text": "A line of cars. Everybody stops for a Buttersquatch."
+        },
+        {
+          "id": "suv",
+          "type": "look",
+          "x": 44,
+          "y": 61,
+          "w": 8,
+          "h": 14,
+          "text": "A blue SUV turns in. More latte people."
+        },
+        {
+          "id": "sedan",
+          "type": "look",
+          "x": 9,
+          "y": 63,
+          "w": 31,
+          "h": 30,
+          "text": "A car waits in the latte line. Nobody inside looks like Bigfoot."
+        },
+        {
+          "id": "car-left",
+          "type": "look",
+          "x": 0,
+          "y": 76,
+          "w": 8,
+          "h": 24,
+          "text": "Another car squeezes by. Highway 2 is busy on a sunny day."
+        },
+        {
+          "id": "plate-sedan",
+          "type": "look",
+          "x": 16,
+          "y": 73,
+          "w": 8,
+          "h": 5,
+          "text": "A license plate. Too blurry to read. Bigfoot respects your privacy."
+        },
+        {
+          "id": "plate-suv",
+          "type": "look",
+          "x": 47,
+          "y": 66,
+          "w": 4,
+          "h": 4,
+          "text": "Another license plate, blurred out. Nothing to see here."
+        },
+        {
+          "id": "road",
+          "type": "look",
+          "x": 38,
+          "y": 90,
+          "w": 62,
+          "h": 10,
+          "text": "U.S. Highway 2. It climbs over Stevens Pass, right past the Iron Goat."
+        },
+        {
+          "id": "statue",
+          "type": "look",
+          "x": 84,
+          "y": 48,
+          "w": 10,
+          "h": 15,
+          "text": "A dark Bigfoot statue lurks behind the sign. Waving? Lurking? Both."
+        },
+        {
+          "id": "welcome",
+          "type": "look",
+          "x": 92,
+          "y": 62,
+          "w": 8,
+          "h": 12,
+          "text": "A green sign peeks out: WELCOME... CASC... MOUN... The sign is in the way."
+        },
+        {
+          "id": "trees-right",
+          "type": "look",
+          "x": 72,
+          "y": 0,
+          "w": 28,
+          "h": 45,
+          "text": "Tall firs and cedars behind the chalet."
+        },
+        {
           "id": "sign",
           "type": "closeup",
           "closeup": "sign",
@@ -272,15 +388,6 @@
           "w": 37,
           "h": 26,
           "text": "BUTTERSQUATCH LATTE. You snap a photo of the sign for later."
-        },
-        {
-          "id": "mountains",
-          "type": "look",
-          "x": 30,
-          "y": 25,
-          "w": 15,
-          "h": 15,
-          "text": "Snow on the Cascades. In May."
         },
         {
           "id": "lockbox",
@@ -295,11 +402,12 @@
         {
           "id": "fp-a",
           "type": "footprint",
-          "n": 18,
           "size": 1.0,
           "rot": -12,
           "x": 64,
-          "y": 92
+          "y": 92,
+          "col": 6,
+          "row": 1
         }
       ],
       "blur": [
@@ -342,6 +450,78 @@
       ],
       "hotspots": [
         {
+          "id": "leaves",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 30,
+          "h": 32,
+          "text": "Sunlight through fresh leaves."
+        },
+        {
+          "id": "roof",
+          "type": "look",
+          "x": 52,
+          "y": 0,
+          "w": 48,
+          "h": 25,
+          "text": "The chalet roof, all heavy timber. Bigfoot could hang from these rafters."
+        },
+        {
+          "id": "chalet-name",
+          "type": "look",
+          "x": 57,
+          "y": 26,
+          "w": 43,
+          "h": 8,
+          "text": "Carved into the beam: ESPRESSO CHALET."
+        },
+        {
+          "id": "light",
+          "type": "look",
+          "x": 66,
+          "y": 39,
+          "w": 28,
+          "h": 5,
+          "text": "A shop light glows inside. Someone's steaming milk."
+        },
+        {
+          "id": "hand",
+          "type": "look",
+          "x": 0,
+          "y": 48,
+          "w": 14,
+          "h": 42,
+          "text": "Another carving waves from the side. Bigfoot has friends."
+        },
+        {
+          "id": "stump",
+          "type": "look",
+          "x": 14,
+          "y": 78,
+          "w": 64,
+          "h": 14,
+          "text": "The base is a stump, carved from the same log. Chainsaw art at its finest."
+        },
+        {
+          "id": "catkins",
+          "type": "look",
+          "x": 0,
+          "y": 90,
+          "w": 100,
+          "h": 10,
+          "text": "The table is covered in maple flowers. Spring!"
+        },
+        {
+          "id": "hiker",
+          "type": "look",
+          "x": 93,
+          "y": 70,
+          "w": 7,
+          "h": 30,
+          "text": "A fellow latte pilgrim."
+        },
+        {
           "id": "carving",
           "type": "sing",
           "sound": "mom-1",
@@ -361,25 +541,36 @@
           "y": 58,
           "w": 28,
           "h": 20,
-          "text": "The pastry case! You take a photo. Every treat has a sticker and a letter."
+          "text": "The pastry case! You snap a photo of the treats and their little name cards."
         },
         {
           "id": "fp-b",
           "type": "footprint",
-          "n": 6,
           "size": 0.85,
           "rot": 14,
           "x": 38,
-          "y": 87
+          "y": 87,
+          "col": 15,
+          "row": 4
         },
         {
           "id": "fp-c",
           "type": "footprint",
-          "n": 11,
           "size": 1.3,
           "rot": -24,
           "x": 13,
-          "y": 93
+          "y": 93,
+          "col": 18,
+          "row": 1
+        },
+        {
+          "id": "flower",
+          "type": "look",
+          "x": 67,
+          "y": 61,
+          "w": 5,
+          "h": 6,
+          "text": "Bigfoot is holding a red flower. For Mom?"
         }
       ]
     },
@@ -408,6 +599,60 @@
       ],
       "hotspots": [
         {
+          "id": "rafter",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 38,
+          "h": 36,
+          "text": "A mossy rafter. This porch has seen some weather."
+        },
+        {
+          "id": "stamps",
+          "type": "look",
+          "x": 14,
+          "y": 13,
+          "w": 23,
+          "h": 15,
+          "text": "Stamped on the plywood: lumber grades and codes. Nothing that sings."
+        },
+        {
+          "id": "apa",
+          "type": "look",
+          "x": 62,
+          "y": 36,
+          "w": 38,
+          "h": 10,
+          "text": "A big plywood stamp, mostly upside down. Something about sheathing."
+        },
+        {
+          "id": "stamps-low",
+          "type": "look",
+          "x": 10,
+          "y": 35,
+          "w": 25,
+          "h": 12,
+          "text": "More plywood stamps. Somebody bought a LOT of plywood."
+        },
+        {
+          "id": "post",
+          "type": "look",
+          "x": 70,
+          "y": 12,
+          "w": 6,
+          "h": 76,
+          "text": "A porch post. Solid."
+        },
+        {
+          "id": "leaves",
+          "type": "look",
+          "x": 0,
+          "y": 90,
+          "w": 100,
+          "h": 10,
+          "text": "Green leaves peek in under the porch."
+        },
+        {
           "id": "cow",
           "type": "sing",
           "sound": "mom-2",
@@ -430,11 +675,22 @@
         {
           "id": "fp-d",
           "type": "footprint",
-          "n": 27,
           "size": 0.7,
           "rot": 6,
           "x": 78,
-          "y": 74
+          "y": 74,
+          "col": 11,
+          "row": 3
+        },
+        {
+          "id": "num-1998",
+          "type": "number",
+          "note": "1998",
+          "x": 82,
+          "y": 14,
+          "w": 18,
+          "h": 12,
+          "text": "Stamped on the plywood: APR 04 1998. You jot down 1998 in your notebook."
         }
       ]
     },
@@ -463,13 +719,76 @@
       ],
       "hotspots": [
         {
+          "id": "canopy",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 16,
+          "text": "Fir branches frame the view."
+        },
+        {
+          "id": "maple",
+          "type": "look",
+          "x": 80,
+          "y": 16,
+          "w": 20,
+          "h": 84,
+          "text": "A big maple tree, practically glowing."
+        },
+        {
+          "id": "forest",
+          "type": "look",
+          "x": 35,
+          "y": 55,
+          "w": 45,
+          "h": 25,
+          "text": "A valley full of evergreens."
+        },
+        {
+          "id": "range",
+          "type": "look",
+          "x": 63,
+          "y": 43,
+          "w": 25,
+          "h": 12,
+          "text": "More peaks to the east, still under snow."
+        },
+        {
+          "id": "path",
+          "type": "look",
+          "x": 16,
+          "y": 92,
+          "w": 42,
+          "h": 8,
+          "text": "A gravel path down to the picnic table."
+        },
+        {
+          "id": "fence",
+          "type": "look",
+          "x": 66,
+          "y": 76,
+          "w": 14,
+          "h": 24,
+          "text": "A rustic split-rail fence. Nobody's climbing over that."
+        },
+        {
+          "id": "trash",
+          "type": "look",
+          "x": 57,
+          "y": 88,
+          "w": 9,
+          "h": 12,
+          "text": "A trash can. Someone tossed an empty Buttersquatch latte cup. Respect."
+        },
+        {
           "id": "peak",
           "type": "look",
           "x": 30,
-          "y": 30,
-          "w": 30,
+          "y": 33,
+          "w": 32,
           "h": 20,
-          "text": "The mountains wave hello. They don't sing."
+          "text": "The big peak waves hello. It doesn't sing."
         },
         {
           "id": "gazebo",
@@ -492,11 +811,12 @@
         {
           "id": "fp-e",
           "type": "footprint",
-          "n": 32,
           "size": 1.15,
           "rot": 18,
           "x": 58,
-          "y": 93
+          "y": 93,
+          "col": 8,
+          "row": 4
         }
       ]
     },
@@ -525,6 +845,51 @@
       ],
       "hotspots": [
         {
+          "id": "sky",
+          "type": "look",
+          "x": 50,
+          "y": 0,
+          "w": 50,
+          "h": 35,
+          "text": "Sun through the trees."
+        },
+        {
+          "id": "fur",
+          "type": "look",
+          "x": 5,
+          "y": 30,
+          "w": 82,
+          "h": 25,
+          "text": "Bigfoot's fur, carved one chainsaw stroke at a time."
+        },
+        {
+          "id": "sign-green",
+          "type": "look",
+          "x": 0,
+          "y": 62,
+          "w": 5,
+          "h": 16,
+          "text": "A green sign hides behind Bigfoot. Shy, like him."
+        },
+        {
+          "id": "hiker-left",
+          "type": "look",
+          "x": 14,
+          "y": 54,
+          "w": 40,
+          "h": 46,
+          "text": "A happy hiker in a sun hat, ready for the trail."
+        },
+        {
+          "id": "hiker-right",
+          "type": "look",
+          "x": 56,
+          "y": 50,
+          "w": 40,
+          "h": 50,
+          "text": "A hiker in sunglasses, living his best Bigfoot life."
+        },
+        {
           "id": "bigfoot",
           "type": "sing",
           "sound": "mom-3",
@@ -538,11 +903,12 @@
         {
           "id": "fp-f",
           "type": "footprint",
-          "n": 22,
           "size": 0.55,
           "rot": -6,
           "x": 18,
-          "y": 92
+          "y": 92,
+          "col": 22,
+          "row": 3
         }
       ]
     },
@@ -569,7 +935,116 @@
           "label": "Back to the chalet"
         }
       ],
-      "hotspots": []
+      "hotspots": [
+        {
+          "id": "trees-left",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 38,
+          "h": 52,
+          "text": "Fresh spring green. Alder and maple."
+        },
+        {
+          "id": "sky",
+          "type": "look",
+          "x": 39,
+          "y": 0,
+          "w": 9,
+          "h": 30,
+          "text": "A sliver of blue sky."
+        },
+        {
+          "id": "trees-mid",
+          "type": "look",
+          "x": 48,
+          "y": 0,
+          "w": 18,
+          "h": 60,
+          "text": "Firs, straight as rails."
+        },
+        {
+          "id": "hemlock",
+          "type": "look",
+          "x": 84,
+          "y": 0,
+          "w": 16,
+          "h": 70,
+          "text": "A western hemlock, droopy tip and all."
+        },
+        {
+          "id": "fir",
+          "type": "look",
+          "x": 64,
+          "y": 14,
+          "w": 10,
+          "h": 58,
+          "text": "A Douglas fir. The railroad crews cut ones even bigger than this."
+        },
+        {
+          "id": "logs",
+          "type": "look",
+          "x": 0,
+          "y": 52,
+          "w": 49,
+          "h": 48,
+          "text": "A jumble of fallen logs, bleached silver. Winter storms do this."
+        },
+        {
+          "id": "big-log",
+          "type": "look",
+          "x": 4,
+          "y": 56,
+          "w": 36,
+          "h": 14,
+          "text": "This log has been lying here longer than you've been alive."
+        },
+        {
+          "id": "trail-end",
+          "type": "look",
+          "x": 43,
+          "y": 56,
+          "w": 8,
+          "h": 15,
+          "text": "The trail disappears into the trees. Onward!"
+        },
+        {
+          "id": "ferns",
+          "type": "look",
+          "x": 74,
+          "y": 62,
+          "w": 26,
+          "h": 24,
+          "text": "Sword ferns, everywhere."
+        },
+        {
+          "id": "moss",
+          "type": "look",
+          "x": 72,
+          "y": 86,
+          "w": 28,
+          "h": 14,
+          "text": "Moss on everything. Welcome to the Cascades."
+        },
+        {
+          "id": "boardwalk",
+          "type": "look",
+          "x": 48,
+          "y": 72,
+          "w": 26,
+          "h": 28,
+          "text": "A boardwalk over the soggy bits. It creaks in a friendly way."
+        },
+        {
+          "id": "trailhead",
+          "type": "look",
+          "x": 38,
+          "y": 58,
+          "w": 6,
+          "h": 10,
+          "text": "The Iron Goat Trail follows the old Great Northern grade. Trains ran here until 1929."
+        }
+      ]
     },
     {
       "id": "trail-creek",
@@ -596,6 +1071,51 @@
       ],
       "hotspots": [
         {
+          "id": "cedar",
+          "type": "look",
+          "x": 33,
+          "y": 0,
+          "w": 8,
+          "h": 40,
+          "text": "A big cedar."
+        },
+        {
+          "id": "grade",
+          "type": "look",
+          "x": 18,
+          "y": 33,
+          "w": 22,
+          "h": 20,
+          "text": "The old railroad grade keeps going."
+        },
+        {
+          "id": "boulders",
+          "type": "look",
+          "x": 0,
+          "y": 55,
+          "w": 15,
+          "h": 30,
+          "text": "Mossy boulders."
+        },
+        {
+          "id": "ferns",
+          "type": "look",
+          "x": 62,
+          "y": 52,
+          "w": 38,
+          "h": 24,
+          "text": "Ferns and devil's club. Don't grab the devil's club."
+        },
+        {
+          "id": "bench",
+          "type": "look",
+          "x": 0,
+          "y": 86,
+          "w": 100,
+          "h": 14,
+          "text": "A fallen log makes a handy bench."
+        },
+        {
           "id": "creek",
           "type": "look",
           "x": 25,
@@ -603,6 +1123,15 @@
           "w": 35,
           "h": 25,
           "text": "Cold, clear, and loud. No Mom in there."
+        },
+        {
+          "id": "rock",
+          "type": "look",
+          "x": 44,
+          "y": 61,
+          "w": 11,
+          "h": 9,
+          "text": "A rock in the middle of the stream. Not a footprint. You checked."
         }
       ]
     },
@@ -631,15 +1160,42 @@
       ],
       "hotspots": [
         {
-          "id": "singer-2",
-          "type": "singer",
-          "n": 2,
-          "ring": 3,
+          "id": "floor",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 32,
+          "h": 45,
+          "text": "The forest floor, soft and spongy."
+        },
+        {
+          "id": "leaves-right",
+          "type": "look",
+          "x": 74,
+          "y": 14,
+          "w": 26,
+          "h": 62,
+          "text": "More trillium leaves."
+        },
+        {
+          "id": "leaves",
+          "type": "look",
+          "x": 30,
+          "y": 55,
+          "w": 40,
+          "h": 45,
+          "text": "Trillium leaves come in threes. So do the petals."
+        },
+        {
+          "id": "trillium",
+          "type": "sing",
           "x": 42,
           "y": 28,
           "w": 24,
           "h": 30,
-          "text": "The pink trillium sings note #2."
+          "text": "The pink trillium hums along. Just for fun.",
+          "sound": "mom-2",
+          "pitch": "random"
         }
       ]
     },
@@ -668,15 +1224,51 @@
       ],
       "hotspots": [
         {
-          "id": "singer-5",
-          "type": "singer",
-          "n": 5,
-          "ring": 3,
+          "id": "canopy",
+          "type": "look",
+          "x": 40,
+          "y": 0,
+          "w": 40,
+          "h": 30,
+          "text": "Mossy branches arch over the water."
+        },
+        {
+          "id": "ferns",
+          "type": "look",
+          "x": 0,
+          "y": 38,
+          "w": 28,
+          "h": 25,
+          "text": "Sword ferns cling to the bank."
+        },
+        {
+          "id": "top",
+          "type": "look",
+          "x": 15,
+          "y": 20,
+          "w": 25,
+          "h": 20,
+          "text": "The falls start up here, white with snowmelt."
+        },
+        {
+          "id": "rocks",
+          "type": "look",
+          "x": 25,
+          "y": 70,
+          "w": 20,
+          "h": 15,
+          "text": "Slippery rocks. Watch your step."
+        },
+        {
+          "id": "falls",
+          "type": "sing",
           "x": 60,
           "y": 40,
           "w": 25,
           "h": 45,
-          "text": "The waterfall gurgles note #5."
+          "text": "The waterfall burbles \"Mommmm\". Just for fun.",
+          "sound": "mom-1",
+          "pitch": -3
         }
       ]
     },
@@ -705,15 +1297,42 @@
       ],
       "hotspots": [
         {
-          "id": "singer-1",
+          "id": "litter",
+          "type": "look",
+          "x": 0,
+          "y": 15,
+          "w": 25,
+          "h": 45,
+          "text": "Twigs and last year's leaves."
+        },
+        {
+          "id": "leaves",
+          "type": "look",
+          "x": 0,
+          "y": 60,
+          "w": 100,
+          "h": 40,
+          "text": "Big, shiny trillium leaves."
+        },
+        {
+          "id": "shy",
+          "type": "look",
+          "x": 87,
+          "y": 44,
+          "w": 13,
+          "h": 15,
+          "text": "Another trillium! This one's shy."
+        },
+        {
+          "id": "singer-4",
           "type": "singer",
-          "n": 1,
-          "ring": 4,
+          "n": 4,
+          "ring": 1,
           "x": 38,
           "y": 24,
           "w": 26,
           "h": 32,
-          "text": "The white trillium sings note #1."
+          "text": "The white trillium sings note #4."
         }
       ]
     },
@@ -741,6 +1360,51 @@
         }
       ],
       "hotspots": [
+        {
+          "id": "sun",
+          "type": "look",
+          "x": 36,
+          "y": 0,
+          "w": 12,
+          "h": 7,
+          "text": "Bright! You can't look straight at it."
+        },
+        {
+          "id": "truss",
+          "type": "look",
+          "x": 0,
+          "y": 8,
+          "w": 40,
+          "h": 32,
+          "text": "Timber trusses, bolted with iron."
+        },
+        {
+          "id": "ridges",
+          "type": "look",
+          "x": 14,
+          "y": 42,
+          "w": 24,
+          "h": 14,
+          "text": "Snowy ridges across the valley."
+        },
+        {
+          "id": "railing",
+          "type": "look",
+          "x": 0,
+          "y": 58,
+          "w": 40,
+          "h": 40,
+          "text": "The railing is sturdy. Don't lean too hard."
+        },
+        {
+          "id": "post",
+          "type": "look",
+          "x": 80,
+          "y": 14,
+          "w": 14,
+          "h": 82,
+          "text": "A huge timber post, rough with splinters."
+        },
         {
           "id": "voicemail",
           "type": "voicemail",
@@ -778,15 +1442,42 @@
       ],
       "hotspots": [
         {
-          "id": "singer-4",
+          "id": "branches",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 30,
+          "h": 100,
+          "text": "Alder branches criss-cross like a fence."
+        },
+        {
+          "id": "branches-right",
+          "type": "look",
+          "x": 70,
+          "y": 0,
+          "w": 30,
+          "h": 100,
+          "text": "More branches. The skunk cabbage likes its privacy."
+        },
+        {
+          "id": "pool",
+          "type": "look",
+          "x": 25,
+          "y": 88,
+          "w": 50,
+          "h": 12,
+          "text": "A muddy little pool. It smells about how you'd expect."
+        },
+        {
+          "id": "singer-6",
           "type": "singer",
-          "n": 4,
-          "ring": 4,
+          "n": 6,
+          "ring": 5,
           "x": 32,
           "y": 26,
           "w": 30,
           "h": 28,
-          "text": "The skunk cabbage sings note #4. Pee-yew."
+          "text": "The skunk cabbage sings note #6. Pee-yew."
         }
       ]
     },
@@ -815,15 +1506,42 @@
       ],
       "hotspots": [
         {
-          "id": "singer-3",
+          "id": "cedar",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 60,
+          "text": "A cedar trunk, red and stringy."
+        },
+        {
+          "id": "vine-maple",
+          "type": "look",
+          "x": 15,
+          "y": 0,
+          "w": 85,
+          "h": 38,
+          "text": "Vine maple leaves, glowing green."
+        },
+        {
+          "id": "log",
+          "type": "look",
+          "x": 0,
+          "y": 60,
+          "w": 90,
+          "h": 40,
+          "text": "A big mossy log, the squirrel's dining table."
+        },
+        {
+          "id": "singer-5",
           "type": "singer",
-          "n": 3,
+          "n": 5,
           "ring": 2,
           "x": 45,
           "y": 38,
           "w": 25,
           "h": 28,
-          "text": "The squirrel chirps note #3."
+          "text": "The squirrel chirps note #5."
         }
       ]
     },
@@ -852,15 +1570,42 @@
       ],
       "hotspots": [
         {
-          "id": "singer-6",
+          "id": "hemlock",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 50,
+          "h": 30,
+          "text": "A hemlock sprig."
+        },
+        {
+          "id": "ferns",
+          "type": "look",
+          "x": 62,
+          "y": 22,
+          "w": 38,
+          "h": 40,
+          "text": "Last year's ferns, crunchy and brown."
+        },
+        {
+          "id": "stick",
+          "type": "look",
+          "x": 70,
+          "y": 62,
+          "w": 16,
+          "h": 38,
+          "text": "A stick. Definitely a stick. Probably a stick."
+        },
+        {
+          "id": "singer-7",
           "type": "singer",
-          "n": 6,
-          "ring": 1,
+          "n": 7,
+          "ring": 3,
           "x": 45,
           "y": 33,
           "w": 22,
           "h": 58,
-          "text": "The snake hisses note #6. Sssssmom."
+          "text": "The snake hisses note #7. Sssssmom."
         }
       ]
     },
@@ -889,13 +1634,49 @@
       ],
       "hotspots": [
         {
+          "id": "clouds",
+          "type": "look",
+          "x": 44,
+          "y": 6,
+          "w": 38,
+          "h": 20,
+          "text": "Puffy clouds over the Cascades."
+        },
+        {
+          "id": "maple",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 14,
+          "h": 80,
+          "text": "A big maple frames the view."
+        },
+        {
+          "id": "ridge-left",
+          "type": "look",
+          "x": 14,
+          "y": 48,
+          "w": 34,
+          "h": 30,
+          "text": "A forested ridge, green all the way up."
+        },
+        {
+          "id": "ridge-right",
+          "type": "look",
+          "x": 58,
+          "y": 32,
+          "w": 42,
+          "h": 48,
+          "text": "The far valley wall. Every tree on it is a Christmas tree."
+        },
+        {
           "id": "peak2",
           "type": "look",
-          "x": 50,
-          "y": 50,
-          "w": 18,
-          "h": 18,
-          "text": "Still snow up there."
+          "x": 33,
+          "y": 55,
+          "w": 20,
+          "h": 12,
+          "text": "A snowy peak in the gap. Still snow up there."
         }
       ]
     },
@@ -931,13 +1712,50 @@
       ],
       "hotspots": [
         {
-          "id": "milepost",
+          "id": "sky",
           "type": "look",
-          "x": 20,
-          "y": 58,
-          "w": 10,
-          "h": 16,
-          "text": "Mile post 1715. That's miles from St. Paul, Minnesota, where the Great Northern began."
+          "x": 10,
+          "y": 0,
+          "w": 50,
+          "h": 30,
+          "text": "Blue sky. Perfect hiking weather."
+        },
+        {
+          "id": "forest",
+          "type": "look",
+          "x": 38,
+          "y": 36,
+          "w": 24,
+          "h": 26,
+          "text": "A wall of evergreens."
+        },
+        {
+          "id": "trickle",
+          "type": "look",
+          "x": 55,
+          "y": 64,
+          "w": 7,
+          "h": 26,
+          "text": "Water trickles down the old concrete."
+        },
+        {
+          "id": "snowshed",
+          "type": "look",
+          "x": 62,
+          "y": 0,
+          "w": 38,
+          "h": 90,
+          "text": "Concrete walls built to keep avalanches off the tracks. Some of them are over a hundred years old."
+        },
+        {
+          "id": "num-1715",
+          "type": "number",
+          "x": 27,
+          "y": 62,
+          "w": 12,
+          "h": 14,
+          "text": "Mile post 1715. That's miles from St. Paul, Minnesota, where the Great Northern began. You jot down 1715 in your notebook.",
+          "note": "1715"
         }
       ]
     },
@@ -982,7 +1800,53 @@
           "label": "Snowshed"
         }
       ],
-      "hotspots": []
+      "hotspots": [
+        {
+          "id": "cliff",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 34,
+          "h": 80,
+          "text": "A sheer rock wall, blasted out by railroad crews."
+        },
+        {
+          "id": "alders",
+          "type": "look",
+          "x": 58,
+          "y": 0,
+          "w": 42,
+          "h": 58,
+          "text": "Alders lean over the tunnel."
+        },
+        {
+          "id": "ferns",
+          "type": "look",
+          "x": 50,
+          "y": 74,
+          "w": 50,
+          "h": 26,
+          "text": "Ferns everywhere."
+        },
+        {
+          "id": "boardwalk",
+          "type": "look",
+          "x": 33,
+          "y": 74,
+          "w": 16,
+          "h": 22,
+          "text": "A little boardwalk leads to the tunnel."
+        },
+        {
+          "id": "mouth",
+          "type": "look",
+          "x": 37,
+          "y": 51,
+          "w": 19,
+          "h": 20,
+          "text": "The tunnel mouth. Cool air breathes out of it."
+        }
+      ]
     },
     {
       "id": "tunnel-graffiti",
@@ -1012,14 +1876,42 @@
       ],
       "hotspots": [
         {
+          "id": "tags",
+          "type": "look",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "h": 40,
+          "text": "Graffiti tags, layered over each other."
+        },
+        {
+          "id": "argus",
+          "type": "look",
+          "x": 72,
+          "y": 62,
+          "w": 16,
+          "h": 14,
+          "text": "Graffiti: ARGUS. Whoever that is."
+        },
+        {
+          "id": "light",
+          "type": "look",
+          "x": 28,
+          "y": 38,
+          "w": 36,
+          "h": 38,
+          "text": "Daylight at the end of the tunnel."
+        },
+        {
           "id": "plate-15",
           "type": "plate",
           "n": 15,
-          "symbol": "circle",
-          "color": "green",
+          "color": "yellow",
           "x": 10,
           "y": 60,
-          "size": 1
+          "size": 1,
+          "shape": "circle",
+          "count": 2
         }
       ]
     },
@@ -1051,14 +1943,33 @@
       ],
       "hotspots": [
         {
+          "id": "ribs",
+          "type": "look",
+          "x": 20,
+          "y": 0,
+          "w": 60,
+          "h": 40,
+          "text": "Concrete ribs, cast one section at a time."
+        },
+        {
+          "id": "far",
+          "type": "look",
+          "x": 44,
+          "y": 64,
+          "w": 16,
+          "h": 22,
+          "text": "The tunnel goes on... and on... and on."
+        },
+        {
           "id": "plate-13",
           "type": "plate",
           "n": 13,
-          "symbol": "star",
-          "color": "blue",
+          "color": "red",
           "x": 83,
           "y": 50,
-          "size": 1
+          "size": 1,
+          "shape": "triangle",
+          "count": 2
         }
       ]
     },
@@ -1090,14 +2001,42 @@
       ],
       "hotspots": [
         {
+          "id": "timbers",
+          "type": "look",
+          "x": 30,
+          "y": 5,
+          "w": 55,
+          "h": 25,
+          "text": "Old timber sets hold up the roof. Mostly."
+        },
+        {
+          "id": "scott",
+          "type": "look",
+          "x": 9,
+          "y": 70,
+          "w": 7,
+          "h": 22,
+          "text": "Someone scratched their name into the post. Classic."
+        },
+        {
+          "id": "beam",
+          "type": "look",
+          "x": 0,
+          "y": 78,
+          "w": 30,
+          "h": 22,
+          "text": "A fallen timber. Watch your head, and your toes."
+        },
+        {
           "id": "plate-16",
           "type": "plate",
           "n": 16,
-          "symbol": "moon",
           "color": "yellow",
           "x": 22,
           "y": 52,
-          "size": 1
+          "size": 1,
+          "shape": "crescent",
+          "count": 8
         }
       ]
     },
@@ -1129,14 +2068,42 @@
       ],
       "hotspots": [
         {
+          "id": "rock",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 30,
+          "h": 100,
+          "text": "Rough rock walls, still scarred from the drills."
+        },
+        {
+          "id": "broken",
+          "type": "look",
+          "x": 30,
+          "y": 60,
+          "w": 20,
+          "h": 22,
+          "text": "Splintered timbers."
+        },
+        {
+          "id": "dark",
+          "type": "look",
+          "x": 45,
+          "y": 47,
+          "w": 18,
+          "h": 23,
+          "text": "Darkness. More darkness."
+        },
+        {
           "id": "plate-14",
           "type": "plate",
           "n": 14,
-          "symbol": "triangle",
           "color": "red",
           "x": 80,
           "y": 28,
-          "size": 1
+          "size": 1,
+          "shape": "heart",
+          "count": 2
         }
       ]
     },
@@ -1163,7 +2130,35 @@
           "label": "Back"
         }
       ],
-      "hotspots": []
+      "hotspots": [
+        {
+          "id": "ceiling",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 26,
+          "text": "The roof is rubble and river rock. Don't sneeze."
+        },
+        {
+          "id": "splinters",
+          "type": "look",
+          "x": 20,
+          "y": 28,
+          "w": 50,
+          "h": 52,
+          "text": "Splintered timbers hang down like stalactites."
+        },
+        {
+          "id": "collapse",
+          "type": "look",
+          "x": 74,
+          "y": 45,
+          "w": 16,
+          "h": 55,
+          "text": "Another collapse. Nope."
+        }
+      ]
     },
     {
       "id": "tunnel-flooded",
@@ -1190,6 +2185,33 @@
         }
       ],
       "hotspots": [
+        {
+          "id": "arch",
+          "type": "look",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 20,
+          "text": "A concrete arch, streaked with a century of drips."
+        },
+        {
+          "id": "wall",
+          "type": "look",
+          "x": 68,
+          "y": 24,
+          "w": 32,
+          "h": 56,
+          "text": "Sunlight on the old concrete."
+        },
+        {
+          "id": "water",
+          "type": "look",
+          "x": 0,
+          "y": 80,
+          "w": 60,
+          "h": 20,
+          "text": "Ankle-deep water. Your socks are doomed."
+        },
         {
           "id": "gate",
           "type": "lock",
@@ -1220,6 +2242,69 @@
       ],
       "hotspots": [
         {
+          "id": "trees",
+          "type": "look",
+          "x": 68,
+          "y": 0,
+          "w": 32,
+          "h": 28,
+          "text": "Forest crowds in around the old tracks."
+        },
+        {
+          "id": "cupola",
+          "type": "look",
+          "x": 28,
+          "y": 0,
+          "w": 24,
+          "h": 15,
+          "text": "The cupola, where the conductor kept an eye on the train."
+        },
+        {
+          "id": "name",
+          "type": "look",
+          "x": 9,
+          "y": 23,
+          "w": 20,
+          "h": 7,
+          "text": "GREAT NORTHERN, in gold letters."
+        },
+        {
+          "id": "windows",
+          "type": "look",
+          "x": 3,
+          "y": 30,
+          "w": 20,
+          "h": 11,
+          "text": "Caboose windows, dusty."
+        },
+        {
+          "id": "motto",
+          "type": "look",
+          "x": 10,
+          "y": 50,
+          "w": 21,
+          "h": 5,
+          "text": "Painted along the side: THE BEST WAY IS THE SAFE WAY. Good advice for tunnels."
+        },
+        {
+          "id": "wheels",
+          "type": "look",
+          "x": 0,
+          "y": 58,
+          "w": 50,
+          "h": 14,
+          "text": "Rusty wheels on rusty rails. This caboose isn't going anywhere."
+        },
+        {
+          "id": "tag",
+          "type": "look",
+          "x": 7,
+          "y": 40,
+          "w": 9,
+          "h": 10,
+          "text": "Someone tagged the caboose. Rude."
+        },
+        {
           "id": "medallion",
           "type": "goat",
           "x": 34,
@@ -1246,8 +2331,32 @@
           "w": 20,
           "h": 60,
           "text": "\"MOM MOM MOM!\""
+        },
+        {
+          "id": "num-x294",
+          "type": "number",
+          "note": "x294",
+          "x": 15,
+          "y": 44,
+          "w": 10,
+          "h": 7,
+          "text": "Painted on the side of the caboose: X294. You jot it down in your notebook."
         }
       ]
+    }
+  ],
+  "numbers": [
+    {
+      "id": "num-1998",
+      "label": "Stamped under the porch"
+    },
+    {
+      "id": "num-1715",
+      "label": "Mile post"
+    },
+    {
+      "id": "num-x294",
+      "label": "Painted on the caboose"
     }
   ]
 }

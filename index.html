@@ -23,19 +23,23 @@
 </head>
 <body>
 <main class="game" id="game">
-  <header class="topbar">
-    <div class="title-row">
-      <a class="home" href="https://andrewmacheret.com/">
-        <img src="https://andrewmacheret.com/favicon.svg" alt="andrewmacheret.com" width="20" height="20">
-      </a>
-      <span class="slash" aria-hidden="true">/</span>
-      <h1>Power Trip <span class="chapter">Chapter 1: The Iron Goat</span></h1>
+  <header class="topbar header">
+    <div>
+      <div class="title-row">
+        <a class="home" href="https://andrewmacheret.com/">
+          <img src="https://andrewmacheret.com/favicon.svg" alt="andrewmacheret.com" width="20" height="20">
+        </a>
+        <span class="slash" aria-hidden="true">/</span>
+        <h1>Power Trip</h1>
+      </div>
+      <p>Chapter 1: The Iron Goat</p>
     </div>
     <nav class="tools" aria-label="Game">
       <button class="control small" id="btn-map" type="button" title="Trail map (M)">🗺️ <span>Map</span></button>
       <button class="control small" id="btn-hint" type="button" title="Hints (H)">💡 <span>Hint</span></button>
       <button class="control small" id="btn-family" type="button" title="Play with family">👪 <span id="family-label">Play with family</span></button>
-      <button class="control small round" id="btn-sound" type="button" title="Sound on" aria-label="Sound on">🔊</button>
+      <button class="control small round" id="btn-music" type="button" title="Music on" aria-label="Music on" aria-pressed="true">🎵</button>
+      <button class="control small" id="btn-reset" type="button" title="Reset game">↺ <span>Reset</span></button>
     </nav>
   </header>
 

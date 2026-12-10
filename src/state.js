@@ -1,5 +1,7 @@
 // Saved progress in localStorage, so a refresh or rejoin picks up where you left off.
-const KEY = 'power-trip:v1';
+// v2: the round-two puzzles changed, so old saves can't be reused (except the player's name).
+const KEY = 'power-trip:v2';
+const OLD_KEY = 'power-trip:v1';
 
 export function freshState(chapter) {
   return {
@@ -12,7 +14,7 @@ export function freshState(chapter) {
     hints: {},
     goat: chapter.goat.start,
     room: '',
-    muted: false,
+    music: true,
     introSeen: false,
     ended: false
   };
@@ -23,6 +25,8 @@ export function loadState(chapter) {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved === 'object') return { ...fresh, ...saved };
+    const old = JSON.parse(localStorage.getItem(OLD_KEY) || 'null');
+    if (old && typeof old === 'object') return { ...fresh, name: old.name || '', room: old.room || '' };
   } catch {
     // ignore broken saves
   }
