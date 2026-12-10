@@ -8,7 +8,7 @@ Power Trip is a point-and-click escape room built from the photos and videos of 
 
 Play alone, or pick **Play with family** to share a room code. Everyone plays their own game, and a crew panel shows how far each person has gotten. The ending waits until the whole crew reaches the caboose.
 
-See it running at [andrewmacheret.com/projects/power-trip](https://andrewmacheret.com/projects/power-trip/).
+See it running at [andrewmacheret.com/projects/power-trip](https://andrewmacheret.com/projects/power-trip).
 
 ![Power Trip screenshot](docs/screenshot.jpg?raw=true "Power Trip screenshot")
 
