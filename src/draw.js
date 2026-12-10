@@ -21,7 +21,7 @@ export function footprintShape(col, row, color = '#3a2414', paint = '#ffe9b0') {
     .map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.15}"/>`)
     .join('');
   return `<g fill="${color}">${toes}<path d="M30 99C15 99 9 86 11 72C13 58 6 48 9 36C11 26 19 21 31 21C43 21 51 27 51 39C51 51 47 60 49 73C51 87 45 99 30 99Z"/></g>
-<text x="30" y="70" text-anchor="middle" font-family="Georgia, serif" font-weight="700" fill="${paint}"><tspan font-size="${String(col).length > 1 ? 20 : 23}">${col}</tspan><tspan font-size="17" dx="1">${row}</tspan></text>`;
+<text x="30" y="70" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-weight="700" fill="${paint}" style="font-variant-numeric: lining-nums"><tspan font-size="${String(col).length > 1 ? 21 : 25}">${col}</tspan><tspan font-size="15" dx="1">${row}</tspan></text>`;
 }
 
 export function footprintSVG(col, row, height) {

@@ -165,31 +165,16 @@
     "text": "Today's treats, each with a little name card.",
     "treats": [
       {
-        "emoji": "🍕",
-        "name": "Pizza",
-        "shape": "triangle"
-      },
-      {
-        "emoji": "🧇",
-        "name": "Waffle"
-      },
-      {
-        "emoji": "🥨",
-        "name": "Pretzel",
-        "shape": "heart"
-      },
-      {
-        "emoji": "🌭",
-        "name": "Hot dog"
-      },
-      {
-        "emoji": "🍩",
-        "name": "Donut",
-        "shape": "circle"
-      },
-      {
         "emoji": "🥖",
         "name": "Baguette"
+      },
+      {
+        "emoji": "🌯",
+        "name": "Burrito"
+      },
+      {
+        "emoji": "🍫",
+        "name": "Chocolate bar"
       },
       {
         "emoji": "🥐",
@@ -197,16 +182,31 @@
         "shape": "crescent"
       },
       {
-        "emoji": "🍫",
-        "name": "Chocolate bar"
+        "emoji": "🍩",
+        "name": "Donut",
+        "shape": "circle"
       },
       {
         "emoji": "🍟",
         "name": "Fries"
       },
       {
-        "emoji": "🌯",
-        "name": "Burrito"
+        "emoji": "🌭",
+        "name": "Hot dog"
+      },
+      {
+        "emoji": "🍕",
+        "name": "Pizza",
+        "shape": "triangle"
+      },
+      {
+        "emoji": "🥨",
+        "name": "Pretzel",
+        "shape": "heart"
+      },
+      {
+        "emoji": "🧇",
+        "name": "Waffle"
       }
     ]
   },
