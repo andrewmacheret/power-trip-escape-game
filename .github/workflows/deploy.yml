@@ -1,0 +1,73 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'scripts/**'
+      - '.github/workflows/canary.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  S3_PATH: s3://andrewmacheret.com/projects/power-trip
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  deploy:
+    needs: build
+    # Forks don't have AWS_ROLE_ARN, so they only run the tests
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      # The page can be opened at /projects/power-trip without a trailing slash, so relative URLs
+      # need a base to stay in this folder. Added here rather than in the HTML so local dev still works.
+      - name: Add base URL
+        run: |
+          sed -i '0,/<head>/s||<head>\n<base href="/projects/power-trip/">|' dist/index.html
+          grep -L '<base href="/projects/power-trip/">' dist/index.html | (! grep .)
+      # Everything under projects/power-trip comes from this repo, so --delete is safe.
+      # Files in assets/ have a content hash in their name, so they can be cached forever.
+      # Photos, sounds and clips keep their names, so they get a week.
+      - name: Upload to S3
+        run: |
+          aws s3 sync dist "$S3_PATH" --delete --exclude index.html --exclude 'media/*' --exclude 'healthcheck/*' \
+            --cache-control 'public, max-age=31536000, immutable'
+          aws s3 sync dist/media "$S3_PATH/media" --delete --cache-control 'public, max-age=604800'
+          aws s3 cp dist/index.html "$S3_PATH/index.html" --cache-control 'no-cache'
+          aws s3 sync dist/healthcheck "$S3_PATH/healthcheck" --delete --cache-control 'no-cache'
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths '/projects/power-trip/*'

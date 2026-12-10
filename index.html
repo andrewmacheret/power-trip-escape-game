@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d0c">
+
+<!-- open graph -->
+<meta property="og:url" content="https://andrewmacheret.com/projects/power-trip/" />
+<meta property="og:image" content="https://andrewmacheret.com/projects/power-trip/media/photos/caboose.jpg" />
+<meta property="og:title" content="Power Trip, Chapter 1: The Iron Goat" />
+<meta property="og:description" content="A point-and-click escape room built from a family road trip. Find Bigfoot's footprints, call your mom, and get through the dark tunnels of the old Great Northern line." />
+<meta property="og:type" content="website" />
+
+<!-- title -->
+<title>Power Trip</title>
+<script async src="https://andrewmacheret.com/analytics.js"></script>
+<meta name="description" content="Power Trip is a point-and-click escape room built from a family road trip. Chapter 1, The Iron Goat: find Bigfoot's footprints, call your mom, and get through the dark tunnels of the old Great Northern line. Play alone or with family." />
+<link rel="canonical" href="https://andrewmacheret.com/projects/power-trip/" />
+<link rel="stylesheet" href="https://andrewmacheret.com/projects.css" />
+<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+<main class="game" id="game">
+  <header class="topbar">
+    <div class="title-row">
+      <a class="home" href="https://andrewmacheret.com/">
+        <img src="https://andrewmacheret.com/favicon.svg" alt="andrewmacheret.com" width="20" height="20">
+      </a>
+      <span class="slash" aria-hidden="true">/</span>
+      <h1>Power Trip <span class="chapter">Chapter 1: The Iron Goat</span></h1>
+    </div>
+    <nav class="tools" aria-label="Game">
+      <button class="control small" id="btn-map" type="button" title="Trail map (M)">🗺️ <span>Map</span></button>
+      <button class="control small" id="btn-hint" type="button" title="Hints (H)">💡 <span>Hint</span></button>
+      <button class="control small" id="btn-family" type="button" title="Play with family">👪 <span id="family-label">Play with family</span></button>
+      <button class="control small round" id="btn-sound" type="button" title="Sound on" aria-label="Sound on">🔊</button>
+    </nav>
+  </header>
+
+  <div class="body" id="body">
+    <section class="stage-wrap">
+      <div class="stage-box" id="stage-box">
+        <div class="scene" id="scene"></div>
+      </div>
+      <div class="below">
+        <p class="caption" id="caption" aria-live="polite"></p>
+        <div class="scene-panel" id="scene-panel"></div>
+      </div>
+    </section>
+    <aside class="drawer" id="drawer" hidden>
+      <button class="drawer-tab" id="drawer-tab" type="button" aria-expanded="true" title="Show or hide the crew">
+        <span class="drawer-tab-icon" aria-hidden="true">👪</span>
+        <span class="drawer-tab-text">Crew</span>
+      </button>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <footer class="inventory" id="inventory" aria-label="Backpack"></footer>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog class="modal" id="modal"></dialog>
+<div class="dev" id="dev" hidden></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

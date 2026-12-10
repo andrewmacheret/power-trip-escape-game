@@ -1,0 +1,58 @@
+# power-trip-escape-game
+
+[![Build and deploy](https://github.com/andrewmacheret/power-trip-escape-game/actions/workflows/deploy.yml/badge.svg)](https://github.com/andrewmacheret/power-trip-escape-game/actions/workflows/deploy.yml) [![Canary](https://github.com/andrewmacheret/power-trip-escape-game/actions/workflows/canary.yml/badge.svg)](https://github.com/andrewmacheret/power-trip-escape-game/actions/workflows/canary.yml) [![License](https://img.shields.io/badge/license-MIT-lightgray.svg)](https://github.com/andrewmacheret/power-trip-escape-game/blob/main/LICENSE.md)
+
+Power Trip is a point-and-click escape room built from the photos and videos of a family road trip through Washington.
+
+**Chapter 1: The Iron Goat** starts at the Espresso Chalet on Highway 2 and follows the old Great Northern line along the Iron Goat Trail. Search the photos for clues, follow Bigfoot's footprints, call your mom, light up the dark tunnels, and get the old goat back on his feet.
+
+Play alone, or pick **Play with family** to share a room code. Everyone plays their own game, and a crew panel shows how far each person has gotten. The ending waits until the whole crew reaches the caboose.
+
+See it running at [andrewmacheret.com/projects/power-trip](https://andrewmacheret.com/projects/power-trip/).
+
+![Power Trip screenshot](docs/screenshot.jpg?raw=true "Power Trip screenshot")
+
+## How it works
+
+- Plain JavaScript and [Vite](https://vite.dev/), no framework. Everything in a chapter (scenes, exits, hotspots, clues, hints and hashed answers) lives in `src/chapter1.json`, and `src/main.js` draws it with reusable pieces: scene viewer, hotspots, flashlight beam, ring keypad, letter lock, goat dial and crew drawer. The next chapter is mostly a new JSON file and photos.
+- Drawings like footprints, plates, the lockbox and the gate are SVG on top of the photos, so the photos aren't edited.
+- Sounds are the family singing "Mom Mom Mom", pitch-shifted in the browser with the Web Audio API. Other effects are synthesized.
+- Progress is saved in `localStorage`.
+- Family play is peer-to-peer over WebRTC with [Trystero](https://github.com/dmotz/trystero). Public Nostr relays only introduce the browsers to each other, so there's no server. Each player shares only their name, area and puzzle progress. If the browsers can't connect, everyone can still play alone.
+
+## Development
+
+Needs Node.js 24.
+
+```bash
+npm install
+
+# dev server on http://localhost:5173
+npm run dev
+
+# checks that the clues spell the answers and every scene, photo and sound exists
+npm test
+
+# production build in dist/
+npm run build
+```
+
+Add `?dev` to the URL for a panel that solves puzzles, jumps to any scene, adds fake family members and outlines every hotspot.
+
+`scripts/export-assets.sh` is the one-time export of photos, sounds and clips from Andrew's Immich server into `public/media`. The results are committed, so you don't need it to run the game.
+
+## Health check
+
+Once a day, the Canary workflow (`.github/workflows/canary.yml`) checks the page, its scripts and styles, a photo and a sound. It's started by [andrewmacheret/canary](https://github.com/andrewmacheret/canary).
+
+## Deploy
+
+Pushes to `main` run the tests, build the site, copy `dist/` to `s3://andrewmacheret.com/projects/power-trip`, and clear the CloudFront cache through GitHub Actions (see `.github/workflows/deploy.yml`). The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable, and reads the CloudFront distribution ID from the `CLOUDFRONT_DISTRIBUTION_ID` repo variable.
+
+## Run your own copy
+
+Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#running-your-own-copy-of-a-project) for hosting and the deploy workflow. There's nothing else to set up.
+
+## Credits
+
+Photos, videos and singing by the Macheret family, shared under this repo's MIT license. Emoji are drawn by your device.

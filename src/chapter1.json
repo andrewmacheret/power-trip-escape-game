@@ -1,0 +1,1253 @@
+{
+  "id": "chapter1",
+  "title": "The Iron Goat",
+  "start": "chalet-sign",
+  "intro": "Before the grid, there was coal. Retrace the first day: grab a latte from Bigfoot, hike the old Great Northern line, get through the tunnels, and fire up the Iron Goat.",
+  "areas": {
+    "chalet": "Espresso Chalet",
+    "trail": "Iron Goat Trail",
+    "tunnels": "Tunnels",
+    "caboose": "Caboose"
+  },
+  "puzzles": [
+    {
+      "id": "p1",
+      "name": "The Buttersquatch Latte",
+      "icon": "☕",
+      "clip": "sasquatch",
+      "clipTitle": "Mom Mom Mom, at the Sasquatch",
+      "solvedText": "Click! The lockbox opens. Inside: a Northwest Forest Pass. (Yes, you really needed one.) The trail is open.",
+      "toast": "{name} found the Forest Pass 🌲",
+      "hints": [
+        "Bigfoot left small painted footprints around the Espresso Chalet. Check all five chalet photos, including the ground.",
+        "There are 6 footprints, all different sizes. Open them in your backpack to compare them. The number on each one points to a letter on the big sign.",
+        "Smallest to biggest: 22, 27, 6, 18, 32, 11. Count only the letters on the sign, starting with the B of BUTTERSQUATCH as 1."
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Call Your Mom",
+      "icon": "📞",
+      "clip": "trestle",
+      "clipTitle": "Mom Mom Mom, on the trestle",
+      "solvedText": "Mom picks up! \"Hi sweetie! Did you bring a flashlight? Those tunnels are dark. I put one in your backpack.\"",
+      "toast": "{name} called Mom 📞",
+      "hints": [
+        "Your phone buzzed somewhere on the trail. Look around the wooden trestle bridge.",
+        "The painted target past the mile post is a phone, and each ring sings one note. Ring 1 is the center. The flowers and critters along the trail sing too, and they're numbered.",
+        "Each numbered singer shows which ring to press. In order 1 to 6, press rings 4, 3, 2, 4, 3, 1."
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Tunnel Vision",
+      "icon": "🔦",
+      "solvedText": "The padlock drops into the water with a splash. The gate swings open, and daylight pours in.",
+      "toast": "{name} got through the tunnels 🔦",
+      "hints": [
+        "Move your flashlight slowly around each dark tunnel. Every tunnel has a numbered plate hidden somewhere.",
+        "Each plate has a colored sticker. The pastry case at the chalet (inside, by the Sasquatch carving) labels its treats with stickers and letters. Color matters!",
+        "Plates in order 13, 14, 15, 16: blue star, red triangle, green circle, yellow moon. That's I, R, O, N."
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "The Iron Goat",
+      "icon": "🐐",
+      "clip": "caboose",
+      "clipTitle": "Mom Mom Mom, at the caboose",
+      "solvedText": "The door creaks open...",
+      "toast": "{name} fired up the Iron Goat 🐐",
+      "hints": [
+        "The door wants two 4-letter words. You already know the first one.",
+        "Click the goat logo on the caboose. Turn the ring until the goat stands on his feet, then read the numbered markers.",
+        "With the goat upright, markers 1 to 4 read G, O, A, T. The door code is IRONGOAT."
+      ]
+    }
+  ],
+  "locks": {
+    "p1": {
+      "title": "Northwest Forest Pass lockbox",
+      "text": "A lockbox is chained to the trailhead sign. Scratched into the lid: \"Buttersquatch was here. Follow my footprints from smallest to biggest, then read my favorite sign.\"",
+      "length": 6,
+      "hash": "2d72cba0"
+    },
+    "p3": {
+      "title": "Iron gate",
+      "text": "An iron gate blocks the last tunnel. A tag hangs from the padlock: \"Tunnel crew: read the plates in number order. The chalet uses the same stickers.\"",
+      "length": 4,
+      "hash": "8901f77b"
+    },
+    "p4": {
+      "title": "Caboose door",
+      "text": "A brass plate on the door: \"IRON GOAT LINE. Two words, four letters each. The first one opened the gate. For the second, set the old goat on his feet and read his ring clockwise from 1.\"",
+      "length": 8,
+      "hash": "ff49e95c"
+    }
+  },
+  "sign": {
+    "text": "BUTTERSQUATCH LATTE $4.00 BIGFOOT HOODIES & GIFTS TRUFFLES · ICE CREAM · PASTRIES",
+    "crop": {
+      "x": 50,
+      "y": 56,
+      "w": 41,
+      "h": 31
+    },
+    "title": "The Buttersquatch sign"
+  },
+  "phone": {
+    "scene": "call-your-mom",
+    "center": [
+      47.7,
+      55.5
+    ],
+    "radii": [
+      140,
+      215,
+      275,
+      335,
+      395,
+      455
+    ],
+    "pitches": [
+      7,
+      4,
+      2,
+      0,
+      -3,
+      -5
+    ],
+    "melody": [
+      4,
+      3,
+      2,
+      4,
+      3,
+      1
+    ],
+    "rhythm": [
+      0,
+      0.42,
+      0.84,
+      1.5,
+      1.92,
+      2.34
+    ]
+  },
+  "symbols": {
+    "red": "#ef4444",
+    "blue": "#3b82f6",
+    "green": "#22c55e",
+    "yellow": "#facc15",
+    "purple": "#a855f7",
+    "orange": "#f97316"
+  },
+  "pastry": {
+    "title": "The chalet pastry case",
+    "text": "Every treat wears a sugar sticker and a letter tag.",
+    "treats": [
+      {
+        "emoji": "🥐",
+        "name": "Croissant",
+        "symbol": "triangle",
+        "color": "red",
+        "letter": "R"
+      },
+      {
+        "emoji": "🥧",
+        "name": "Huckleberry pie",
+        "symbol": "star",
+        "color": "red",
+        "letter": "E"
+      },
+      {
+        "emoji": "🍩",
+        "name": "Donut",
+        "symbol": "circle",
+        "color": "green",
+        "letter": "O"
+      },
+      {
+        "emoji": "🍰",
+        "name": "Cake",
+        "symbol": "triangle",
+        "color": "blue",
+        "letter": "A"
+      },
+      {
+        "emoji": "🍫",
+        "name": "Truffle",
+        "symbol": "moon",
+        "color": "green",
+        "letter": "S"
+      },
+      {
+        "emoji": "🧁",
+        "name": "Cupcake",
+        "symbol": "star",
+        "color": "blue",
+        "letter": "I"
+      },
+      {
+        "emoji": "🥨",
+        "name": "Pretzel",
+        "symbol": "circle",
+        "color": "yellow",
+        "letter": "T"
+      },
+      {
+        "emoji": "🍦",
+        "name": "Ice cream",
+        "symbol": "diamond",
+        "color": "purple",
+        "letter": "L"
+      },
+      {
+        "emoji": "🍪",
+        "name": "Cookie",
+        "symbol": "moon",
+        "color": "yellow",
+        "letter": "N"
+      },
+      {
+        "emoji": "🥯",
+        "name": "Bagel",
+        "symbol": "heart",
+        "color": "orange",
+        "letter": "U"
+      }
+    ]
+  },
+  "goat": {
+    "scene": "caboose",
+    "center": [
+      42.3,
+      36.5
+    ],
+    "radius": 130,
+    "squash": 0.86,
+    "ring": "GBRMNCOKXQVZAPDHSWTFLJKX",
+    "start": 7
+  },
+  "scenes": [
+    {
+      "id": "chalet-sign",
+      "area": "chalet",
+      "title": "Espresso Chalet",
+      "w": 1600,
+      "h": 1204,
+      "text": "The Espresso Chalet on Highway 2. Bigfoot lives here, apparently. The Iron Goat trailhead is just up the road.",
+      "exits": [
+        {
+          "to": "chalet-carving",
+          "x": 98.5,
+          "y": 45,
+          "dir": "right",
+          "label": "Gift shop"
+        },
+        {
+          "to": "chalet-selfie",
+          "x": 1.5,
+          "y": 45,
+          "dir": "left",
+          "label": "Bigfoot statue"
+        },
+        {
+          "to": "trail-boardwalk",
+          "x": 46,
+          "y": 60,
+          "dir": "up",
+          "label": "Iron Goat trailhead",
+          "lock": "p1"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "sign",
+          "type": "closeup",
+          "closeup": "sign",
+          "item": "sign",
+          "x": 52,
+          "y": 59,
+          "w": 37,
+          "h": 26,
+          "text": "BUTTERSQUATCH LATTE. You snap a photo of the sign for later."
+        },
+        {
+          "id": "mountains",
+          "type": "look",
+          "x": 30,
+          "y": 25,
+          "w": 15,
+          "h": 15,
+          "text": "Snow on the Cascades. In May."
+        },
+        {
+          "id": "lockbox",
+          "type": "lock",
+          "lock": "p1",
+          "x": 20,
+          "y": 55,
+          "w": 9,
+          "h": 14,
+          "draw": "lockbox"
+        },
+        {
+          "id": "fp-a",
+          "type": "footprint",
+          "n": 18,
+          "size": 1.0,
+          "rot": -12,
+          "x": 64,
+          "y": 92
+        }
+      ],
+      "blur": [
+        {
+          "x": 17.5,
+          "y": 73.5,
+          "w": 6,
+          "h": 4
+        },
+        {
+          "x": 49,
+          "y": 70.5,
+          "w": 4,
+          "h": 3
+        }
+      ]
+    },
+    {
+      "id": "chalet-carving",
+      "area": "chalet",
+      "title": "Sasquatch carving",
+      "w": 1204,
+      "h": 1600,
+      "text": "A chainsaw Sasquatch guards the gift shop. Through the window: a pastry case.",
+      "exits": [
+        {
+          "to": "chalet-sign",
+          "x": 1.5,
+          "y": 50,
+          "dir": "left",
+          "label": "Back to the sign"
+        },
+        {
+          "to": "chalet-windchime",
+          "x": 98.5,
+          "y": 40,
+          "dir": "right",
+          "label": "Porch"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "carving",
+          "type": "sing",
+          "sound": "mom-1",
+          "pitch": -6,
+          "x": 32,
+          "y": 20,
+          "w": 40,
+          "h": 55,
+          "text": "The Sasquatch belts out a deep \"MOM MOM MOM\"."
+        },
+        {
+          "id": "pastry",
+          "type": "closeup",
+          "closeup": "pastry",
+          "item": "pastry",
+          "x": 72,
+          "y": 58,
+          "w": 28,
+          "h": 20,
+          "text": "The pastry case! You take a photo. Every treat has a sticker and a letter."
+        },
+        {
+          "id": "fp-b",
+          "type": "footprint",
+          "n": 6,
+          "size": 0.85,
+          "rot": 14,
+          "x": 38,
+          "y": 87
+        },
+        {
+          "id": "fp-c",
+          "type": "footprint",
+          "n": 11,
+          "size": 1.3,
+          "rot": -24,
+          "x": 13,
+          "y": 93
+        }
+      ]
+    },
+    {
+      "id": "chalet-windchime",
+      "area": "chalet",
+      "title": "Cow windchime",
+      "w": 1204,
+      "h": 1600,
+      "text": "A cow windchime hangs on the porch, mooing quietly in the breeze.",
+      "exits": [
+        {
+          "to": "chalet-carving",
+          "x": 1.5,
+          "y": 50,
+          "dir": "left",
+          "label": "Gift shop"
+        },
+        {
+          "to": "chalet-gazebo",
+          "x": 98.5,
+          "y": 50,
+          "dir": "right",
+          "label": "Gazebo"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "cow",
+          "type": "sing",
+          "sound": "mom-2",
+          "pitch": "random",
+          "x": 36,
+          "y": 11,
+          "w": 28,
+          "h": 21,
+          "text": "The cow says... \"Mom\"?"
+        },
+        {
+          "id": "chimes",
+          "type": "chimes",
+          "x": 33,
+          "y": 38,
+          "w": 20,
+          "h": 52,
+          "text": "Ting ting ting. Even the chimes sing \"Mom\"."
+        },
+        {
+          "id": "fp-d",
+          "type": "footprint",
+          "n": 27,
+          "size": 0.7,
+          "rot": 6,
+          "x": 78,
+          "y": 74
+        }
+      ]
+    },
+    {
+      "id": "chalet-gazebo",
+      "area": "chalet",
+      "title": "Gazebo",
+      "w": 1600,
+      "h": 1204,
+      "text": "A picnic gazebo with a mountain view. Good spot for a Buttersquatch latte.",
+      "exits": [
+        {
+          "to": "chalet-windchime",
+          "x": 1.5,
+          "y": 35,
+          "dir": "left",
+          "label": "Porch"
+        },
+        {
+          "to": "chalet-selfie",
+          "x": 98.5,
+          "y": 50,
+          "dir": "right",
+          "label": "Bigfoot statue"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "peak",
+          "type": "look",
+          "x": 30,
+          "y": 30,
+          "w": 30,
+          "h": 20,
+          "text": "The mountains wave hello. They don't sing."
+        },
+        {
+          "id": "gazebo",
+          "type": "look",
+          "x": 2,
+          "y": 45,
+          "w": 22,
+          "h": 45,
+          "text": "The gazebo is empty. Someone left a napkin that says \"BIGFOOT IS REAL\"."
+        },
+        {
+          "id": "table",
+          "type": "look",
+          "x": 32,
+          "y": 82,
+          "w": 14,
+          "h": 12,
+          "text": "A picnic table. Sticky. Probably latte."
+        },
+        {
+          "id": "fp-e",
+          "type": "footprint",
+          "n": 32,
+          "size": 1.15,
+          "rot": 18,
+          "x": 58,
+          "y": 93
+        }
+      ]
+    },
+    {
+      "id": "chalet-selfie",
+      "area": "chalet",
+      "title": "Bigfoot statue",
+      "w": 1200,
+      "h": 1600,
+      "text": "Selfie with Bigfoot. Everyone's here, so it's time to hit the trail.",
+      "exits": [
+        {
+          "to": "chalet-gazebo",
+          "x": 1.5,
+          "y": 60,
+          "dir": "left",
+          "label": "Gazebo"
+        },
+        {
+          "to": "chalet-sign",
+          "x": 98.5,
+          "y": 60,
+          "dir": "right",
+          "label": "Back to the sign"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "bigfoot",
+          "type": "sing",
+          "sound": "mom-3",
+          "pitch": "random",
+          "x": 30,
+          "y": 8,
+          "w": 28,
+          "h": 24,
+          "text": "Bigfoot joins the chorus: \"MOM MOM MOM!\""
+        },
+        {
+          "id": "fp-f",
+          "type": "footprint",
+          "n": 22,
+          "size": 0.55,
+          "rot": -6,
+          "x": 18,
+          "y": 92
+        }
+      ]
+    },
+    {
+      "id": "trail-boardwalk",
+      "area": "trail",
+      "title": "Trailhead boardwalk",
+      "w": 1600,
+      "h": 1205,
+      "text": "The Iron Goat Trail follows the old Great Northern railroad grade. Trains ran here until 1929.",
+      "exits": [
+        {
+          "to": "trail-creek",
+          "x": 55,
+          "y": 55,
+          "dir": "up",
+          "label": "Up the trail"
+        },
+        {
+          "to": "chalet-sign",
+          "x": 50,
+          "y": 92,
+          "dir": "down",
+          "label": "Back to the chalet"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "trail-creek",
+      "area": "trail",
+      "title": "Creek",
+      "w": 1600,
+      "h": 1204,
+      "text": "Snowmelt rushes under the trail.",
+      "exits": [
+        {
+          "to": "trail-trillium-pink",
+          "x": 85,
+          "y": 40,
+          "dir": "up",
+          "label": "Up the trail"
+        },
+        {
+          "to": "trail-boardwalk",
+          "x": 50,
+          "y": 92,
+          "dir": "down",
+          "label": "Boardwalk"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "creek",
+          "type": "look",
+          "x": 25,
+          "y": 60,
+          "w": 35,
+          "h": 25,
+          "text": "Cold, clear, and loud. No Mom in there."
+        }
+      ]
+    },
+    {
+      "id": "trail-trillium-pink",
+      "area": "trail",
+      "title": "Pink trillium",
+      "w": 1600,
+      "h": 1204,
+      "text": "A pink trillium. Trilliums turn pink as they age.",
+      "exits": [
+        {
+          "to": "trail-waterfall",
+          "x": 90,
+          "y": 30,
+          "dir": "up",
+          "label": "Up the trail"
+        },
+        {
+          "to": "trail-creek",
+          "x": 50,
+          "y": 92,
+          "dir": "down",
+          "label": "Creek"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "singer-2",
+          "type": "singer",
+          "n": 2,
+          "ring": 3,
+          "x": 42,
+          "y": 28,
+          "w": 24,
+          "h": 30,
+          "text": "The pink trillium sings note #2."
+        }
+      ]
+    },
+    {
+      "id": "trail-waterfall",
+      "area": "trail",
+      "title": "Waterfall",
+      "w": 1204,
+      "h": 1600,
+      "text": "A waterfall splashes down beside the trail.",
+      "exits": [
+        {
+          "to": "trail-trillium-white",
+          "x": 25,
+          "y": 25,
+          "dir": "up",
+          "label": "Up the trail"
+        },
+        {
+          "to": "trail-trillium-pink",
+          "x": 50,
+          "y": 93,
+          "dir": "down",
+          "label": "Pink trillium"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "singer-5",
+          "type": "singer",
+          "n": 5,
+          "ring": 3,
+          "x": 60,
+          "y": 40,
+          "w": 25,
+          "h": 45,
+          "text": "The waterfall gurgles note #5."
+        }
+      ]
+    },
+    {
+      "id": "trail-trillium-white",
+      "area": "trail",
+      "title": "White trillium",
+      "w": 1600,
+      "h": 1204,
+      "text": "A fresh white trillium.",
+      "exits": [
+        {
+          "to": "trail-trestle",
+          "x": 90,
+          "y": 30,
+          "dir": "up",
+          "label": "Up the trail"
+        },
+        {
+          "to": "trail-waterfall",
+          "x": 50,
+          "y": 92,
+          "dir": "down",
+          "label": "Waterfall"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "singer-1",
+          "type": "singer",
+          "n": 1,
+          "ring": 4,
+          "x": 38,
+          "y": 24,
+          "w": 26,
+          "h": 32,
+          "text": "The white trillium sings note #1."
+        }
+      ]
+    },
+    {
+      "id": "trail-trestle",
+      "area": "trail",
+      "title": "Wooden trestle",
+      "w": 1600,
+      "h": 1204,
+      "text": "A wooden trestle bridge over a gully. Your phone finally has one bar.",
+      "exits": [
+        {
+          "to": "trail-skunk-cabbage",
+          "x": 70,
+          "y": 38,
+          "dir": "up",
+          "label": "Across the bridge"
+        },
+        {
+          "to": "trail-trillium-white",
+          "x": 50,
+          "y": 93,
+          "dir": "down",
+          "label": "White trillium"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "voicemail",
+          "type": "voicemail",
+          "x": 40,
+          "y": 40,
+          "w": 45,
+          "h": 55,
+          "item": "voicemail",
+          "text": "Bzzzt! 1 missed call from Mom. She left a voicemail. It's... a song?"
+        }
+      ]
+    },
+    {
+      "id": "trail-skunk-cabbage",
+      "area": "trail",
+      "title": "Skunk cabbage",
+      "w": 1204,
+      "h": 1600,
+      "text": "Skunk cabbage. You can smell it before you see it.",
+      "exits": [
+        {
+          "to": "trail-squirrel",
+          "x": 85,
+          "y": 20,
+          "dir": "up",
+          "label": "Up the trail"
+        },
+        {
+          "to": "trail-trestle",
+          "x": 50,
+          "y": 94,
+          "dir": "down",
+          "label": "Trestle"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "singer-4",
+          "type": "singer",
+          "n": 4,
+          "ring": 4,
+          "x": 32,
+          "y": 26,
+          "w": 30,
+          "h": 28,
+          "text": "The skunk cabbage sings note #4. Pee-yew."
+        }
+      ]
+    },
+    {
+      "id": "trail-squirrel",
+      "area": "trail",
+      "title": "Squirrel",
+      "w": 1204,
+      "h": 1600,
+      "text": "A Douglas squirrel stops to stare at you.",
+      "exits": [
+        {
+          "to": "trail-snake",
+          "x": 85,
+          "y": 20,
+          "dir": "up",
+          "label": "Up the trail"
+        },
+        {
+          "to": "trail-skunk-cabbage",
+          "x": 50,
+          "y": 94,
+          "dir": "down",
+          "label": "Skunk cabbage"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "singer-3",
+          "type": "singer",
+          "n": 3,
+          "ring": 2,
+          "x": 45,
+          "y": 38,
+          "w": 25,
+          "h": 28,
+          "text": "The squirrel chirps note #3."
+        }
+      ]
+    },
+    {
+      "id": "trail-snake",
+      "area": "trail",
+      "title": "Garter snake",
+      "w": 1204,
+      "h": 1600,
+      "text": "A garter snake suns itself on the trail.",
+      "exits": [
+        {
+          "to": "trail-overlook",
+          "x": 85,
+          "y": 20,
+          "dir": "up",
+          "label": "Up the trail"
+        },
+        {
+          "to": "trail-squirrel",
+          "x": 50,
+          "y": 94,
+          "dir": "down",
+          "label": "Squirrel"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "singer-6",
+          "type": "singer",
+          "n": 6,
+          "ring": 1,
+          "x": 45,
+          "y": 33,
+          "w": 22,
+          "h": 58,
+          "text": "The snake hisses note #6. Sssssmom."
+        }
+      ]
+    },
+    {
+      "id": "trail-overlook",
+      "area": "trail",
+      "title": "Overlook",
+      "w": 1600,
+      "h": 1204,
+      "text": "The valley opens up below. Somewhere down there is Highway 2 and your latte.",
+      "exits": [
+        {
+          "to": "snowshed-outside",
+          "x": 90,
+          "y": 50,
+          "dir": "up",
+          "label": "To the snowshed"
+        },
+        {
+          "to": "trail-snake",
+          "x": 50,
+          "y": 93,
+          "dir": "down",
+          "label": "Snake"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "peak2",
+          "type": "look",
+          "x": 50,
+          "y": 50,
+          "w": 18,
+          "h": 18,
+          "text": "Still snow up there."
+        }
+      ]
+    },
+    {
+      "id": "snowshed-outside",
+      "area": "tunnels",
+      "title": "Snowshed",
+      "w": 1600,
+      "h": 1204,
+      "text": "A long concrete snowshed protected the trains from avalanches. Some of the walls are painted.",
+      "exits": [
+        {
+          "to": "tunnel-entrance",
+          "x": 75,
+          "y": 45,
+          "dir": "up",
+          "label": "Tunnels ahead"
+        },
+        {
+          "to": "call-your-mom",
+          "x": 98.5,
+          "y": 70,
+          "dir": "right",
+          "label": "Painted wall"
+        },
+        {
+          "to": "trail-overlook",
+          "x": 40,
+          "y": 93,
+          "dir": "down",
+          "label": "Overlook"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "milepost",
+          "type": "look",
+          "x": 20,
+          "y": 58,
+          "w": 10,
+          "h": 16,
+          "text": "Mile post 1715. That's miles from St. Paul, Minnesota, where the Great Northern began."
+        }
+      ]
+    },
+    {
+      "id": "call-your-mom",
+      "area": "tunnels",
+      "title": "CALL UR MOM",
+      "w": 1600,
+      "h": 1204,
+      "text": "Someone painted a giant target on the wall: CALL UR MOM. The rings look like they'd make good buttons.",
+      "exits": [
+        {
+          "to": "snowshed-outside",
+          "x": 1.5,
+          "y": 50,
+          "dir": "left",
+          "label": "Snowshed"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "tunnel-entrance",
+      "area": "tunnels",
+      "title": "Tunnel entrance",
+      "w": 1600,
+      "h": 1204,
+      "text": "The trail dives into a row of old railroad tunnels. It's very dark in there.",
+      "exits": [
+        {
+          "to": "tunnel-graffiti",
+          "x": 72,
+          "y": 52,
+          "dir": "up",
+          "label": "Into the tunnel"
+        },
+        {
+          "to": "snowshed-outside",
+          "x": 30,
+          "y": 92,
+          "dir": "down",
+          "label": "Snowshed"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "tunnel-graffiti",
+      "area": "tunnels",
+      "title": "Graffiti tunnel",
+      "w": 1600,
+      "h": 1204,
+      "dark": true,
+      "text": "The first tunnel. Your light catches graffiti on the walls.",
+      "darkText": "Pitch black. You can't see a thing. You won't get far without a light.",
+      "exits": [
+        {
+          "to": "snowshed-inside",
+          "x": 45,
+          "y": 55,
+          "dir": "up",
+          "label": "Deeper",
+          "needs": "flashlight"
+        },
+        {
+          "to": "tunnel-entrance",
+          "x": 50,
+          "y": 93,
+          "dir": "down",
+          "label": "Back outside"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "plate-15",
+          "type": "plate",
+          "n": 15,
+          "symbol": "circle",
+          "color": "green",
+          "x": 10,
+          "y": 60,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "snowshed-inside",
+      "area": "tunnels",
+      "title": "Inside the snowshed",
+      "w": 1600,
+      "h": 1204,
+      "dark": true,
+      "text": "The concrete snowshed goes on and on.",
+      "darkText": "Pitch black.",
+      "exits": [
+        {
+          "to": "tunnel-timber",
+          "x": 50,
+          "y": 70,
+          "dir": "up",
+          "label": "Deeper",
+          "needs": "flashlight"
+        },
+        {
+          "to": "tunnel-graffiti",
+          "x": 50,
+          "y": 94,
+          "dir": "down",
+          "label": "Back"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "plate-13",
+          "type": "plate",
+          "n": 13,
+          "symbol": "star",
+          "color": "blue",
+          "x": 83,
+          "y": 50,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "tunnel-timber",
+      "area": "tunnels",
+      "title": "Timber portal",
+      "w": 1600,
+      "h": 1204,
+      "dark": true,
+      "text": "A collapsed timber portal. Watch your head.",
+      "darkText": "Pitch black.",
+      "exits": [
+        {
+          "to": "tunnel-rock",
+          "x": 72,
+          "y": 58,
+          "dir": "up",
+          "label": "Deeper",
+          "needs": "flashlight"
+        },
+        {
+          "to": "snowshed-inside",
+          "x": 50,
+          "y": 94,
+          "dir": "down",
+          "label": "Back"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "plate-16",
+          "type": "plate",
+          "n": 16,
+          "symbol": "moon",
+          "color": "yellow",
+          "x": 22,
+          "y": 52,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "tunnel-rock",
+      "area": "tunnels",
+      "title": "Rock tunnel",
+      "w": 1600,
+      "h": 1204,
+      "dark": true,
+      "text": "This one was blasted straight through the rock.",
+      "darkText": "Pitch black.",
+      "exits": [
+        {
+          "to": "tunnel-broken",
+          "x": 55,
+          "y": 55,
+          "dir": "up",
+          "label": "Deeper",
+          "needs": "flashlight"
+        },
+        {
+          "to": "tunnel-timber",
+          "x": 50,
+          "y": 94,
+          "dir": "down",
+          "label": "Back"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "plate-14",
+          "type": "plate",
+          "n": 14,
+          "symbol": "triangle",
+          "color": "red",
+          "x": 80,
+          "y": 28,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "tunnel-broken",
+      "area": "tunnels",
+      "title": "Broken roof",
+      "w": 1600,
+      "h": 1204,
+      "text": "The roof caved in here, and daylight leaks through the splintered timbers.",
+      "exits": [
+        {
+          "to": "tunnel-flooded",
+          "x": 55,
+          "y": 50,
+          "dir": "up",
+          "label": "Toward the light"
+        },
+        {
+          "to": "tunnel-rock",
+          "x": 50,
+          "y": 94,
+          "dir": "down",
+          "label": "Back"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "tunnel-flooded",
+      "area": "tunnels",
+      "title": "Flooded exit",
+      "w": 1600,
+      "h": 1204,
+      "text": "The last tunnel opens onto the forest. Something is waiting on the old tracks beyond.",
+      "exits": [
+        {
+          "to": "caboose",
+          "x": 52,
+          "y": 30,
+          "dir": "up",
+          "label": "Out to the tracks",
+          "lock": "p3"
+        },
+        {
+          "to": "tunnel-broken",
+          "x": 50,
+          "y": 94,
+          "dir": "down",
+          "label": "Back"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "gate",
+          "type": "lock",
+          "lock": "p3",
+          "x": 36,
+          "y": 20,
+          "w": 32,
+          "h": 60,
+          "draw": "gate"
+        }
+      ]
+    },
+    {
+      "id": "caboose",
+      "area": "caboose",
+      "title": "Great Northern caboose",
+      "w": 1600,
+      "h": 900,
+      "text": "A Great Northern caboose, with Rocky the mountain goat on its side. The door is locked.",
+      "exits": [
+        {
+          "to": "tunnel-flooded",
+          "x": 6,
+          "y": 85,
+          "dir": "down",
+          "label": "Back to the tunnel"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "medallion",
+          "type": "goat",
+          "x": 34,
+          "y": 23,
+          "w": 17,
+          "h": 27
+        },
+        {
+          "id": "door",
+          "type": "lock",
+          "lock": "p4",
+          "x": 66,
+          "y": 14,
+          "w": 10,
+          "h": 44
+        },
+        {
+          "id": "face",
+          "type": "sing",
+          "sound": "mom-trestle",
+          "pitch": 0,
+          "x": 78,
+          "y": 30,
+          "w": 20,
+          "h": 60,
+          "text": "\"MOM MOM MOM!\""
+        }
+      ]
+    }
+  ]
+}

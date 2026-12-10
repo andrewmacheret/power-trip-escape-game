@@ -1,0 +1,25 @@
+{
+  "name": "power-trip-escape-game",
+  "description": "A point-and-click escape room built from a family road trip's photos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrewmacheret/power-trip-escape-game.git"
+  },
+  "author": "Andrew Macheret <andrew.macheret@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "trystero": "^0.27.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
