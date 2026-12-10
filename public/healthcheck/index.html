@@ -14,7 +14,8 @@
 <h1>Power Trip health check</h1>
 <script>
 healthcheck([
-  { name: 'Page', url: '/projects/power-trip', assets: true, contains: 'Power Trip</title>' },
+  // Trailing slash so the page's relative asset URLs resolve inside the folder
+  { name: 'Page', url: '/projects/power-trip/', assets: true, contains: 'Power Trip</title>' },
   { name: 'First photo', url: '/projects/power-trip/media/photos/chalet-sign.jpg', image: true },
   { name: 'Mom sound', url: '/projects/power-trip/media/sounds/mom-2.m4a' }
 ]);
