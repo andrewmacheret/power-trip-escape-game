@@ -799,6 +799,7 @@ body {
 
 .sg-col {
   padding-bottom: 2px;
+  font-size: 13px;
 }
 
 .sg-cell {
@@ -1424,12 +1425,3 @@ input.invalid {
   }
 }
 
-.equation {
-  margin-top: 8px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #fdfbf4;
-  color: #1d2a3a;
-  font: 800 18px ui-monospace, Menlo, monospace;
-  text-align: center;
-}

@@ -60,7 +60,7 @@
       "toast": "{name} fired up the Iron Goat 🐐",
       "hints": [
         "The door wants six letters, and the goat's frame has digit pins. Your notebook has been collecting numbers: one under the chalet porch, one on the trail, and one painted on the caboose.",
-        "Your notebook strings the numbers together: 1998 + 1715 x294. Multiply first, then add. Turn the ring until Rocky stands on his feet, read the letter next to each digit pin, and a 0 is just an O.",
+        "Your notebook lists the numbers in order: 1998, +1715, x294. Do the math, multiplying first. Turn the ring until Rocky stands on his feet, read the letter next to each digit pin, and a 0 is just an O.",
         "1998 + 1715 × 294 = 506208. With the goat upright, 5 = T, 6 = P, 2 = M and 8 = M, and 0 reads as O. The code is TOPMOM."
       ]
     }
@@ -199,6 +199,14 @@
       {
         "emoji": "🍫",
         "name": "Chocolate bar"
+      },
+      {
+        "emoji": "🍟",
+        "name": "Fries"
+      },
+      {
+        "emoji": "🌯",
+        "name": "Burrito"
       }
     ]
   },
@@ -259,7 +267,7 @@
           "y": 0,
           "w": 24,
           "h": 55,
-          "text": "Big-leaf maples, bright green in May."
+          "text": "Big-leaf maples, so green they look photoshopped. They aren't. We checked."
         },
         {
           "id": "wires",
@@ -268,7 +276,7 @@
           "y": 0,
           "w": 22,
           "h": 22,
-          "text": "Power lines run along Highway 2. Power Trip, get it?"
+          "text": "Power lines along Highway 2. This is, technically, a Power Trip."
         },
         {
           "id": "pole",
@@ -277,7 +285,7 @@
           "y": 5,
           "w": 5,
           "h": 58,
-          "text": "A power pole. Every chapter has to start somewhere."
+          "text": "A power pole. It has carried more electricity than this car has carried snacks. Barely."
         },
         {
           "id": "peaks",
@@ -286,7 +294,7 @@
           "y": 25,
           "w": 23,
           "h": 16,
-          "text": "Jagged peaks poke through the gap in the trees. Snow in May!"
+          "text": "Jagged peaks with snow on top in May. The mountains didn't get the memo."
         },
         {
           "id": "far-cars",
@@ -295,7 +303,7 @@
           "y": 60,
           "w": 10,
           "h": 14,
-          "text": "A line of cars. Everybody stops for a Buttersquatch."
+          "text": "A line of cars, all waiting for a Buttersquatch. The road trip has priorities."
         },
         {
           "id": "suv",
@@ -304,7 +312,7 @@
           "y": 61,
           "w": 8,
           "h": 14,
-          "text": "A blue SUV turns in. More latte people."
+          "text": "A blue SUV swerves in. Its driver has the eyes of someone who needs a latte NOW."
         },
         {
           "id": "sedan",
@@ -313,7 +321,7 @@
           "y": 63,
           "w": 31,
           "h": 30,
-          "text": "A car waits in the latte line. Nobody inside looks like Bigfoot."
+          "text": "A sedan in the latte line. You check the back seat for Bigfoot. Just a cooler."
         },
         {
           "id": "car-left",
@@ -322,7 +330,7 @@
           "y": 76,
           "w": 8,
           "h": 24,
-          "text": "Another car squeezes by. Highway 2 is busy on a sunny day."
+          "text": "Another car squeezes past. Somebody in there is definitely asking \"are we there yet?\""
         },
         {
           "id": "plate-sedan",
@@ -331,7 +339,7 @@
           "y": 73,
           "w": 8,
           "h": 5,
-          "text": "A license plate. Too blurry to read. Bigfoot respects your privacy."
+          "text": "A blurry license plate. Bigfoot blurs everyone's plates. It's a solidarity thing."
         },
         {
           "id": "plate-suv",
@@ -340,7 +348,7 @@
           "y": 66,
           "w": 4,
           "h": 4,
-          "text": "Another license plate, blurred out. Nothing to see here."
+          "text": "Another blurred plate. Witness protection for minivans."
         },
         {
           "id": "road",
@@ -349,7 +357,7 @@
           "y": 90,
           "w": 62,
           "h": 10,
-          "text": "U.S. Highway 2. It climbs over Stevens Pass, right past the Iron Goat."
+          "text": "U.S. Highway 2. Mile after mile of \"is that a Sasquatch?\" \"No, it's a stump.\""
         },
         {
           "id": "statue",
@@ -358,7 +366,7 @@
           "y": 48,
           "w": 10,
           "h": 15,
-          "text": "A dark Bigfoot statue lurks behind the sign. Waving? Lurking? Both."
+          "text": "A dark Bigfoot statue lurks behind the sign. He's been in line for the latte since 1987."
         },
         {
           "id": "welcome",
@@ -367,7 +375,7 @@
           "y": 62,
           "w": 8,
           "h": 12,
-          "text": "A green sign peeks out: WELCOME... CASC... MOUN... The sign is in the way."
+          "text": "A green sign peeks out: WELCOME... CASC... MOUN... The rest is hiding behind Bigfoot's sign. Rude."
         },
         {
           "id": "trees-right",
@@ -376,7 +384,7 @@
           "y": 0,
           "w": 28,
           "h": 45,
-          "text": "Tall firs and cedars behind the chalet."
+          "text": "Tall firs behind the chalet. Prime Sasquatch real estate. No HOA."
         },
         {
           "id": "sign",
@@ -387,7 +395,7 @@
           "y": 59,
           "w": 37,
           "h": 26,
-          "text": "BUTTERSQUATCH LATTE. You snap a photo of the sign for later."
+          "text": "BUTTERSQUATCH LATTE, $4.00. That's a lot of letters for four bucks. You snap a photo of the sign."
         },
         {
           "id": "lockbox",
@@ -456,7 +464,7 @@
           "y": 0,
           "w": 30,
           "h": 32,
-          "text": "Sunlight through fresh leaves."
+          "text": "Sunlight through fresh leaves. Somewhere, a nature documentary narrator nods approvingly."
         },
         {
           "id": "roof",
@@ -465,7 +473,7 @@
           "y": 0,
           "w": 48,
           "h": 25,
-          "text": "The chalet roof, all heavy timber. Bigfoot could hang from these rafters."
+          "text": "Heavy timber rafters. Bigfoot does pull-ups here after closing."
         },
         {
           "id": "chalet-name",
@@ -474,7 +482,7 @@
           "y": 26,
           "w": 43,
           "h": 8,
-          "text": "Carved into the beam: ESPRESSO CHALET."
+          "text": "Carved into the beam: ESPRESSO CHALET. Fancy. The Sasquatch insists on the French pronunciation."
         },
         {
           "id": "light",
@@ -483,7 +491,7 @@
           "y": 39,
           "w": 28,
           "h": 5,
-          "text": "A shop light glows inside. Someone's steaming milk."
+          "text": "A shop light glows inside. Someone's steaming milk with great emotional intensity."
         },
         {
           "id": "hand",
@@ -492,7 +500,7 @@
           "y": 48,
           "w": 14,
           "h": 42,
-          "text": "Another carving waves from the side. Bigfoot has friends."
+          "text": "Another carving waves from the side. Bigfoot brought a plus-one."
         },
         {
           "id": "stump",
@@ -501,7 +509,7 @@
           "y": 78,
           "w": 64,
           "h": 14,
-          "text": "The base is a stump, carved from the same log. Chainsaw art at its finest."
+          "text": "The base is a stump from the same log. Bigfoot is technically standing on his own grandpa."
         },
         {
           "id": "catkins",
@@ -510,7 +518,7 @@
           "y": 90,
           "w": 100,
           "h": 10,
-          "text": "The table is covered in maple flowers. Spring!"
+          "text": "The table is buried in maple catkins. Spring sneezed here."
         },
         {
           "id": "hiker",
@@ -519,7 +527,7 @@
           "y": 70,
           "w": 7,
           "h": 30,
-          "text": "A fellow latte pilgrim."
+          "text": "A fellow latte pilgrim. You exchange the nod of people who've been in a car too long."
         },
         {
           "id": "carving",
@@ -530,7 +538,7 @@
           "y": 20,
           "w": 40,
           "h": 55,
-          "text": "The Sasquatch belts out a deep \"MOM MOM MOM\"."
+          "text": "The Sasquatch belts out a deep \"MOM MOM MOM\". Rich baritone. Could go pro."
         },
         {
           "id": "pastry",
@@ -541,7 +549,7 @@
           "y": 58,
           "w": 28,
           "h": 20,
-          "text": "The pastry case! You snap a photo of the treats and their little name cards."
+          "text": "The pastry case! You press your nose to the glass, then snap a photo of the treats and their name cards."
         },
         {
           "id": "fp-b",
@@ -570,7 +578,7 @@
           "y": 61,
           "w": 5,
           "h": 6,
-          "text": "Bigfoot is holding a red flower. For Mom?"
+          "text": "Bigfoot is holding a red flower. It's for Mom. It's always for Mom."
         }
       ]
     },
@@ -605,7 +613,7 @@
           "y": 0,
           "w": 38,
           "h": 36,
-          "text": "A mossy rafter. This porch has seen some weather."
+          "text": "A mossy rafter. The moss has a better view of the mountains than you do."
         },
         {
           "id": "stamps",
@@ -614,7 +622,7 @@
           "y": 13,
           "w": 23,
           "h": 15,
-          "text": "Stamped on the plywood: lumber grades and codes. Nothing that sings."
+          "text": "Plywood stamps: grades, codes, mill numbers. The plywood's whole résumé."
         },
         {
           "id": "apa",
@@ -623,7 +631,7 @@
           "y": 36,
           "w": 38,
           "h": 10,
-          "text": "A big plywood stamp, mostly upside down. Something about sheathing."
+          "text": "A giant plywood stamp, upside down. The carpenter was clearly also on a road trip."
         },
         {
           "id": "stamps-low",
@@ -632,7 +640,7 @@
           "y": 35,
           "w": 25,
           "h": 12,
-          "text": "More plywood stamps. Somebody bought a LOT of plywood."
+          "text": "More plywood stamps. Somebody bought a LOT of plywood. Somebody had a plan."
         },
         {
           "id": "post",
@@ -641,7 +649,7 @@
           "y": 12,
           "w": 6,
           "h": 76,
-          "text": "A porch post. Solid."
+          "text": "A porch post. It's been holding this porch up without a single complaint. Be like the post."
         },
         {
           "id": "leaves",
@@ -650,7 +658,7 @@
           "y": 90,
           "w": 100,
           "h": 10,
-          "text": "Green leaves peek in under the porch."
+          "text": "Green leaves sneak in under the porch to listen to the chimes."
         },
         {
           "id": "cow",
@@ -661,7 +669,7 @@
           "y": 11,
           "w": 28,
           "h": 21,
-          "text": "The cow says... \"Mom\"?"
+          "text": "The cow opens its little tin mouth and goes... \"Mom\"? Close enough."
         },
         {
           "id": "chimes",
@@ -670,7 +678,7 @@
           "y": 38,
           "w": 20,
           "h": 52,
-          "text": "Ting ting ting. Even the chimes sing \"Mom\"."
+          "text": "Ting ting ting. The wind is also singing \"Mom Mom Mom\". The whole porch is in on it."
         },
         {
           "id": "fp-d",
@@ -690,7 +698,7 @@
           "y": 14,
           "w": 18,
           "h": 12,
-          "text": "Stamped on the plywood: APR 04 1998. You jot down 1998 in your notebook."
+          "text": "Stamped on the plywood: APR 04 1998. This porch is older than some of your phone chargers. You jot down 1998 in your notebook."
         }
       ]
     },
@@ -725,7 +733,7 @@
           "y": 0,
           "w": 100,
           "h": 16,
-          "text": "Fir branches frame the view."
+          "text": "Fir branches frame the view like nature's own Instagram filter."
         },
         {
           "id": "maple",
@@ -734,7 +742,7 @@
           "y": 16,
           "w": 20,
           "h": 84,
-          "text": "A big maple tree, practically glowing."
+          "text": "A big maple tree, glowing like it just drank a Buttersquatch latte."
         },
         {
           "id": "forest",
@@ -743,7 +751,7 @@
           "y": 55,
           "w": 45,
           "h": 25,
-          "text": "A valley full of evergreens."
+          "text": "A valley full of evergreens. Approximately one zillion future Christmas trees."
         },
         {
           "id": "range",
@@ -752,7 +760,7 @@
           "y": 43,
           "w": 25,
           "h": 12,
-          "text": "More peaks to the east, still under snow."
+          "text": "More peaks to the east, still under snow. They're wearing their winter coats in May. Dramatic."
         },
         {
           "id": "path",
@@ -761,7 +769,7 @@
           "y": 92,
           "w": 42,
           "h": 8,
-          "text": "A gravel path down to the picnic table."
+          "text": "A gravel path down to the picnic table. Crunch crunch crunch."
         },
         {
           "id": "fence",
@@ -770,7 +778,7 @@
           "y": 76,
           "w": 14,
           "h": 24,
-          "text": "A rustic split-rail fence. Nobody's climbing over that."
+          "text": "A split-rail fence. Purely decorative. Bigfoot steps right over it."
         },
         {
           "id": "trash",
@@ -779,7 +787,7 @@
           "y": 88,
           "w": 9,
           "h": 12,
-          "text": "A trash can. Someone tossed an empty Buttersquatch latte cup. Respect."
+          "text": "A trash can holding one empty Buttersquatch cup, carefully placed. Someone has manners. Bigfoot, probably."
         },
         {
           "id": "peak",
@@ -788,7 +796,7 @@
           "y": 33,
           "w": 32,
           "h": 20,
-          "text": "The big peak waves hello. It doesn't sing."
+          "text": "The big peak waves hello. You wave back. It doesn't sing \"Mom\", but it thinks about it."
         },
         {
           "id": "gazebo",
@@ -797,7 +805,7 @@
           "y": 45,
           "w": 22,
           "h": 45,
-          "text": "The gazebo is empty. Someone left a napkin that says \"BIGFOOT IS REAL\"."
+          "text": "An empty gazebo. Someone left a napkin that says \"BIGFOOT IS REAL\" with a tiny heart."
         },
         {
           "id": "table",
@@ -806,7 +814,7 @@
           "y": 82,
           "w": 14,
           "h": 12,
-          "text": "A picnic table. Sticky. Probably latte."
+          "text": "A picnic table. Sticky. Archaeologists will find latte residue here in 3,000 years."
         },
         {
           "id": "fp-e",
@@ -851,7 +859,7 @@
           "y": 0,
           "w": 50,
           "h": 35,
-          "text": "Sun through the trees."
+          "text": "Sun through the trees. Perfect selfie lighting. Bigfoot knew."
         },
         {
           "id": "fur",
@@ -860,7 +868,7 @@
           "y": 30,
           "w": 82,
           "h": 25,
-          "text": "Bigfoot's fur, carved one chainsaw stroke at a time."
+          "text": "Bigfoot's fur, carved one chainsaw stroke at a time. Never had a bad hair day in his life."
         },
         {
           "id": "sign-green",
@@ -869,7 +877,7 @@
           "y": 62,
           "w": 5,
           "h": 16,
-          "text": "A green sign hides behind Bigfoot. Shy, like him."
+          "text": "A green sign hides behind Bigfoot. Classic Bigfoot move: hide behind something smaller."
         },
         {
           "id": "hiker-left",
@@ -878,7 +886,7 @@
           "y": 54,
           "w": 40,
           "h": 46,
-          "text": "A happy hiker in a sun hat, ready for the trail."
+          "text": "A happy hiker in a sun hat. Hydrated, sunscreened, and ready to sing at everything."
         },
         {
           "id": "hiker-right",
@@ -887,7 +895,7 @@
           "y": 50,
           "w": 40,
           "h": 50,
-          "text": "A hiker in sunglasses, living his best Bigfoot life."
+          "text": "A hiker in sunglasses, living his best Bigfoot life. Bigfoot is honestly a little jealous."
         },
         {
           "id": "bigfoot",
@@ -898,7 +906,7 @@
           "y": 8,
           "w": 28,
           "h": 24,
-          "text": "Bigfoot joins the chorus: \"MOM MOM MOM!\""
+          "text": "Bigfoot joins the chorus: \"MOM MOM MOM!\" He's been practicing. You can tell."
         },
         {
           "id": "fp-f",
@@ -943,7 +951,7 @@
           "y": 0,
           "w": 38,
           "h": 52,
-          "text": "Fresh spring green. Alder and maple."
+          "text": "Fresh spring alder and maple. Greener than the inside of a Buttersquatch."
         },
         {
           "id": "sky",
@@ -952,7 +960,7 @@
           "y": 0,
           "w": 9,
           "h": 30,
-          "text": "A sliver of blue sky."
+          "text": "A sliver of blue sky. Enjoy it. The tunnels are coming."
         },
         {
           "id": "trees-mid",
@@ -961,7 +969,7 @@
           "y": 0,
           "w": 18,
           "h": 60,
-          "text": "Firs, straight as rails."
+          "text": "Firs as straight as rails. The trees are method acting."
         },
         {
           "id": "hemlock",
@@ -970,7 +978,7 @@
           "y": 0,
           "w": 16,
           "h": 70,
-          "text": "A western hemlock, droopy tip and all."
+          "text": "A western hemlock. Its droopy tip looks like it's bowing to you. Bow back."
         },
         {
           "id": "fir",
@@ -979,7 +987,7 @@
           "y": 14,
           "w": 10,
           "h": 58,
-          "text": "A Douglas fir. The railroad crews cut ones even bigger than this."
+          "text": "A Douglas fir. The railroad crews cut ones even bigger. This one is relieved."
         },
         {
           "id": "logs",
@@ -988,7 +996,7 @@
           "y": 52,
           "w": 49,
           "h": 48,
-          "text": "A jumble of fallen logs, bleached silver. Winter storms do this."
+          "text": "A jumble of silver logs. Winter played pick-up sticks and didn't clean up."
         },
         {
           "id": "big-log",
@@ -997,7 +1005,7 @@
           "y": 56,
           "w": 36,
           "h": 14,
-          "text": "This log has been lying here longer than you've been alive."
+          "text": "This log has been lying here longer than you've been alive. It's earned the nap."
         },
         {
           "id": "trail-end",
@@ -1006,7 +1014,7 @@
           "y": 56,
           "w": 8,
           "h": 15,
-          "text": "The trail disappears into the trees. Onward!"
+          "text": "The trail disappears into the trees. Very mysterious. Very Twin Peaks."
         },
         {
           "id": "ferns",
@@ -1015,7 +1023,7 @@
           "y": 62,
           "w": 26,
           "h": 24,
-          "text": "Sword ferns, everywhere."
+          "text": "Sword ferns everywhere. En garde."
         },
         {
           "id": "moss",
@@ -1024,7 +1032,7 @@
           "y": 86,
           "w": 28,
           "h": 14,
-          "text": "Moss on everything. Welcome to the Cascades."
+          "text": "Moss on everything. Stand still too long and you'll get some too."
         },
         {
           "id": "boardwalk",
@@ -1033,7 +1041,7 @@
           "y": 72,
           "w": 26,
           "h": 28,
-          "text": "A boardwalk over the soggy bits. It creaks in a friendly way."
+          "text": "A boardwalk over the soggy bits. Creak. Creak. Creak-Mom. Wait, what?"
         },
         {
           "id": "trailhead",
@@ -1042,7 +1050,7 @@
           "y": 58,
           "w": 6,
           "h": 10,
-          "text": "The Iron Goat Trail follows the old Great Northern grade. Trains ran here until 1929."
+          "text": "The Iron Goat Trail follows the old Great Northern grade. Trains ran here until 1929. Now it's just you and the singing plants."
         }
       ]
     },
@@ -1077,7 +1085,7 @@
           "y": 0,
           "w": 8,
           "h": 40,
-          "text": "A big cedar."
+          "text": "A big cedar. Smells like a fancy candle called \"Pacific Northwest Morning\"."
         },
         {
           "id": "grade",
@@ -1086,7 +1094,7 @@
           "y": 33,
           "w": 22,
           "h": 20,
-          "text": "The old railroad grade keeps going."
+          "text": "The old railroad grade keeps going, flat and patient, like a train is still coming."
         },
         {
           "id": "boulders",
@@ -1095,7 +1103,7 @@
           "y": 55,
           "w": 15,
           "h": 30,
-          "text": "Mossy boulders."
+          "text": "Mossy boulders. Each one looks like a sleeping Sasquatch. None of them are. Probably."
         },
         {
           "id": "ferns",
@@ -1104,7 +1112,7 @@
           "y": 52,
           "w": 38,
           "h": 24,
-          "text": "Ferns and devil's club. Don't grab the devil's club."
+          "text": "Ferns and devil's club. The devil's club has spikes. The name was a warning."
         },
         {
           "id": "bench",
@@ -1113,7 +1121,7 @@
           "y": 86,
           "w": 100,
           "h": 14,
-          "text": "A fallen log makes a handy bench."
+          "text": "A fallen log makes a handy bench. Snack break? Snack break."
         },
         {
           "id": "creek",
@@ -1122,7 +1130,7 @@
           "y": 60,
           "w": 35,
           "h": 25,
-          "text": "Cold, clear, and loud. No Mom in there."
+          "text": "Cold, clear, and loud. You listen hard. No Mom. Just creek."
         },
         {
           "id": "rock",
@@ -1131,7 +1139,7 @@
           "y": 61,
           "w": 11,
           "h": 9,
-          "text": "A rock in the middle of the stream. Not a footprint. You checked."
+          "text": "A rock in the stream. Not a footprint. You checked twice. Bigfoot doesn't do stepping stones."
         }
       ]
     },
@@ -1166,7 +1174,7 @@
           "y": 0,
           "w": 32,
           "h": 45,
-          "text": "The forest floor, soft and spongy."
+          "text": "The forest floor, soft and spongy, like walking on a giant moss mattress."
         },
         {
           "id": "leaves-right",
@@ -1175,7 +1183,7 @@
           "y": 14,
           "w": 26,
           "h": 62,
-          "text": "More trillium leaves."
+          "text": "More trillium leaves, waiting their turn to sing."
         },
         {
           "id": "leaves",
@@ -1184,7 +1192,7 @@
           "y": 55,
           "w": 40,
           "h": 45,
-          "text": "Trillium leaves come in threes. So do the petals."
+          "text": "Trillium leaves come in threes. So do the petals. So do the \"Mom\"s, usually."
         },
         {
           "id": "trillium",
@@ -1193,7 +1201,7 @@
           "y": 28,
           "w": 24,
           "h": 30,
-          "text": "The pink trillium hums along. Just for fun.",
+          "text": "The pink trillium hums along, a little off-key. Just here for the vibes.",
           "sound": "mom-2",
           "pitch": "random"
         }
@@ -1230,7 +1238,7 @@
           "y": 0,
           "w": 40,
           "h": 30,
-          "text": "Mossy branches arch over the water."
+          "text": "Mossy branches arch over the water like a green cathedral."
         },
         {
           "id": "ferns",
@@ -1239,7 +1247,7 @@
           "y": 38,
           "w": 28,
           "h": 25,
-          "text": "Sword ferns cling to the bank."
+          "text": "Sword ferns cling to the bank for dear life. Respect."
         },
         {
           "id": "top",
@@ -1248,7 +1256,7 @@
           "y": 20,
           "w": 25,
           "h": 20,
-          "text": "The falls start up here, white with snowmelt."
+          "text": "The falls start up here, white with snowmelt. That water was a snowman last month."
         },
         {
           "id": "rocks",
@@ -1257,7 +1265,7 @@
           "y": 70,
           "w": 20,
           "h": 15,
-          "text": "Slippery rocks. Watch your step."
+          "text": "Slippery rocks. Three points of contact, like Mom taught you."
         },
         {
           "id": "falls",
@@ -1266,7 +1274,7 @@
           "y": 40,
           "w": 25,
           "h": 45,
-          "text": "The waterfall burbles \"Mommmm\". Just for fun.",
+          "text": "The waterfall burbles \"Mommmmmmm\" forever. It never runs out of breath.",
           "sound": "mom-1",
           "pitch": -3
         }
@@ -1303,7 +1311,7 @@
           "y": 15,
           "w": 25,
           "h": 45,
-          "text": "Twigs and last year's leaves."
+          "text": "Twigs and last year's leaves. Nature's junk drawer."
         },
         {
           "id": "leaves",
@@ -1312,7 +1320,7 @@
           "y": 60,
           "w": 100,
           "h": 40,
-          "text": "Big, shiny trillium leaves."
+          "text": "Big, shiny trillium leaves. Somebody's been moisturizing."
         },
         {
           "id": "shy",
@@ -1321,7 +1329,7 @@
           "y": 44,
           "w": 13,
           "h": 15,
-          "text": "Another trillium! This one's shy."
+          "text": "Another trillium, hiding. Stage fright. Maybe next road trip."
         },
         {
           "id": "singer-4",
@@ -1332,7 +1340,7 @@
           "y": 24,
           "w": 26,
           "h": 32,
-          "text": "The white trillium sings note #4."
+          "text": "The white trillium clears its throat and sings note #4. Pitch perfect. Show-off."
         }
       ]
     },
@@ -1367,7 +1375,7 @@
           "y": 0,
           "w": 12,
           "h": 7,
-          "text": "Bright! You can't look straight at it."
+          "text": "Bright! You can't look straight at it. Mom always said not to."
         },
         {
           "id": "truss",
@@ -1376,7 +1384,7 @@
           "y": 8,
           "w": 40,
           "h": 32,
-          "text": "Timber trusses, bolted with iron."
+          "text": "Timber trusses, bolted with iron. Built to hold a train, and now it holds you and your snacks."
         },
         {
           "id": "ridges",
@@ -1385,7 +1393,7 @@
           "y": 42,
           "w": 24,
           "h": 14,
-          "text": "Snowy ridges across the valley."
+          "text": "Snowy ridges across the valley. Somewhere over there, the car is still warm."
         },
         {
           "id": "railing",
@@ -1394,7 +1402,7 @@
           "y": 58,
           "w": 40,
           "h": 40,
-          "text": "The railing is sturdy. Don't lean too hard."
+          "text": "A sturdy railing. Don't lean too hard. Mom is watching. Somehow."
         },
         {
           "id": "post",
@@ -1403,7 +1411,7 @@
           "y": 14,
           "w": 14,
           "h": 82,
-          "text": "A huge timber post, rough with splinters."
+          "text": "A huge timber post. Splinters the size of chopsticks."
         },
         {
           "id": "voicemail",
@@ -1413,7 +1421,7 @@
           "w": 45,
           "h": 55,
           "item": "voicemail",
-          "text": "Bzzzt! 1 missed call from Mom. She left a voicemail. It's... a song?"
+          "text": "Bzzzt! One bar of signal! 1 missed call from Mom. She left a voicemail. It's... a song?"
         }
       ]
     },
@@ -1448,7 +1456,7 @@
           "y": 0,
           "w": 30,
           "h": 100,
-          "text": "Alder branches criss-cross like a fence."
+          "text": "Alder branches criss-cross like a fence. The skunk cabbage needs security."
         },
         {
           "id": "branches-right",
@@ -1457,7 +1465,7 @@
           "y": 0,
           "w": 30,
           "h": 100,
-          "text": "More branches. The skunk cabbage likes its privacy."
+          "text": "More branches. The skunk cabbage prefers not to be photographed from this side."
         },
         {
           "id": "pool",
@@ -1466,7 +1474,7 @@
           "y": 88,
           "w": 50,
           "h": 12,
-          "text": "A muddy little pool. It smells about how you'd expect."
+          "text": "A muddy little pool. It smells exactly how you'd expect. Maybe worse."
         },
         {
           "id": "singer-6",
@@ -1477,7 +1485,7 @@
           "y": 26,
           "w": 30,
           "h": 28,
-          "text": "The skunk cabbage sings note #6. Pee-yew."
+          "text": "The skunk cabbage sings note #6. Gorgeous voice. Tragic breath."
         }
       ]
     },
@@ -1512,7 +1520,7 @@
           "y": 0,
           "w": 10,
           "h": 60,
-          "text": "A cedar trunk, red and stringy."
+          "text": "A cedar trunk, red and stringy. The squirrel's front porch."
         },
         {
           "id": "vine-maple",
@@ -1521,7 +1529,7 @@
           "y": 0,
           "w": 85,
           "h": 38,
-          "text": "Vine maple leaves, glowing green."
+          "text": "Vine maple leaves, glowing green. The squirrel's lampshade."
         },
         {
           "id": "log",
@@ -1530,7 +1538,7 @@
           "y": 60,
           "w": 90,
           "h": 40,
-          "text": "A big mossy log, the squirrel's dining table."
+          "text": "A big mossy log. The squirrel's dining table, dance floor and recording studio."
         },
         {
           "id": "singer-5",
@@ -1541,7 +1549,7 @@
           "y": 38,
           "w": 25,
           "h": 28,
-          "text": "The squirrel chirps note #5."
+          "text": "The squirrel stops chewing just long enough to chirp note #5."
         }
       ]
     },
@@ -1576,7 +1584,7 @@
           "y": 0,
           "w": 50,
           "h": 30,
-          "text": "A hemlock sprig."
+          "text": "A hemlock sprig. Not the poison kind. Different hemlock. Botany is weird."
         },
         {
           "id": "ferns",
@@ -1585,7 +1593,7 @@
           "y": 22,
           "w": 38,
           "h": 40,
-          "text": "Last year's ferns, crunchy and brown."
+          "text": "Last year's ferns, crunchy and brown. Snack-flavored, if you're a snake. You are not."
         },
         {
           "id": "stick",
@@ -1594,7 +1602,7 @@
           "y": 62,
           "w": 16,
           "h": 38,
-          "text": "A stick. Definitely a stick. Probably a stick."
+          "text": "A stick. Definitely a stick. Probably a stick. You poke it. Stick."
         },
         {
           "id": "singer-7",
@@ -1605,7 +1613,7 @@
           "y": 33,
           "w": 22,
           "h": 58,
-          "text": "The snake hisses note #7. Sssssmom."
+          "text": "The snake hisses note #7. Sssssssmom."
         }
       ]
     },
@@ -1640,7 +1648,7 @@
           "y": 6,
           "w": 38,
           "h": 20,
-          "text": "Puffy clouds over the Cascades."
+          "text": "Puffy clouds over the Cascades. That one looks like a goat. That one looks like a latte."
         },
         {
           "id": "maple",
@@ -1649,7 +1657,7 @@
           "y": 0,
           "w": 14,
           "h": 80,
-          "text": "A big maple frames the view."
+          "text": "A big maple frames the view. It's photobombing, but tastefully."
         },
         {
           "id": "ridge-left",
@@ -1658,7 +1666,7 @@
           "y": 48,
           "w": 34,
           "h": 30,
-          "text": "A forested ridge, green all the way up."
+          "text": "A forested ridge, green all the way up. Sasquatch apartments, top floor views."
         },
         {
           "id": "ridge-right",
@@ -1667,7 +1675,7 @@
           "y": 32,
           "w": 42,
           "h": 48,
-          "text": "The far valley wall. Every tree on it is a Christmas tree."
+          "text": "The far valley wall. Every tree over there is a Christmas tree in waiting."
         },
         {
           "id": "peak2",
@@ -1676,7 +1684,7 @@
           "y": 55,
           "w": 20,
           "h": 12,
-          "text": "A snowy peak in the gap. Still snow up there."
+          "text": "A snowy peak in the gap. It saw the whole road trip and said nothing."
         }
       ]
     },
@@ -1718,7 +1726,7 @@
           "y": 0,
           "w": 50,
           "h": 30,
-          "text": "Blue sky. Perfect hiking weather."
+          "text": "Blue sky. Perfect hiking weather. Mom would want you to wear sunscreen."
         },
         {
           "id": "forest",
@@ -1727,7 +1735,7 @@
           "y": 36,
           "w": 24,
           "h": 26,
-          "text": "A wall of evergreens."
+          "text": "A wall of evergreens. If Bigfoot were watching, this is where he'd stand."
         },
         {
           "id": "trickle",
@@ -1736,7 +1744,7 @@
           "y": 64,
           "w": 7,
           "h": 26,
-          "text": "Water trickles down the old concrete."
+          "text": "Water trickles down the old concrete. The snowshed is crying a little. It's fine."
         },
         {
           "id": "snowshed",
@@ -1745,7 +1753,7 @@
           "y": 0,
           "w": 38,
           "h": 90,
-          "text": "Concrete walls built to keep avalanches off the tracks. Some of them are over a hundred years old."
+          "text": "Concrete walls built to keep avalanches off the tracks. Over a hundred years old and still on the job."
         },
         {
           "id": "num-1715",
@@ -1754,7 +1762,7 @@
           "y": 62,
           "w": 12,
           "h": 14,
-          "text": "Mile post 1715. That's miles from St. Paul, Minnesota, where the Great Northern began. You jot down 1715 in your notebook.",
+          "text": "Mile post 1715: miles from St. Paul, Minnesota, where the Great Northern began. Some road trip. You jot down 1715 in your notebook.",
           "note": "1715"
         }
       ]
@@ -1808,7 +1816,7 @@
           "y": 0,
           "w": 34,
           "h": 80,
-          "text": "A sheer rock wall, blasted out by railroad crews."
+          "text": "A sheer rock wall, blasted out by railroad crews with dynamite and very loud opinions."
         },
         {
           "id": "alders",
@@ -1817,7 +1825,7 @@
           "y": 0,
           "w": 42,
           "h": 58,
-          "text": "Alders lean over the tunnel."
+          "text": "Alders lean over the tunnel like nosy neighbors."
         },
         {
           "id": "ferns",
@@ -1826,7 +1834,7 @@
           "y": 74,
           "w": 50,
           "h": 26,
-          "text": "Ferns everywhere."
+          "text": "Ferns. Ferns. Ferns. The Cascades have a fern budget and they're using all of it."
         },
         {
           "id": "boardwalk",
@@ -1835,7 +1843,7 @@
           "y": 74,
           "w": 16,
           "h": 22,
-          "text": "A little boardwalk leads to the tunnel."
+          "text": "A little boardwalk leads to the tunnel. It's a red carpet, but for spelunkers."
         },
         {
           "id": "mouth",
@@ -1844,7 +1852,7 @@
           "y": 51,
           "w": 19,
           "h": 20,
-          "text": "The tunnel mouth. Cool air breathes out of it."
+          "text": "The tunnel mouth breathes cool air at you. It smells like 1910."
         }
       ]
     },
@@ -1882,7 +1890,7 @@
           "y": 8,
           "w": 14,
           "h": 40,
-          "text": "Graffiti tags, layered over each other."
+          "text": "Graffiti tags, layered like a lasagna of bad decisions."
         },
         {
           "id": "argus",
@@ -1891,7 +1899,7 @@
           "y": 62,
           "w": 16,
           "h": 14,
-          "text": "Graffiti: ARGUS. Whoever that is."
+          "text": "Graffiti: ARGUS. A Greek giant with a hundred eyes. Still didn't spot Bigfoot."
         },
         {
           "id": "light",
@@ -1900,7 +1908,7 @@
           "y": 38,
           "w": 36,
           "h": 38,
-          "text": "Daylight at the end of the tunnel."
+          "text": "Daylight at the end of the tunnel. Literally. Metaphorically TBD."
         },
         {
           "id": "plate-15",
@@ -1949,7 +1957,7 @@
           "y": 0,
           "w": 60,
           "h": 40,
-          "text": "Concrete ribs, cast one section at a time."
+          "text": "Concrete ribs, one section at a time. You're inside the skeleton of a train-eating whale."
         },
         {
           "id": "far",
@@ -1958,7 +1966,7 @@
           "y": 64,
           "w": 16,
           "h": 22,
-          "text": "The tunnel goes on... and on... and on."
+          "text": "The tunnel goes on... and on... and on... Are we there yet?"
         },
         {
           "id": "plate-13",
@@ -2007,7 +2015,7 @@
           "y": 5,
           "w": 55,
           "h": 25,
-          "text": "Old timber sets hold up the roof. Mostly."
+          "text": "Old timbers hold up the roof. Mostly. Let's say mostly."
         },
         {
           "id": "scott",
@@ -2016,7 +2024,7 @@
           "y": 70,
           "w": 7,
           "h": 22,
-          "text": "Someone scratched their name into the post. Classic."
+          "text": "Someone scratched their name into the post. Scott, your mom would be disappointed."
         },
         {
           "id": "beam",
@@ -2025,7 +2033,7 @@
           "y": 78,
           "w": 30,
           "h": 22,
-          "text": "A fallen timber. Watch your head, and your toes."
+          "text": "A fallen timber. Watch your head. And your toes. And your flashlight."
         },
         {
           "id": "plate-16",
@@ -2074,7 +2082,7 @@
           "y": 0,
           "w": 30,
           "h": 100,
-          "text": "Rough rock walls, still scarred from the drills."
+          "text": "Rough rock walls, scarred from the drills. Every scar is a story. Mostly about drilling."
         },
         {
           "id": "broken",
@@ -2083,7 +2091,7 @@
           "y": 60,
           "w": 20,
           "h": 22,
-          "text": "Splintered timbers."
+          "text": "Splintered timbers, like a giant snapped a pencil."
         },
         {
           "id": "dark",
@@ -2092,7 +2100,7 @@
           "y": 47,
           "w": 18,
           "h": 23,
-          "text": "Darkness. More darkness."
+          "text": "Darkness. More darkness. A hint of darkness. Notes of darkness."
         },
         {
           "id": "plate-14",
@@ -2138,7 +2146,7 @@
           "y": 0,
           "w": 100,
           "h": 26,
-          "text": "The roof is rubble and river rock. Don't sneeze."
+          "text": "The roof is rubble and river rock. Do not sneeze. Seriously."
         },
         {
           "id": "splinters",
@@ -2147,7 +2155,7 @@
           "y": 28,
           "w": 50,
           "h": 52,
-          "text": "Splintered timbers hang down like stalactites."
+          "text": "Splintered timbers hang down like wooden stalactites. Nature's chandelier, if nature hated you."
         },
         {
           "id": "collapse",
@@ -2156,7 +2164,7 @@
           "y": 45,
           "w": 16,
           "h": 55,
-          "text": "Another collapse. Nope."
+          "text": "Another collapse. Nope. Nope nope nope."
         }
       ]
     },
@@ -2192,7 +2200,7 @@
           "y": 0,
           "w": 100,
           "h": 20,
-          "text": "A concrete arch, streaked with a century of drips."
+          "text": "A concrete arch, streaked with a century of drips. Patient drips."
         },
         {
           "id": "wall",
@@ -2201,7 +2209,7 @@
           "y": 24,
           "w": 32,
           "h": 56,
-          "text": "Sunlight on the old concrete."
+          "text": "Sunlight on old concrete. You squint like a happy mole."
         },
         {
           "id": "water",
@@ -2210,7 +2218,7 @@
           "y": 80,
           "w": 60,
           "h": 20,
-          "text": "Ankle-deep water. Your socks are doomed."
+          "text": "Ankle-deep water. Your socks are doomed. Mom packed extras. Mom always packs extras."
         },
         {
           "id": "gate",
@@ -2248,7 +2256,7 @@
           "y": 0,
           "w": 32,
           "h": 28,
-          "text": "Forest crowds in around the old tracks."
+          "text": "The forest crowds in around the old tracks, like it's waiting for the train too."
         },
         {
           "id": "cupola",
@@ -2257,7 +2265,7 @@
           "y": 0,
           "w": 24,
           "h": 15,
-          "text": "The cupola, where the conductor kept an eye on the train."
+          "text": "The cupola, where the conductor sat watching the train. Best seat on the whole road trip."
         },
         {
           "id": "name",
@@ -2266,7 +2274,7 @@
           "y": 23,
           "w": 20,
           "h": 7,
-          "text": "GREAT NORTHERN, in gold letters."
+          "text": "GREAT NORTHERN, in gold letters. Very fancy. Very goat-approved."
         },
         {
           "id": "windows",
@@ -2275,7 +2283,7 @@
           "y": 30,
           "w": 20,
           "h": 11,
-          "text": "Caboose windows, dusty."
+          "text": "Dusty caboose windows. You draw a little \"MOM\" in the dust. Classic."
         },
         {
           "id": "motto",
@@ -2284,7 +2292,7 @@
           "y": 50,
           "w": 21,
           "h": 5,
-          "text": "Painted along the side: THE BEST WAY IS THE SAFE WAY. Good advice for tunnels."
+          "text": "Painted on the side: THE BEST WAY IS THE SAFE WAY. Rocky would like a word about cliffs."
         },
         {
           "id": "wheels",
@@ -2293,7 +2301,7 @@
           "y": 58,
           "w": 50,
           "h": 14,
-          "text": "Rusty wheels on rusty rails. This caboose isn't going anywhere."
+          "text": "Rusty wheels on rusty rails. This caboose has retired, and it's not taking calls."
         },
         {
           "id": "tag",
@@ -2302,7 +2310,7 @@
           "y": 40,
           "w": 9,
           "h": 10,
-          "text": "Someone tagged the caboose. Rude."
+          "text": "Someone tagged the caboose. Rocky is furious. Look at his little face."
         },
         {
           "id": "medallion",
@@ -2330,7 +2338,7 @@
           "y": 30,
           "w": 20,
           "h": 60,
-          "text": "\"MOM MOM MOM!\""
+          "text": "\"MOM MOM MOM!\" The selfie sings back. The caboose is impressed."
         },
         {
           "id": "num-x294",
@@ -2340,7 +2348,7 @@
           "y": 44,
           "w": 10,
           "h": 7,
-          "text": "Painted on the side of the caboose: X294. You jot it down in your notebook."
+          "text": "Painted on the side of the caboose: X294. The caboose's secret number. You jot it down in your notebook."
         }
       ]
     }
@@ -2352,7 +2360,8 @@
     },
     {
       "id": "num-1715",
-      "label": "Mile post"
+      "label": "Mile post",
+      "entry": "+1715"
     },
     {
       "id": "num-x294",

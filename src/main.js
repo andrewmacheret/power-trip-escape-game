@@ -675,24 +675,16 @@ function openNotebook() {
     }
     box.append(ul);
   }
-  const numbers = allNumbers.filter((h) => state.found[h.id]).sort((a, b) => state.found[a.id] - state.found[b.id]);
+  // always in chapter order, so the notebook reads 1998, +1715, x294 whatever order they're found in
+  const numbers = chapter.numbers.map((n) => allNumbers.find((h) => h.id === n.id)).filter((h) => state.found[h.id]);
   if (numbers.length) {
     box.append(el('h3', '', 'Numbers'));
     const ul = el('ul', 'notes');
     for (const h of numbers) {
-      const label = chapter.numbers.find((n) => n.id === h.id)?.label ?? '';
-      ul.append(el('li', '', `<strong class="note-number">${esc(h.note)}</strong> ${esc(label)}`));
+      const n = chapter.numbers.find((x) => x.id === h.id);
+      ul.append(el('li', '', `<strong class="note-number">${esc(n?.entry ?? h.note)}</strong> ${esc(n?.label ?? '')}`));
     }
     box.append(ul);
-    // the notebook strings the numbers together in trail order, with blanks for the ones still missing
-    const sum = chapter.numbers
-      .map((n, i) => {
-        const h = allNumbers.find((x) => x.id === n.id);
-        const text = state.found[h.id] ? h.note : '____';
-        return i === 0 ? text : h.note.startsWith('x') ? ` ${text}` : ` + ${text}`;
-      })
-      .join('');
-    box.append(el('p', 'equation', `${esc(sum)} = ?`));
   }
   const seen = allPlates.filter((h) => state.found[h.id]).sort((a, b) => state.found[a.id] - state.found[b.id]);
   if (seen.length) {
@@ -700,7 +692,7 @@ function openNotebook() {
     const ul = el('ul', 'notes');
     for (const h of seen) {
       const shapes = Array.from({ length: h.count }, () => symbolSVG(h.shape, chapter.symbols[h.color], 18, h.shape)).join('');
-      ul.append(el('li', '', `<strong>No. ${h.n}</strong> <span class="note-shapes">${shapes}</span> ${h.count} ${esc(h.shape)}${h.count === 1 ? '' : 's'}`));
+      ul.append(el('li', '', `<strong>No. ${h.n}</strong> <span class="note-shapes" aria-label="${h.count} ${esc(h.shape)}${h.count === 1 ? '' : 's'}">${shapes}</span>`));
     }
     box.append(ul);
   }
