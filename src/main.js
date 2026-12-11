@@ -297,7 +297,7 @@ function exitButton(e) {
   b.addEventListener('click', (ev) => {
     ev.stopPropagation();
     if (e.lock && !state.solved[e.lock]) return openLock(e.lock);
-    if (e.needs && !has(e.needs)) return caption("It's too dark to go any further. You need a light.");
+    if (e.needs && !has(e.needs)) return caption("It's too dark to go any further. You need a light. Watt are you waiting for?");
     go(e.to);
   });
   return b;
@@ -314,7 +314,7 @@ function floatNote(ev) {
 
 function activate(s, h, ev) {
   audio.unlock();
-  if (s.dark && !has('flashlight') && h.type !== 'lock') return caption("It's too dark to see anything. You need a light.");
+  if (s.dark && !has('flashlight') && h.type !== 'lock') return caption("It's too dark to see anything. You need a light. No bright ideas in here.");
   switch (h.type) {
     case 'look':
       caption(h.text);
@@ -359,7 +359,7 @@ function activate(s, h, ev) {
     case 'lock':
       if (state.solved[h.lock]) {
         if (h.lock === 'p4') return finale();
-        caption("It's open.");
+        caption("It's open. Open-and-shut case.");
       } else {
         openLock(h.lock);
       }
@@ -379,7 +379,7 @@ function collectFootprint(h) {
   renderScene();
   audio.sparkle();
   const n = foundCount(allFootprints);
-  caption(`A Bigfoot footprint, painted with a big ${h.col} and a small ${h.row}! Into the backpack it goes. (${n} of ${allFootprints.length})`, 'good');
+  caption(`A Bigfoot footprint, painted with a big ${h.col} and a small ${h.row}! Toe-tally collectible. Into the backpack it goes. (${n} of ${allFootprints.length})`, 'good');
 }
 
 function readPlate(s, h) {
@@ -392,7 +392,7 @@ function readPlate(s, h) {
     audio.sparkle();
   }
   const shape = h.count === 1 ? h.shape : `${h.shape}s`;
-  caption(`A plate: Tunnel No. ${h.n}. Under it someone painted ${h.count} ${h.color} ${shape}. You sketch it in your notebook.`, 'good');
+  caption(`A plate: Tunnel No. ${h.n}. Under it someone painted ${h.count} ${h.color} ${shape}. You sketch it in your notebook. That's plate-nly a clue.`, 'good');
 }
 
 function sing(s, h, ev) {
@@ -426,7 +426,7 @@ function playVoicemail(intro = '') {
       else audio.staticBurst(start + rhythm[i], 0.42);
     });
   });
-  caption(`${intro ? `${intro} ` : ''}"Mom, Mom, Mom..." then it breaks up into static. ${melody.length - clear} notes are missing. Maybe somebody on the trail picked them up.`);
+  caption(`${intro ? `${intro} ` : ''}"Mom, Mom, Mom..." then it breaks up into static. ${melody.length - clear} notes are missing. Maybe somebody on the trail picked them up. Note to self: find the notes.`);
 }
 
 // ---------- the "CALL UR MOM" phone ----------
@@ -469,7 +469,7 @@ function pressRing(k, ring, ev) {
   void ring.getBBox();
   ring.classList.add('flash');
   const digit = chapter.phone.labels[k - 1];
-  if (state.solved.p2) return caption(`${digit}: "Mom!" Mom already picked up, but the rings still sing.`);
+  if (state.solved.p2) return caption(`${digit}: "Mom!" Mom already picked up, but the rings still sing. Ring-a-ding-Mom.`);
   const melody = chapter.phone.melody;
   if (dial.length >= melody.length) return;
   dial.push(k);
@@ -480,11 +480,11 @@ function pressRing(k, ring, ev) {
     setTimeout(() => {
       if (ok) {
         const t = audio.ring();
-        caption('Ring... ring...');
+        caption('Ring... ring... it\'s the Mom-ent of truth...');
         setTimeout(() => solve('p2'), t * 1000 + 400);
       } else {
         audio.beep();
-        caption("Mom didn't pick up. Wrong number? Listen to her voicemail again and try once more.", 'bad');
+        caption("Mom didn't pick up. Wrong number? That doesn't ring true. Listen to her voicemail again and try once more.", 'bad');
         dial = [];
         renderScenePanel();
       }
@@ -505,7 +505,7 @@ function renderScenePanel() {
     p.append(button('Hang up', () => {
       dial = [];
       renderScenePanel();
-      caption('Click. You hang up and start over.');
+      caption('Click. You hang up and start over. No hang-ups about it.');
     }));
   }
   if (has('voicemail') && (s.id === chapter.phone.scene || s.id === 'trail-trestle') && !state.solved.p2) {
@@ -632,7 +632,7 @@ function openFootprints() {
   const box = el('div', 'closeup');
   box.append(el('h2', '', "Bigfoot's footprints"));
   const found = allFootprints.filter((f) => state.found[f.id]).sort((a, b) => state.found[a.id] - state.found[b.id]);
-  box.append(el('p', '', `You've found ${found.length} of ${allFootprints.length}. They're shown at their real sizes, in the order you found them.`));
+  box.append(el('p', '', `You've found ${found.length} of ${allFootprints.length}. They're shown at their real sizes, in the order you found them. Shoe-perb work.`));
   const tray = el('div', 'tray');
   for (const f of found) tray.append(el('div', 'tray-foot', footprintSVG(f.col, f.row, 110 * f.size)));
   box.append(tray);
@@ -673,7 +673,7 @@ function openNotebook() {
     }
     box.append(ul);
   }
-  if (!sung.length && !seen.length && !numbers.length) box.append(el('p', '', 'Nothing written down yet.'));
+  if (!sung.length && !seen.length && !numbers.length) box.append(el('p', '', 'Nothing written down yet. Note-thing at all.'));
   openModal('notebook', box);
 }
 
@@ -714,7 +714,7 @@ function openLock(pid) {
       solve(pid);
     } else {
       audio.click(false);
-      msg.textContent = 'Click... the lock doesn\'t budge.';
+      msg.textContent = 'Click... the lock doesn\'t budge. Key-p trying.';
       wheels.classList.remove('shake');
       void wheels.offsetWidth;
       wheels.classList.add('shake');
@@ -760,7 +760,7 @@ function openGoat() {
   const cy = pct(g.center[1], s.h);
   const box = el('div', 'goat-box');
   box.append(el('h2', '', '🐐 The goat medallion'));
-  box.append(el('p', '', 'Rocky the mountain goat has been knocked sideways, and the ring of letters around him turns. Little brass digits stick out of the frame.'));
+  box.append(el('p', '', 'Rocky the mountain goat has been knocked sideways, and the ring of letters around him turns. Little brass digits stick out of the frame. Help him get his footing. He\'s not kidding around.'));
   const dialEl = el('div', 'goat-dial');
   dialEl.style.setProperty('--d', `${D}px`);
   const spin = el('div', 'goat-spin');
@@ -789,7 +789,7 @@ function openGoat() {
     spin.style.transform = `rotate(${state.goat * (360 / g.ring.length)}deg)`;
     const upright = ((state.goat % g.ring.length) + g.ring.length) % g.ring.length === 0;
     dialEl.classList.toggle('upright', upright);
-    msg.textContent = upright ? 'Rocky stands tall on his feet again!' : '\u00a0';
+    msg.textContent = upright ? 'Rocky stands tall on his feet again! Hoof-ray!' : '\u00a0';
     return upright;
   };
   const turn = (d) => {
@@ -816,14 +816,14 @@ function openHints() {
   const p = currentPuzzle();
   const box = el('div', 'hints');
   if (!p) {
-    box.append(el('h2', '', 'All done!'), el('p', '', 'You solved every puzzle in this chapter.'));
+    box.append(el('h2', '', 'All done!'), el('p', '', 'You solved every puzzle in this chapter. You\'re the GOAT.'));
     return openModal('hints', box);
   }
   box.append(el('h2', '', `💡 ${p.icon} ${esc(p.name)}`));
   const shown = state.hints[p.id] || 0;
   const list = el('ol', 'hint-list');
   p.hints.slice(0, shown).forEach((h) => list.append(el('li', '', esc(h))));
-  if (!shown) box.append(el('p', 'muted', 'Stuck? Hints get more direct each time. The last one gives the answer.'));
+  if (!shown) box.append(el('p', 'muted', 'Stuck like sap? Hints get more direct each time. The last one gives the answer.'));
   box.append(list);
   if (shown < p.hints.length) {
     box.append(
@@ -868,10 +868,10 @@ function openItem(item) {
   if (item === 'pastry') return openCloseup('pastry');
   if (item === 'notebook') return openNotebook();
   if (item === 'voicemail') {
-    return playVoicemail("You replay Mom's voicemail.");
+    return playVoicemail("You replay Mom's voicemail. Encore! A real Mom-cert.");
   }
-  if (item === 'flashlight') return caption('Mom\'s flashlight. In dark places, it points wherever your mouse goes.');
-  if (item === 'pass') return caption('A Northwest Forest Pass. Bigfoot says hi.');
+  if (item === 'flashlight') return caption('Mom\'s flashlight. In dark places, it points wherever your mouse goes. Mom always was a bright idea.');
+  if (item === 'pass') return caption('A Northwest Forest Pass. Bigfoot says hi. Fir-st class ticket.');
 }
 
 // ---------- backpack ----------
@@ -904,7 +904,7 @@ function renderInventory() {
     inv.append(button(`<span class="item-icon">${icon}</span><span>${label}</span>`, () => openItem(item), 'item'));
   }
   if (!feet.length && !state.items.length) {
-    inv.append(el('span', 'muted small', 'Your backpack is empty. Click around the photos to search.'));
+    inv.append(el('span', 'muted small', 'Your backpack is empty. Sack-rilege! Click around the photos to search.'));
   }
 }
 
@@ -1133,7 +1133,7 @@ function openWaiting() {
     }
     box.replaceChildren();
     box.append(el('h2', '', '🚂 Waiting for the crew'));
-    box.append(el('p', '', 'The caboose door is open! The ending plays when everyone gets here.'));
+    box.append(el('p', '', 'The caboose door is open! The ending plays when everyone gets here. Nobody gets left behind: that\'s caboose rules.'));
     const ul = el('ul', 'players');
     for (const p of mp.players) {
       ul.append(el('li', `player${p.online === false ? ' offline' : ''}`, `<div class="player-name">${esc(p.name)}</div><div class="player-chips">${chips(p)}</div>`));
@@ -1177,7 +1177,7 @@ function playEnding() {
   const stageEl = el('div', 'ending-stage');
   stageEl.style.backgroundImage = `url('${media('photos/caboose.jpg')}')`;
   stageEl.append(el('div', 'smoke'), el('div', 'train', '🚆'));
-  const text = el('p', 'ending-text', 'The coal smoke clears...');
+  const text = el('p', 'ending-text', 'The coal smoke clears... a coal-lective gasp...');
   const skip = button('Skip', () => step(3), 'control small');
   box.append(stageEl, text, skip);
   openModal('ending', box, { wide: true, onClose: () => timers.forEach(clearTimeout) });
@@ -1190,7 +1190,7 @@ function playEnding() {
     if (n === 1) {
       stageEl.classList.add('go');
       audio.locomotive(6);
-      text.textContent = '...and an electric locomotive hums down the line. The Great Northern ran electric trains through the Cascade Tunnel starting in 1909.';
+      text.textContent = '...and an electric locomotive hums down the line. The Great Northern ran electric trains through the Cascade Tunnel starting in 1909. Shockingly current events.';
       timers.push(setTimeout(() => step(2), 6500));
     } else if (n === 2) {
       stageEl.replaceChildren();
@@ -1203,7 +1203,7 @@ function playEnding() {
       video.onended = () => step(3);
       stageEl.append(video);
       video.play().catch(() => {});
-      text.textContent = 'Mom Mom Mom!';
+      text.textContent = 'Mom Mom Mom! All aboard the loco-Mom-tive!';
       timers.push(setTimeout(() => step(3), 9000));
     } else if (n === 3) {
       stageEl.querySelectorAll('video').forEach((v) => v.pause());
@@ -1212,7 +1212,7 @@ function playEnding() {
       stageEl.classList.add('map');
       stageEl.style.backgroundImage = '';
       stageEl.innerHTML = powerMap();
-      text.innerHTML = '<strong>Chapter 1 complete!</strong> The power map lights its first dot.<br><span class="next">Chapter 2: The Coulee, coming soon.</span>';
+      text.innerHTML = '<strong>Chapter 1 complete!</strong> The power map lights its first dot. Watt a trip!<br><span class="next">Chapter 2: The Coulee, coming soon. Stay current.</span>';
       skip.replaceWith(
         el('div', 'ending-buttons'),
       );
