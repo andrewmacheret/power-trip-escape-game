@@ -16,7 +16,7 @@ See it running at [andrewmacheret.com/projects/power-trip](https://andrewmachere
 
 - Plain JavaScript and [Vite](https://vite.dev/), no framework. Everything in a chapter (scenes, exits, hotspots, clues, hints and hashed answers) lives in `src/chapter1.json`, and `src/main.js` draws it with reusable pieces: scene viewer, hotspots, flashlight beam, ring keypad, letter lock, goat dial and crew drawer. The next chapter is mostly a new JSON file and photos.
 - Drawings like footprints, plates, the lockbox and the gate are SVG on top of the photos, so the photos aren't edited.
-- Sounds are the family singing "Mom Mom Mom", pitch-shifted in the browser with the Web Audio API. Other effects are synthesized. The background music is an original generative synth loop (`src/music.js`); its 🎵 toggle turns off only the music, never the singing.
+- Sounds are the family singing "Mom Mom Mom", pitch-shifted in the browser with the Web Audio API. Other effects are synthesized. The background music is an original slow lounge loop synthesized live in the browser (`src/music.js`: electric piano, string pads, a reverb-soaked baritone guitar and finger snaps); its 🎵 toggle turns off only the music, never the singing.
 - Progress is saved in `localStorage`.
 - Family play is peer-to-peer over WebRTC with [Trystero](https://github.com/dmotz/trystero). Public Nostr relays only introduce the browsers to each other, so there's no server. Each player shares only their name, area and puzzle progress. If the browsers can't connect, everyone can still play alone.
 
