@@ -58,10 +58,15 @@ test('the voicemail plus the four singers dial a 555-01xx number', () => {
   for (const ring of melody) assert.ok(ring >= 1 && ring <= chapter.phone.radii.length);
 });
 
-test('footprint sizes are distinct and each points at a letter on the sign grid', () => {
+test('footprint sizes are distinct and each points at a letter on the sign', () => {
   const fps = footprints(chapter);
   assert.equal(new Set(fps.map((f) => f.size)).size, fps.length);
-  for (const f of fps) assert.match(signCell(chapter, f.col, f.row), /[A-Z]/, `${f.id} cell`);
+  for (const f of fps) {
+    assert.match(signCell(chapter, f.col, f.row), /[A-Z]/, `${f.id} letter`);
+    // players might count the & or - marks on the plain photo, so those mustn't change the answer
+    const withSymbols = chapter.sign.rows[f.row - 1].replace(/\s/g, '');
+    assert.equal(withSymbols[f.col - 1], signCell(chapter, f.col, f.row), `${f.id} is ambiguous`);
+  }
 });
 
 test('every plate matches exactly one treat, and its count fits the name', () => {

@@ -19,9 +19,9 @@ export function signLetters(text) {
   return text.toUpperCase().replace(/[^A-Z]/g, '');
 }
 
-// Each footprint names a sign cell: big number = column, small number = row (both 1-based).
+// Each footprint names a letter on the sign: small number = line, big number = letter on that line (both 1-based, letters only).
 export function signCell(chapter, col, row) {
-  return chapter.sign.rows[row - 1]?.[col - 1] ?? '?';
+  return signLetters(chapter.sign.rows[row - 1] ?? '')[col - 1] ?? '?';
 }
 
 export function footprintWord(chapter) {

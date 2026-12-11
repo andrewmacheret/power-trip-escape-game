@@ -20,8 +20,8 @@
       "toast": "{name} found the Forest Pass 🌲",
       "hints": [
         "Bigfoot left small painted footprints around the Espresso Chalet. Check all five chalet photos, including the ground.",
-        "There are 6 footprints, all different sizes. Each one has a big number and a small number. Open the sign photo in your backpack: the big number is the column and the small number is the row.",
-        "Smallest to biggest: column 22 row 3, column 11 row 3, column 15 row 4, column 6 row 1, column 8 row 4, column 18 row 1. That spells FOREST."
+        "There are 6 footprints, all different sizes. Each one has a big number and a small number. Open the sign photo in your backpack: the small number is a line of the sign, and the big number says which letter on that line to take. Count only the letters, not spaces or symbols.",
+        "Smallest to biggest: line 4 letter 5, line 3 letter 10, line 1 letter 6, line 3 letter 13, line 4 letter 8, line 1 letter 16. That spells FOREST."
       ]
     },
     {
@@ -89,9 +89,9 @@
     "title": "The Buttersquatch sign",
     "text": "BUTTERSQUATCH LATTE $4.00 BIGFOOT HOODIES & GIFTS TRUFFLES-ICE CREAM-PASTRIES",
     "rows": [
-      " BUTTERSQUATCH LATTE",
-      "           $4.00",
-      " BIGFOOT HOODIES & GIFTS",
+      "BUTTERSQUATCH LATTE",
+      "$4.00",
+      "BIGFOOT HOODIES & GIFTS",
       "TRUFFLES-ICE CREAM-PASTRIES"
     ],
     "crop": {
@@ -414,8 +414,8 @@
           "rot": -12,
           "x": 64,
           "y": 92,
-          "col": 6,
-          "row": 1
+          "col": 13,
+          "row": 3
         }
       ],
       "blur": [
@@ -558,8 +558,8 @@
           "rot": 14,
           "x": 38,
           "y": 87,
-          "col": 15,
-          "row": 4
+          "col": 6,
+          "row": 1
         },
         {
           "id": "fp-c",
@@ -568,7 +568,7 @@
           "rot": -24,
           "x": 13,
           "y": 93,
-          "col": 18,
+          "col": 16,
           "row": 1
         },
         {
@@ -687,7 +687,7 @@
           "rot": 6,
           "x": 78,
           "y": 74,
-          "col": 11,
+          "col": 10,
           "row": 3
         },
         {
@@ -915,8 +915,8 @@
           "rot": -6,
           "x": 18,
           "y": 92,
-          "col": 22,
-          "row": 3
+          "col": 5,
+          "row": 4
         }
       ]
     },

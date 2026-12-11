@@ -1,5 +1,5 @@
 import chapter from './chapter1.json';
-import { checkAnswer, footprints, plates, singers, goatMarkers, phoneNumber, signCell, makeRoomCode, cleanRoomCode } from './lib.js';
+import { checkAnswer, footprints, plates, singers, goatMarkers, phoneNumber, makeRoomCode, cleanRoomCode } from './lib.js';
 import * as audio from './audio.js';
 import { loadState, saveState, clearState, freshState } from './state.js';
 import {
@@ -607,7 +607,6 @@ function openCloseup(kind) {
       crop.append(blur);
     }
     box.append(crop);
-    box.append(signGrid());
     openModal('closeup', box, { wide: true });
   } else if (kind === 'pastry') {
     const box = el('div', 'closeup pastry');
@@ -627,28 +626,6 @@ function openCloseup(kind) {
     box.append(grid);
     openModal('closeup', box, { wide: true });
   }
-}
-
-// The sign's letters laid out on a numbered grid: columns across the top, rows down the side.
-function signGrid() {
-  const rows = chapter.sign.rows;
-  const cols = Math.max(...rows.map((r) => r.length));
-  const grid = el('div', 'sign-grid');
-  grid.style.setProperty('--cols', cols);
-  grid.setAttribute('role', 'table');
-  grid.setAttribute('aria-label', 'The sign on a grid of numbered columns and rows');
-  grid.append(el('span', 'sg-corner'));
-  for (let c = 1; c <= cols; c++) grid.append(el('span', 'sg-num sg-col', String(c)));
-  rows.forEach((_, r) => {
-    grid.append(el('span', 'sg-num sg-row', String(r + 1)));
-    for (let c = 1; c <= cols; c++) {
-      const ch = signCell(chapter, c, r + 1).trim();
-      grid.append(el('span', `sg-cell${ch && ch !== '?' ? '' : ' blank'}`, ch && ch !== '?' ? esc(ch) : ''));
-    }
-  });
-  const wrap = el('div', 'sign-grid-wrap');
-  wrap.append(el('p', 'small muted', 'Inside the chalet, someone copied the sign onto graph paper. Columns go across the top, rows down the side.'), grid);
-  return wrap;
 }
 
 function openFootprints() {

@@ -661,10 +661,6 @@ body {
   width: min(820px, calc(100vw - 24px));
 }
 
-.modal.wide:has(.sign-grid) {
-  width: min(920px, calc(100vw - 24px));
-}
-
 .modal::backdrop {
   background: var(--scrim);
   backdrop-filter: blur(3px);
@@ -766,56 +762,6 @@ body {
 .treat-name {
   font-size: 13px;
   font-weight: 600;
-}
-
-/* the sign copied onto graph paper: numbered columns across, rows down */
-.sign-grid-wrap {
-  margin-top: 12px;
-}
-
-.sign-grid-wrap p {
-  margin-bottom: 6px;
-}
-
-.sign-grid {
-  display: grid;
-  grid-template-columns: 26px repeat(var(--cols), minmax(26px, 1fr));
-  gap: 2px;
-  padding: 8px;
-  border-radius: 10px;
-  background:
-    linear-gradient(rgb(59 130 246 / 0.12) 1px, transparent 1px) 0 0 / 100% 14px,
-    #fdfbf4;
-  color: #1d2a3a;
-  overflow-x: auto;
-}
-
-.sg-num {
-  display: grid;
-  place-items: center;
-  color: #2563eb;
-  font: 700 11px ui-monospace, Menlo, monospace;
-}
-
-.sg-col {
-  padding-bottom: 2px;
-  font-size: 13px;
-}
-
-.sg-cell {
-  display: grid;
-  place-items: center;
-  height: 30px;
-  border: 1px solid rgb(29 42 58 / 0.25);
-  border-radius: 3px;
-  background: #fff;
-  font: 800 17px ui-monospace, Menlo, monospace;
-}
-
-.sg-cell.blank {
-  border-style: dashed;
-  border-color: rgb(29 42 58 / 0.12);
-  background: transparent;
 }
 
 .note-shapes {
