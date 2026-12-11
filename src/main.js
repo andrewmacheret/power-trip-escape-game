@@ -359,7 +359,7 @@ function activate(s, h, ev) {
     case 'lock':
       if (state.solved[h.lock]) {
         if (h.lock === 'p4') return finale();
-        caption("It's open. Open-and-shut case.");
+        caption("Unlocked. Open-and-shut case.");
       } else {
         openLock(h.lock);
       }
@@ -426,7 +426,7 @@ function playVoicemail(intro = '') {
       else audio.staticBurst(start + rhythm[i], 0.42);
     });
   });
-  caption(`${intro ? `${intro} ` : ''}"Mom, Mom, Mom..." then static. ${melody.length - clear} notes are missing. Maybe somebody on the trail picked them up. Note to self.`);
+  caption(`${intro ? `${intro} ` : ''}"Mom, Mom, Mom..." then static. ${melody.length - clear} notes are missing. Maybe somebody on the trail picked them up. Sound advice.`);
 }
 
 // ---------- the "CALL UR MOM" phone ----------
@@ -469,7 +469,7 @@ function pressRing(k, ring, ev) {
   void ring.getBBox();
   ring.classList.add('flash');
   const digit = chapter.phone.labels[k - 1];
-  if (state.solved.p2) return caption(`${digit}: "Mom!" Already called, but the rings still sing. Ring-a-ding-Mom.`);
+  if (state.solved.p2) return caption(`${digit}: "Mom!" Already called, but it still sings. Ring-a-ding-ding.`);
   const melody = chapter.phone.melody;
   if (dial.length >= melody.length) return;
   dial.push(k);
@@ -673,7 +673,7 @@ function openNotebook() {
     }
     box.append(ul);
   }
-  if (!sung.length && !seen.length && !numbers.length) box.append(el('p', '', 'Nothing written down yet. Note-thing at all.'));
+  if (!sung.length && !seen.length && !numbers.length) box.append(el('p', '', 'No entries yet. Note-thing at all.'));
   openModal('notebook', box);
 }
 
@@ -1133,7 +1133,7 @@ function openWaiting() {
     }
     box.replaceChildren();
     box.append(el('h2', '', '🚂 Waiting for the crew'));
-    box.append(el('p', '', 'The caboose door is open! The ending plays when everyone\'s aboard. Caboose rules.'));
+    box.append(el('p', '', 'The door is open! The ending plays when everyone\'s aboard. Caboose rules.'));
     const ul = el('ul', 'players');
     for (const p of mp.players) {
       ul.append(el('li', `player${p.online === false ? ' offline' : ''}`, `<div class="player-name">${esc(p.name)}</div><div class="player-chips">${chips(p)}</div>`));
@@ -1177,7 +1177,7 @@ function playEnding() {
   const stageEl = el('div', 'ending-stage');
   stageEl.style.backgroundImage = `url('${media('photos/caboose.jpg')}')`;
   stageEl.append(el('div', 'smoke'), el('div', 'train', '🚆'));
-  const text = el('p', 'ending-text', 'The coal smoke clears... a coal-lective gasp...');
+  const text = el('p', 'ending-text', 'The smoke clears... a coal-lective gasp...');
   const skip = button('Skip', () => step(3), 'control small');
   box.append(stageEl, text, skip);
   openModal('ending', box, { wide: true, onClose: () => timers.forEach(clearTimeout) });
@@ -1203,7 +1203,7 @@ function playEnding() {
       video.onended = () => step(3);
       stageEl.append(video);
       video.play().catch(() => {});
-      text.textContent = 'Mom Mom Mom! All aboard the loco-Mom-tive!';
+      text.textContent = 'Sing it! All aboard the loco-Mom-tive!';
       timers.push(setTimeout(() => step(3), 9000));
     } else if (n === 3) {
       stageEl.querySelectorAll('video').forEach((v) => v.pause());
