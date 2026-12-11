@@ -68,13 +68,12 @@
   "locks": {
     "p1": {
       "title": "Northwest Forest Pass lockbox",
-      "text": "A lockbox chained to the trailhead sign. Scratched on the lid: \"Follow my footprints from smallest to biggest, then find them on my favorite sign. -Buttersquatch.\" Time to make tracks.",
+      "text": "Scratched on the lid: \"Tread carefully and watch for signs.\" -Buttersquatch",
       "length": 6,
       "hash": "2d72cba0"
     },
     "p3": {
-      "title": "Iron gate",
-      "text": "A rusty gate blocks the last tunnel. The padlock tag says: \"Read the plates in number order. Then count your treats.\" Iron out the details.",
+      "title": "Rusty Gate",
       "length": 4,
       "hash": "8901f77b"
     },
@@ -383,9 +382,9 @@
           "id": "lockbox",
           "type": "lock",
           "lock": "p1",
-          "x": 20,
-          "y": 55,
-          "w": 9,
+          "x": 42.5,
+          "y": 70,
+          "w": 8,
           "h": 14,
           "draw": "lockbox"
         },
@@ -787,7 +786,7 @@
           "y": 45,
           "w": 22,
           "h": 45,
-          "text": "A napkin says \"BIGFOOT IS REAL\" with a heart. Mutual a-fur-ection."
+          "text": "A napkin doodle: \"BIGFOOT IS REAL\" with a heart. Love at first sighting."
         },
         {
           "id": "table",
@@ -979,15 +978,6 @@
           "w": 49,
           "h": 48,
           "text": "A jumble of silver timber. Log-ically, someone should tidy up."
-        },
-        {
-          "id": "big-log",
-          "type": "look",
-          "x": 4,
-          "y": 56,
-          "w": 36,
-          "h": 14,
-          "text": "An ancient log taking a nap. Knot bad."
         },
         {
           "id": "trail-end",
@@ -1366,7 +1356,7 @@
           "y": 8,
           "w": 40,
           "h": 32,
-          "text": "Iron-bolted timber frames. In trusses we trust."
+          "text": "Bolted timber frames. In trusses we trust."
         },
         {
           "id": "ridges",
@@ -1642,15 +1632,6 @@
           "text": "A maple photobombs the view. Sap-plause."
         },
         {
-          "id": "ridge-left",
-          "type": "look",
-          "x": 14,
-          "y": 48,
-          "w": 34,
-          "h": 30,
-          "text": "Sasquatch apartments. The rent costs a fur-tune."
-        },
-        {
           "id": "ridge-right",
           "type": "look",
           "x": 58,
@@ -1708,7 +1689,7 @@
           "y": 0,
           "w": 50,
           "h": 30,
-          "text": "Blue sky. SPF: Sunscreen Prevents Fussing."
+          "text": "Not a cloud in sight. Sun-believable."
         },
         {
           "id": "forest",
@@ -1726,7 +1707,7 @@
           "y": 64,
           "w": 7,
           "h": 26,
-          "text": "Water trickles down the concrete. Just a wet phase."
+          "text": "The snowshed is leaking, water we going to do???"
         },
         {
           "id": "snowshed",
@@ -1807,7 +1788,7 @@
           "y": 0,
           "w": 42,
           "h": 58,
-          "text": "Nosy trees lean in. Alder-ted."
+          "text": "These trees have watched trains for a century. Alder and wiser."
         },
         {
           "id": "ferns",
@@ -1846,7 +1827,7 @@
       "h": 1204,
       "dark": true,
       "text": "The first tunnel, covered in graffiti. Spray it, don't say it.",
-      "darkText": "Pitch black. You need a light. Darker than a double espresso.",
+      "darkText": "Pitch black. You need a light. This tunnel is totally off the grid.",
       "exits": [
         {
           "to": "snowshed-inside",
@@ -1890,7 +1871,7 @@
           "y": 38,
           "w": 36,
           "h": 38,
-          "text": "Light at the end of the tunnel. Literally."
+          "text": "Mossy boards stacked to the ceiling. Plank-ly, they've seen better days."
         },
         {
           "id": "plate-15",
@@ -2128,7 +2109,7 @@
           "y": 0,
           "w": 100,
           "h": 26,
-          "text": "Rubble overhead. Don't sneeze. The ceiling's the limit."
+          "text": "Crumbling concrete overhead. Rubble, rubble, toil and trouble."
         },
         {
           "id": "splinters",
@@ -2138,15 +2119,6 @@
           "w": 50,
           "h": 52,
           "text": "Wooden icicles hang down. A stalac-tight squeeze."
-        },
-        {
-          "id": "collapse",
-          "type": "look",
-          "x": 74,
-          "y": 45,
-          "w": 16,
-          "h": 55,
-          "text": "Another collapse. Cave-at hiker."
         }
       ]
     },
@@ -2191,7 +2163,7 @@
           "y": 24,
           "w": 32,
           "h": 56,
-          "text": "Daylight on old concrete. Sun of a gun."
+          "text": "Daylight on the old walls. Concrete proof you're almost out."
         },
         {
           "id": "water",
@@ -2232,15 +2204,6 @@
       ],
       "hotspots": [
         {
-          "id": "trees",
-          "type": "look",
-          "x": 68,
-          "y": 0,
-          "w": 32,
-          "h": 28,
-          "text": "Trees waiting for the 5:15. Very well trained."
-        },
-        {
           "id": "cupola",
           "type": "look",
           "x": 28,
@@ -2274,7 +2237,7 @@
           "y": 50,
           "w": 21,
           "h": 5,
-          "text": "THE BEST WAY IS THE SAFE WAY. Says the cliff-climbing goat. He must be kidding."
+          "text": "THE BEST WAY IS THE SAFE WAY. Rich advice from a born cliffhanger."
         },
         {
           "id": "wheels",

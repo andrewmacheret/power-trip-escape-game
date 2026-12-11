@@ -959,20 +959,9 @@ body {
   font-size: 13px;
 }
 
-.goat-dial.upright .goat-face {
-  box-shadow: 0 0 26px 10px rgb(250 204 21 / 0.6);
-}
-
 .goat-controls {
   display: flex;
   gap: 8px;
-}
-
-.goat-msg {
-  min-height: 1.4em;
-  margin-top: 8px;
-  color: var(--good);
-  font-weight: 600;
 }
 
 /* hints, map, family */
@@ -1190,6 +1179,21 @@ input.invalid {
 .ending-text {
   font-size: 16px;
   line-height: 1.45;
+}
+
+.ending-text.shout {
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  animation: shout 0.6s ease-out;
+}
+
+@keyframes shout {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
 }
 
 .ending-text .next {

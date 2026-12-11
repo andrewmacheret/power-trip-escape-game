@@ -297,7 +297,7 @@ function exitButton(e) {
   b.addEventListener('click', (ev) => {
     ev.stopPropagation();
     if (e.lock && !state.solved[e.lock]) return openLock(e.lock);
-    if (e.needs && !has(e.needs)) return caption("Too dark to go on. You need a light. Watt are you waiting for?");
+    if (e.needs && !has(e.needs)) return caption("You don't feel like you can make light of a dark situation.");
     go(e.to);
   });
   return b;
@@ -684,7 +684,7 @@ function openLock(pid) {
   let focus = 0;
   const box = el('div', 'lock');
   box.append(el('h2', '', `🔒 ${esc(lock.title)}`));
-  box.append(el('p', '', esc(lock.text)));
+  if (lock.text) box.append(el('p', '', esc(lock.text)));
   const wheels = el('div', 'wheels');
   const msg = el('p', 'lock-msg', '&nbsp;');
   const shift = (i, d) => {
@@ -760,7 +760,6 @@ function openGoat() {
   const cy = pct(g.center[1], s.h);
   const box = el('div', 'goat-box');
   box.append(el('h2', '', '🐐 The goat medallion'));
-  box.append(el('p', '', 'Rocky the goat got knocked sideways. Turn the ring of letters around him; little brass digits stick out of the frame. Help him find his footing. No kidding.'));
   const dialEl = el('div', 'goat-dial');
   dialEl.style.setProperty('--d', `${D}px`);
   const spin = el('div', 'goat-spin');
@@ -783,14 +782,10 @@ function openGoat() {
     dialEl.append(pin);
   });
   box.append(dialEl);
-  const msg = el('p', 'goat-msg', '&nbsp;');
   const update = (animate = true) => {
     spin.style.transition = animate ? '' : 'none';
     spin.style.transform = `rotate(${state.goat * (360 / g.ring.length)}deg)`;
-    const upright = ((state.goat % g.ring.length) + g.ring.length) % g.ring.length === 0;
-    dialEl.classList.toggle('upright', upright);
-    msg.textContent = upright ? 'Rocky stands tall on his feet again! Hoof-ray!' : '\u00a0';
-    return upright;
+    return ((state.goat % g.ring.length) + g.ring.length) % g.ring.length === 0;
   };
   const turn = (d) => {
     state.goat += d;
@@ -803,7 +798,7 @@ function openGoat() {
   };
   const controls = el('div', 'goat-controls');
   controls.append(button('⟲ Turn left', () => turn(-1)), button('Turn right ⟳', () => turn(1)));
-  box.append(controls, msg);
+  box.append(controls);
   openModal('goat', box);
   update(false);
   els.modal.onkeydown = (e) => {
@@ -1190,7 +1185,7 @@ function playEnding() {
     if (n === 1) {
       stageEl.classList.add('go');
       audio.locomotive(6);
-      text.textContent = '...and an electric locomotive hums down the line. The Great Northern went electric through the Cascade Tunnel in 1909. Shocking.';
+      text.textContent = '...and an electric locomotive bolts down the line. The Great Northern went electric through the Cascade Tunnel in 1909.';
       timers.push(setTimeout(() => step(2), 6500));
     } else if (n === 2) {
       stageEl.replaceChildren();
@@ -1200,11 +1195,13 @@ function playEnding() {
       video.playsInline = true;
       video.autoplay = true;
       video.controls = true;
-      video.onended = () => step(3);
+      const shownAt = Date.now();
+      video.onended = () => timers.push(setTimeout(() => step(3), Math.max(3000, 9000 - (Date.now() - shownAt))));
       stageEl.append(video);
       video.play().catch(() => {});
       text.textContent = 'Sing it! All aboard the loco-Mom-tive!';
-      timers.push(setTimeout(() => step(3), 9000));
+      text.classList.add('shout');
+      timers.push(setTimeout(() => step(3), 15000));
     } else if (n === 3) {
       stageEl.querySelectorAll('video').forEach((v) => v.pause());
       stageEl.replaceChildren();
@@ -1212,7 +1209,8 @@ function playEnding() {
       stageEl.classList.add('map');
       stageEl.style.backgroundImage = '';
       stageEl.innerHTML = powerMap();
-      text.innerHTML = '<strong>Chapter 1 complete!</strong> The power map lights its first dot. Watt a trip!<br><span class="next">Chapter 2: The Coulee, coming soon. Stay current.</span>';
+      text.classList.remove('shout');
+      text.innerHTML = '<strong>Chapter 1 complete!</strong> The power map lights its first dot. In ample time, too!<br><span class="next">Chapter 2: The Coulee, coming soon. Stay current.</span>';
       skip.replaceWith(
         el('div', 'ending-buttons'),
       );
