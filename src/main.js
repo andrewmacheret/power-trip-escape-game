@@ -1030,7 +1030,7 @@ function openFamily(prefill = '') {
       const nameInput = el('input');
       nameInput.maxLength = 24;
       nameInput.value = state.name;
-      nameInput.placeholder = 'Melanie';
+      nameInput.placeholder = 'Your Name';
       nameInput.autocomplete = 'nickname';
       name.append(nameInput);
       box.append(name);
@@ -1265,7 +1265,7 @@ function openIntro() {
 
 // ---------- dev mode ----------
 
-const FAKE_NAMES = ['Melanie', 'Karen', 'Dad', 'Uncle Bob', 'Grandpa'];
+const FAKE_NAMES = ['Anonycow', 'Anonymoose', 'Anonymom', 'Anonydod', 'Anonymil'];
 
 function solveAll(upTo) {
   for (const p of chapter.puzzles) {
