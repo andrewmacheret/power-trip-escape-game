@@ -1494,6 +1494,7 @@ input.invalid {
 }
 
 .swirl {
+  position: absolute;
   z-index: 3;
   width: calc(var(--s) * 1%);
   aspect-ratio: 1;
