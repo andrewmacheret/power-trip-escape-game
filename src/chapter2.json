@@ -3,7 +3,7 @@
   "title": "Under Pressure",
   "emoji": "💧⚡",
   "start": "dryfalls-overlook",
-  "intro": "The Ice Age left Dry Falls without a drop, and now the Grand Coulee Dam's generators have gone quiet. No passwords this time: turn things, watch what happens, and send the water down the right tubes. Let's get the ball rolling.",
+  "intro": "The Ice Age left Dry Falls without a drop, and now the Grand Coulee Dam's generators have gone quiet. No passwords this time: turn things, watch what happens, and open the right tubes. Cue the waterworks.",
   "areas": {
     "falls": "Dry Falls",
     "road": "Banks Lake",
@@ -17,7 +17,7 @@
       "icon": "💧",
       "area": "Dry Falls",
       "solvedText": "With a roar, every cloud, cliff and teary eye pours at once. Dry Falls? Not anymore. The road to the dam is open.",
-      "toast": "{name} turned the falls back on. Gush-tastic! 💧",
+      "toast": "{name} turned the falls back on. Making waves! 💧",
       "hints": [
         "The numbers run 1 to 12 across four photos: the two deer, the overlook, the cliffs. Each one splashes its next-door numbers, even on the next photo.",
         "Work left to right: whenever a number is dry, click the one just after it. If 12 is still dry at the end, click 1 and sweep again.",
@@ -30,7 +30,7 @@
       "icon": "🌀",
       "area": "Windmill Garden",
       "solvedText": "That's all six torn pages of the shift log. The dam gate swings open.",
-      "toast": "{name} found the shift log. Breezy! 🌀",
+      "toast": "{name} found the shift log. A real page-turner! 🌀",
       "hints": [
         "Spin every whirligig in the garden. The ones that won't turn are hiding something.",
         "Six whirligigs are jammed, across the wide garden, the flying girl and the red pinwheel. Each one hides a torn page.",
@@ -55,7 +55,7 @@
       "name": "Under Pressure",
       "icon": "⚙️",
       "area": "Grand Coulee Dam",
-      "solvedText": "The six on the shift log hum at just the right speed, and the two under repair stay quiet. Turbine-tastic!",
+      "solvedText": "The six on the shift log hum at just the right speed, and the two under repair stay quiet. That's what we call a power nap.",
       "toast": "{name} restarted the dam. Power to the people! ⚡",
       "hints": [
         "The shift log lists six generators to run; the other two are under repair and must stay dark. Trace the blueprint: some tubes fork to two generators, and two feeds at once overspeed one.",
@@ -388,7 +388,7 @@
     "title": "⚡ Waiting for the crew",
     "text": "The power's back! The ending plays when everyone's switched on. Stay grounded."
   },
-  "allDone": "You solved every puzzle in this chapter. Dam fine work.",
+  "allDone": "You solved every puzzle in this chapter. What a live wire.",
   "reset": "This wipes your Chapter 2 progress on this device: waterfalls, pages, valves, everything. You'll start over at Dry Falls.",
   "scenes": [
     {
@@ -440,7 +440,7 @@
           "y": 71,
           "w": 78,
           "h": 8,
-          "text": "All that's left of the floods: a quiet lake. Pond-erous."
+          "text": "All that's left of the floods: one quiet lake. The rest is water under the bridge."
         },
         {
           "id": "trees",
@@ -508,7 +508,7 @@
       "title": "The cliffs",
       "w": 1600,
       "h": 1031,
-      "text": "Around the bend, the rim keeps going: five dry cliff faces in a row. This cliff really gets around.",
+      "text": "Around the bend, the rim keeps going: five dry rock faces in a row. What a cliffhanger.",
       "exits": [
         {
           "to": "dryfalls-overlook",
@@ -535,7 +535,7 @@
           "y": 80,
           "w": 100,
           "h": 20,
-          "text": "Calm water at the base of the cliffs. Very reflective of it."
+          "text": "A still pool mirrors the rock. Must be in a reflective mood."
         },
         {
           "id": "scree",
@@ -604,7 +604,7 @@
       "title": "A curious deer",
       "w": 1600,
       "h": 1204,
-      "text": "A deer stops chewing to stare at you, eyes all misty. Oh deer.",
+      "text": "A deer stops chewing to stare at you, eyes all misty. Someone's having a doe-ful day.",
       "exits": [
         {
           "to": "dryfalls-overlook",
@@ -638,7 +638,7 @@
           "y": 8,
           "w": 12,
           "h": 22,
-          "text": "Sagebrush. Sage advice: let her eat in peace."
+          "text": "A clump of silvery brush. Its sage advice: let her eat in peace."
         },
         {
           "id": "grass",
@@ -647,7 +647,7 @@
           "y": 55,
           "w": 40,
           "h": 40,
-          "text": "Fresh green grass. The salad bar is open."
+          "text": "Fresh grass right under her hooves. Greener on this side, for once."
         },
         {
           "id": "fall-2",
@@ -742,7 +742,7 @@
       "title": "Banks Lake road",
       "w": 1600,
       "h": 1204,
-      "text": "Highway 155 hugs Banks Lake on the way to the dam. Lake it or not, we're close.",
+      "text": "Highway 155 runs along the water toward the dam. It's a shore thing.",
       "exits": [
         {
           "to": "dryfalls-overlook",
@@ -776,7 +776,7 @@
           "y": 45,
           "w": 28,
           "h": 10,
-          "text": "Flat-topped mesas, carved by the same floods. Mesa-ge from the Ice Age."
+          "text": "Flat-topped hills, carved by the same floods. A mesa-ge from the Ice Age."
         },
         {
           "id": "guardrail",
@@ -785,7 +785,7 @@
           "y": 74,
           "w": 100,
           "h": 10,
-          "text": "A guardrail. It's got your back. Rail-iable."
+          "text": "Steel between you and the drop. Keeps drivers on the straight and narrow."
         },
         {
           "id": "sky",
@@ -794,7 +794,7 @@
           "y": 0,
           "w": 100,
           "h": 40,
-          "text": "Big sky country. Nothing a-cloud-ed."
+          "text": "Nothing overhead for miles, not even a cloud. Perfect for blue-sky thinking."
         }
       ]
     },
@@ -845,7 +845,7 @@
           "y": 36,
           "w": 10,
           "h": 6,
-          "text": "A bicycle wheel, pedaling the air. Re-cycled."
+          "text": "An old bike rim, spinning on a pole. Going nowhere fast."
         },
         {
           "id": "silver-fan",
@@ -855,7 +855,8 @@
           "w": 15,
           "h": 9,
           "text": "The silver fan won't budge; something's wedged in the blades. Jam session.",
-          "page": "G6"
+          "page": "G6",
+          "freed": "Blades clear, it whirs back to life. A breath of fresh air."
         },
         {
           "id": "dish",
@@ -864,7 +865,7 @@
           "y": 29,
           "w": 7,
           "h": 8,
-          "text": "A satellite dish on a stick. Picks up all the wind channels."
+          "text": "A satellite dish on a stick. Picks up all the wind channels on the air."
         },
         {
           "id": "airplane",
@@ -874,7 +875,8 @@
           "w": 14,
           "h": 10,
           "text": "The plane's propeller is stuck. Grounded until further notice.",
-          "page": "G3"
+          "page": "G3",
+          "freed": "Prop free, the little plane revs up. Cleared for takeoff."
         },
         {
           "id": "rocket",
@@ -884,7 +886,8 @@
           "w": 6,
           "h": 8,
           "text": "The rocket's fins are jammed solid. Failure to launch.",
-          "page": "G1"
+          "page": "G1",
+          "freed": "Fins free, it whirls like mad. Not exactly rocket science."
         },
         {
           "id": "propellers",
@@ -893,7 +896,7 @@
           "y": 43.5,
           "w": 4.5,
           "h": 7,
-          "text": "A huddle of tiny propellers, buzzing away. Prop-er job."
+          "text": "A huddle of tiny propellers, all whirring at once. Spin class is in session."
         },
         {
           "id": "more-propellers",
@@ -911,7 +914,7 @@
           "y": 33,
           "w": 6,
           "h": 6,
-          "text": "A little windmill on a tower, turning like a champ. Mill-ion dollar view."
+          "text": "A little tower with four sails, turning like a champ. Run-of-the-mill? Hardly."
         },
         {
           "id": "fence",
@@ -920,7 +923,7 @@
           "y": 77,
           "w": 100,
           "h": 23,
-          "text": "Chain-link keeps the junk art safe. A link to the past."
+          "text": "A wire fence guards the junk art. Strict chain of custody."
         }
       ]
     },
@@ -930,7 +933,7 @@
       "title": "Flying girl",
       "w": 1600,
       "h": 1204,
-      "text": "A pink girl takes off on her propeller. Wing it.",
+      "text": "A girl on a pink pony gallops across the sky. Pure flight of fancy.",
       "exits": [
         {
           "to": "gehrke-garden",
@@ -957,8 +960,9 @@
           "y": 15,
           "w": 13,
           "h": 18,
-          "text": "The white propeller is stuck. Paper in the hub. Hub-bub.",
-          "page": "G2"
+          "text": "The white propeller is stuck. Paper's jammed in the middle. What a hubbub.",
+          "page": "G2",
+          "freed": "Hub clear, the blades blur. Props to you."
         },
         {
           "id": "windsocks",
@@ -967,7 +971,7 @@
           "y": 63,
           "w": 18,
           "h": 10,
-          "text": "Wind socks, flapping. Sock it to me."
+          "text": "Striped tubes, stuffed with breeze. The wind finally put a sock in it."
         },
         {
           "id": "vane",
@@ -985,7 +989,7 @@
           "y": 60,
           "w": 47,
           "h": 38,
-          "text": "Painted pots and a watering can. Pot-ential garden party."
+          "text": "Painted planters, chipped and faded. Gone to pot, in the best way."
         }
       ]
     },
@@ -1020,8 +1024,9 @@
           "y": 20,
           "w": 40,
           "h": 40,
-          "text": "The big wheel won't turn. A page is caught in the spokes. Spoke too soon.",
-          "page": "G8"
+          "text": "The big wheel won't turn; a page is caught in it. Spoke too soon.",
+          "page": "G8",
+          "freed": "Spokes clear, it spins free. Wheel-y nice."
         },
         {
           "id": "yellow-paddle",
@@ -1030,7 +1035,7 @@
           "y": 49,
           "w": 14,
           "h": 23,
-          "text": "A yellow paddle swings around, easy-breezy."
+          "text": "A yellow blade on a pole, rowing the breeze. Up the creek, but with a paddle."
         },
         {
           "id": "blue-propeller",
@@ -1040,7 +1045,8 @@
           "w": 15,
           "h": 11,
           "text": "The blue propeller is stuck fast. Not a big fan.",
-          "page": "G5"
+          "page": "G5",
+          "freed": "Unstuck, it whirls happily. Turns out it's a big fan after all."
         }
       ]
     },
@@ -1086,7 +1092,7 @@
           "y": 58,
           "w": 69,
           "h": 36,
-          "text": "Flowers in the bowl. Potty-ted plants."
+          "text": "Flowers blooming in the bowl. Sitting pretty."
         }
       ]
     },
@@ -1096,7 +1102,7 @@
       "title": "Visitor sign",
       "w": 1600,
       "h": 1204,
-      "text": "The dam's visitor sign, with a labeled photo of the whole works. Sign us up.",
+      "text": "A photo of the whole dam, every part labeled. Now that's the big picture.",
       "exits": [
         {
           "to": "gehrke-garden",
@@ -1139,7 +1145,7 @@
           "y": 44.5,
           "w": 7,
           "h": 3,
-          "text": "The spillway, where extra water goes over the top. Overflowing with pride."
+          "text": "The spillway, for days when the lake gets too full of itself."
         },
         {
           "id": "lines-label",
@@ -1148,7 +1154,7 @@
           "y": 35.5,
           "w": 7.5,
           "h": 2.5,
-          "text": "525,000 volts heading out on the lines. Shocking, but true."
+          "text": "525,600 volts heading out, every minute of every year, Rent free."
         },
         {
           "id": "right-house",
@@ -1157,7 +1163,7 @@
           "y": 37.5,
           "w": 10,
           "h": 3,
-          "text": "The Right Power House. Right on."
+          "text": "The Right Power House. Or what's left of it."
         },
         {
           "id": "left-house",
@@ -1166,7 +1172,7 @@
           "y": 51.5,
           "w": 10.5,
           "h": 3,
-          "text": "The Left Power House. Nothing left to chance."
+          "text": "The Left Power House. Power production done the right way."
         },
         {
           "id": "third-plant",
@@ -1175,7 +1181,7 @@
           "y": 41.5,
           "w": 10.5,
           "h": 3,
-          "text": "The Third Power Plant could hold four football fields. Field of streams."
+          "text": "The Third Power Plant could hold four football fields. A whole new ball game."
         },
         {
           "id": "crane",
@@ -1184,7 +1190,7 @@
           "y": 39.6,
           "w": 8,
           "h": 2.8,
-          "text": "The gantry crane lifts the heavy parts. Totally uplifting."
+          "text": "On stilt legs it lifts the heavy parts, nose in the air. Part wading bird, part landed gentry."
         },
         {
           "id": "penstock",
@@ -1193,15 +1199,15 @@
           "y": 37.2,
           "w": 11.8,
           "h": 2.4,
-          "text": "A penstock 40 feet across. One giant straw. Suck it up."
+          "text": "A penstock 40 feet across. One giant straw. The last one, perhaps?"
         },
         {
           "id": "elevator",
           "type": "look",
-          "x": 33.5,
-          "y": 40.8,
-          "w": 8.5,
-          "h": 3,
+          "x": 33.2,
+          "y": 39.7,
+          "w": 9.3,
+          "h": 2.4,
           "text": "An elevator that rides the dam's sloped face. Its job has its ups and downs."
         },
         {
@@ -1211,7 +1217,7 @@
           "y": 49,
           "w": 9,
           "h": 3,
-          "text": "The Columbia River does the heavy work. Go with the flow."
+          "text": "The Columbia River does all the work; the dam just banks it."
         },
         {
           "id": "facts",
@@ -1229,7 +1235,7 @@
           "y": 29.5,
           "w": 40,
           "h": 4,
-          "text": "The Bureau of Reclamation runs the place. Reclaim to fame."
+          "text": "Uncle Sam's water bureau runs the place. Desert into farmland: their re-claim to fame."
         }
       ]
     },
@@ -1242,7 +1248,7 @@
       "text": "Eight giant generators in a row, but only some are humming. Current events: grim.",
       "after": {
         "puzzle": "p4",
-        "text": "Six generators humming in harmony, two resting for repairs. Current-ly perfect."
+        "text": "Six generators singing along, two resting for repairs. A real humdinger."
       },
       "exits": [
         {
@@ -1397,7 +1403,7 @@
           "y": 39,
           "w": 47,
           "h": 9,
-          "text": "The arches along the top carry the road. Arch-itecture at its finest."
+          "text": "The arches up top carry the road across. A bridge over troubled water."
         },
         {
           "id": "powerhouse",
@@ -1406,7 +1412,7 @@
           "y": 48,
           "w": 42,
           "h": 13,
-          "text": "The Third Power Plant sits off to the side. Its penstocks are a pipe dream."
+          "text": "The newest plant sits off to the side. Some third wheel: it makes the most juice."
         },
         {
           "id": "river",
@@ -1415,7 +1421,7 @@
           "y": 66,
           "w": 55,
           "h": 10,
-          "text": "The river below the dam. Keep calm and current on."
+          "text": "Below the dam, the river slows to a crawl. Tapped out by the turbines."
         },
         {
           "id": "park",

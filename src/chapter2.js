@@ -3,11 +3,11 @@ import * as audio from './audio.js';
 import { checkAnswer, startToggles, pressToggle, toggleBits, generatorStatus } from './lib.js';
 
 const STATUS_TEXT = { off: 'dark', on: 'humming', over: 'overspeeding' };
-const FALL_TAILS = ['Water way to start.', 'A trickle-down effect.', 'Stream of consciousness.', 'Current-ly in progress.', 'Gush a little.'];
+const FALL_TAILS = ['Water way to start.', 'A trickle-down effect.', 'Stream of consciousness.', 'Going with the flow.', 'Don\'t go chasing waterfalls.'];
 const FALL_NAMES = { rain: 'cloud', cliff: 'cliff', tear: 'tear' };
 const FALL_PLACES = { 'dryfalls-overlook': 'up at the overlook', 'dryfalls-cliffs': 'over at the cliffs', 'deer-stare': 'on the curious deer', 'deer-walk': 'on the passing deer' };
 const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
-const VALVE_TAILS = ['Turn, turn, turn.', 'Spin doctor at work.', 'Pipe down and think.', 'Keep your head.', 'Tube-r careful.'];
+const VALVE_TAILS = ['Turn, turn, turn.', 'Spin doctor at work.', 'Pipe down and think.', 'Keep your head.', 'Getting a handle on it.'];
 
 export function createChapter2(ctx) {
   const { chapter, el, esc, button, caption, commit, solve, openModal, closeModal, media, markFound, addItem } = ctx;
@@ -155,7 +155,7 @@ export function createChapter2(ctx) {
     const st = S();
     if (st.solved.p1) {
       audio.splash(0.4);
-      return caption(`Number ${h.n} pours along with the rest. Pour-fect.`, 'good');
+      return caption(`Number ${h.n} gushes along with the rest. Pour-fect.`, 'good');
     }
     const { on, moved } = pressToggle(falls, toggles('falls'), h.n);
     st.toggles.falls = on;
@@ -213,7 +213,7 @@ export function createChapter2(ctx) {
     }
     audio.whoosh();
     swirl(h);
-    caption(h.page ? 'Without that page in the way, it spins free. Wheel-y nice.' : h.text);
+    caption(h.page ? h.freed : h.text);
   }
 
   // ---------- puzzle 3: the blueprint ----------
@@ -576,7 +576,7 @@ export function createChapter2(ctx) {
         const sparks = tops.map(([x, y], i) => `<circle class="spark" style="animation-delay:${i * 0.9}s" cx="${x}" cy="${y}" r="1.4"/>`).join('');
         fx(`<svg viewBox="0 0 100 75.25" preserveAspectRatio="xMidYMid slice">${wires}${sparks}</svg>`);
         tops.forEach((_, i) => audio.zap(i * 0.9));
-        text.textContent = 'Tower by tower, the lines light up all the way to the horizon. Watt a view.';
+        text.textContent = 'Tower by tower, the cables glow all the way to the horizon. What a line-up.';
         next(6000);
       } else if (n === 4) {
         photo('dam-spillway');
