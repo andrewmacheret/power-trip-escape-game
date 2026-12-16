@@ -135,35 +135,53 @@ test('toggle links: flips drag neighbours, stuck wheels refuse, leaks start open
   assert.deepEqual(pressToggle(group, [true, true, true], 9).on, [true, true, true]);
 });
 
-test('the falls need the hidden fifth channel: 1, 3, then 5', () => {
+const subsets = (n) => Array.from({ length: 1 << n }, (_, m) => Array.from({ length: n }, (_, i) => i + 1).filter((k) => m & (1 << (k - 1))));
+
+test('the twelve falls splash their neighbours across pages; 1, 4, 6, 9, 12 is the only fix', () => {
   const falls = ch2.toggles.falls;
-  assert.equal(toggleBits(press(falls, [1, 3])), '11110');
-  assert.ok(!checkAnswer(ch2.locks.falls, '11110'), 'four channels is not enough');
-  assert.ok(checkAnswer(ch2.locks.falls, toggleBits(press(falls, [1, 3, 5]))));
-  // with only the four visible channels, no combination ever reaches all five flowing
-  for (let mask = 0; mask < 16; mask++) {
-    const presses = [1, 2, 3, 4].filter((n) => mask & (1 << (n - 1)));
-    assert.ok(!checkAnswer(ch2.locks.falls, toggleBits(press(falls, presses))), `presses ${presses}`);
-  }
+  assert.equal(toggleBits(startToggles(falls)), '000010000000');
+  assert.deepEqual(pressToggle(falls, startToggles(falls), 4).moved, [4, 3, 5]);
+  const wins = subsets(12).filter((ps) => checkAnswer(ch2.locks.falls, toggleBits(press(falls, ps))));
+  assert.deepEqual(wins, [[1, 4, 6, 9, 12]]);
+  // every photo has a part to play, and the links cross from one photo to the next
+  const home = new Map(ch2.scenes.flatMap((s) => s.hotspots.filter((h) => h.type === 'channel').map((h) => [h.n, s.id])));
+  assert.deepEqual([...home.keys()].sort((x, y) => x - y), Array.from({ length: 12 }, (_, i) => i + 1));
+  assert.equal(new Set([1, 4, 6, 9, 12].map((n) => home.get(n))).size, 3);
+  assert.notEqual(home.get(3), home.get(4));
+  assert.notEqual(home.get(7), home.get(8));
 });
 
-test('the valve board opens with 8, 2, 7, 5, 4 and runs every generator', () => {
+test('the valve board: wheels 1, 4, 7, 8, 9 run the six on the log and nothing else does', () => {
   const valves = ch2.toggles.valves;
-  assert.deepEqual(generatorStatus(valves, startToggles(valves)), ['on', 'off', 'off', 'on', 'over', 'off', 'off', 'on']);
+  assert.deepEqual(generatorStatus(valves, startToggles(valves)), ['off', 'off', 'off', 'off', 'on', 'on', 'on', 'off']);
   assert.equal(pressToggle(valves, startToggles(valves), 6).stuck, true);
-  const open = press(valves, [8, 2, 7, 5, 4]);
-  assert.equal(toggleBits(open), '01010110');
-  assert.ok(checkAnswer(ch2.locks.valves, toggleBits(open)));
-  assert.deepEqual(generatorStatus(valves, open), Array(8).fill('on'));
+  const code = (open) => generatorStatus(valves, open).map((g) => ({ off: '0', on: '1', over: '2' })[g]).join('');
+  const open = press(valves, [1, 4, 7, 8, 9]);
+  assert.equal(toggleBits(open), '1001001001');
+  assert.equal(code(open), '11101101');
+  assert.ok(checkAnswer(ch2.locks.valves, code(open)));
+  const wins = subsets(10).filter((ps) => !ps.includes(6) && checkAnswer(ch2.locks.valves, code(press(valves, ps))));
+  assert.deepEqual(wins, [[1, 4, 7, 8, 9]]);
+  // the other valid wiring, tubes 1, 3, 4 and 6, would work if wheel 6 weren't rusted
+  assert.equal(code([1, 3, 4, 6].reduce((o, t) => ((o[t - 1] = true), o), Array(10).fill(false))), '11101101');
+  // two feeds at once overspeed a generator
+  assert.equal(generatorStatus(valves, [false, true, false, false, false, false, true, false, false, false])[0], 'over');
 });
 
-test('the blueprint pipes and shift-log pages agree with the valve routing', () => {
-  const { route, running } = ch2.toggles.valves;
-  assert.deepEqual(ch2.blueprint.pipes.map((p) => [p.from, p.to]), route.map((g, i) => [i + 1, g]));
+test('the blueprint pipes and shift-log pages agree with the forking valve routing', () => {
+  const { route, generators } = ch2.toggles.valves;
+  const edges = route.flatMap((gs, i) => gs.map((g) => [i + 1, g]));
+  assert.deepEqual(ch2.blueprint.pipes.map((p) => [p.from, p.to]), edges);
+  assert.equal(ch2.blueprint.tubes.length, route.length);
+  assert.equal(ch2.blueprint.gens.length, generators);
+  assert.ok(route.some((gs) => gs.length > 1), 'a tube forks');
+  const fed = edges.map(([, g]) => g);
+  assert.ok(fed.some((g, i) => fed.indexOf(g) !== i), 'two tubes merge');
   const pages = ch2.scenes.flatMap((s) => s.hotspots).filter((h) => h.page).map((h) => h.page).sort();
-  const dark = running.map((r, i) => !r && `G${i + 1}`).filter(Boolean);
-  assert.deepEqual(pages, dark);
-  assert.deepEqual(dark, ['G2', 'G3', 'G6', 'G7']);
+  assert.deepEqual(pages, ['G1', 'G2', 'G3', 'G5', 'G6', 'G8']);
+  const tubes = ch2.scenes.find((s) => s.id === 'dam-spillway').hotspots.filter((h) => h.type === 'valve');
+  assert.deepEqual(tubes.map((h) => h.n), Array.from({ length: route.length }, (_, i) => i + 1));
+  for (const h of tubes) assert.equal(h.poly.length, 4, `tube ${h.n} outline`);
 });
 
 test('chapter 2 scenes link up, have media and hints, and are all reachable', () => {

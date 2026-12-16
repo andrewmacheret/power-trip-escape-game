@@ -3,8 +3,10 @@ import * as audio from './audio.js';
 import { checkAnswer, startToggles, pressToggle, toggleBits, generatorStatus } from './lib.js';
 
 const STATUS_TEXT = { off: 'dark', on: 'humming', over: 'overspeeding' };
-const CHANNEL_TAILS = ['Water way to start.', 'A trickle-down effect.', 'Stream of consciousness.', 'Current-ly in progress.', 'Gush a little.'];
-const FACT_FALLS = [[0, 19, 17, 48], [17, 33, 10, 34], [30, 55, 17, 12], [47, 61, 23, 7], [84, 40, 16, 27]];
+const FALL_TAILS = ['Water way to start.', 'A trickle-down effect.', 'Stream of consciousness.', 'Current-ly in progress.', 'Gush a little.'];
+const FALL_NAMES = { rain: 'cloud', cliff: 'cliff', tear: 'tear' };
+const FALL_PLACES = { 'dryfalls-overlook': 'up at the overlook', 'dryfalls-cliffs': 'over at the cliffs', 'deer-stare': 'on the curious deer', 'deer-walk': 'on the passing deer' };
+const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const VALVE_TAILS = ['Turn, turn, turn.', 'Spin doctor at work.', 'Pipe down and think.', 'Keep your head.', 'Tube-r careful.'];
 
 export function createChapter2(ctx) {
@@ -16,6 +18,10 @@ export function createChapter2(ctx) {
     .flatMap((s) => s.hotspots.filter((h) => h.page))
     .sort((a, b) => a.page.localeCompare(b.page, 'en', { numeric: true }));
   const tubes = chapter.scenes.flatMap((s) => s.hotspots.filter((h) => h.type === 'valve')).sort((a, b) => a.n - b.n);
+  const fallHome = new Map(chapter.scenes.flatMap((s) => s.hotspots.filter((h) => h.type === 'channel').map((h) => [h.n, { s, h }])));
+  const cliffFalls = chapter.scenes.find((s) => s.id === 'dryfalls-cliffs').hotspots.filter((h) => h.kind === 'cliff');
+  // generators not named on the shift log are under repair and must stay dark
+  const repair = Array.from({ length: valves.generators }, (_, i) => `G${i + 1}`).filter((g) => !pages.some((h) => h.page === g));
   let scene = null;
   let sceneEl = null;
   let presses = 0;
@@ -28,10 +34,12 @@ export function createChapter2(ctx) {
     return st.toggles[name];
   }
 
-  function status() {
-    if (S().solved.p4) return valves.running.map(() => 'on');
-    return generatorStatus(valves, toggles('valves'));
-  }
+  // once solved (maybe by a crewmate), the board shows the shift log's six running and the rest resting
+  const status = () =>
+    S().solved.p4
+      ? Array.from({ length: valves.generators }, (_, i) => (repair.includes(`G${i + 1}`) ? 'off' : 'on'))
+      : generatorStatus(valves, toggles('valves'));
+  const statusCode = (gen) => gen.map((g) => ({ off: '0', on: '1', over: '2' })[g]).join('');
 
   const pagesFound = () => pages.filter((h) => S().found[h.id]).length;
 
@@ -60,7 +68,8 @@ export function createChapter2(ctx) {
     if (s.area === 'falls') {
       const on = st.solved.p1 ? falls.toggles.map(() => true) : toggles('falls');
       for (const h of s.hotspots.filter((x) => x.type === 'channel')) {
-        const d = box(h, `stream${on[h.n - 1] ? ' on' : ' off'}${st.solved.p1 ? ' roar' : ''}`);
+        const [x, y, w, hh] = h.draw || [h.x, h.y, h.w, h.h];
+        const d = box({ x, y, w, h: hh }, `stream ${h.kind}${on[h.n - 1] ? ' on' : ' off'}${st.solved.p1 ? ' roar' : ''}`);
         d.dataset.n = h.n;
         d.append(el('span', 'badge', String(h.n)));
         layer.append(d);
@@ -89,17 +98,20 @@ export function createChapter2(ctx) {
     }
     if (s.id === 'dam-spillway') {
       const open = toggles('valves');
+      // each slot slants from its top (tx, ty) down-left to its bottom (bx, by); water runs along it
+      const k = s.h / s.w;
       for (const h of tubes) {
-        const cx = h.x + h.w / 2;
+        const [bx, by, tx, ty] = h.slot;
         if (open[h.n - 1]) {
           const w = el('div', 'tube-stream');
-          w.style.left = `${cx}%`;
-          w.style.top = `${h.y + 2}%`;
+          const len = Math.hypot((bx - tx) * 1, (by - ty) * k);
+          Object.assign(w.style, { left: `${tx}%`, top: `${ty}%`, height: `${(len / k).toFixed(2)}%` });
+          w.style.setProperty('--tilt', `${((Math.atan2(tx - bx, (by - ty) * k) * 180) / Math.PI).toFixed(1)}deg`);
           layer.append(w);
         }
-        const tag = el('div', `tube-tag${open[h.n - 1] ? ' open' : ''}`, String(h.n));
-        tag.style.left = `${cx}%`;
-        tag.style.top = `${h.y - 2.5}%`;
+        const tag = el('div', `tube-tag${open[h.n - 1] ? ' open' : ''}${h.n % 2 ? '' : ' alt'}`, String(h.n));
+        tag.style.left = `${tx}%`;
+        tag.style.top = `${ty - 2.6}%`;
         layer.append(tag);
       }
     }
@@ -128,7 +140,7 @@ export function createChapter2(ctx) {
 
   function popPage(h, n) {
     sceneEl.querySelectorAll('.page-pop').forEach((p) => p.remove());
-    const d = at(h, 'page-pop', `<small>SHIFT LOG</small><strong>${esc(h.page)} down</strong><em>${n} of ${pages.length}</em>`);
+    const d = at(h, 'page-pop', `<small>SHIFT LOG</small><strong>${esc(h.page)} must run</strong><em>${n} of ${pages.length}</em>`);
     d.style.top = `${Math.max(h.y + h.h / 2, 22)}%`;
     d.style.left = `${Math.min(Math.max(h.x + h.w / 2, 14), 86)}%`;
     sceneEl.append(d);
@@ -137,33 +149,32 @@ export function createChapter2(ctx) {
 
   // ---------- puzzle 1: the falls ----------
 
+  const fallName = (n) => `${FALL_NAMES[fallHome.get(n).h.kind]} ${n}`;
+
   function pressChannel(s, h) {
     const st = S();
     if (st.solved.p1) {
       audio.splash(0.4);
-      return caption(`Channel ${h.n} thunders along with the rest. Pour-fect.`, 'good');
+      return caption(`Number ${h.n} pours along with the rest. Pour-fect.`, 'good');
     }
     const { on, moved } = pressToggle(falls, toggles('falls'), h.n);
     st.toggles.falls = on;
     commit();
     refresh();
     audio.splash(on[h.n - 1] ? 0.35 : 0.12);
-    let text = on[h.n - 1] ? `Channel ${h.n} starts pouring` : `Channel ${h.n} runs dry`;
-    const next = moved[1];
-    if (next && s.id === 'dryfalls-overlook' && !s.hotspots.some((x) => x.n === next)) {
-      text += ', and something splashes around the bend, out of sight.';
-    } else if (next) {
-      text += `, and it spills into channel ${next}, which ${on[next - 1] ? 'starts flowing' : 'goes quiet'}.`;
-    } else {
-      text += '.';
-    }
+    const say = (n) => `${fallName(n)} ${on[n - 1] ? 'starts' : 'stops'}`;
+    const here = moved.slice(1).filter((n) => fallHome.get(n).s === s);
+    const away = moved.slice(1).filter((n) => fallHome.get(n).s !== s);
+    let text = `${say(h.n)[0].toUpperCase()}${say(h.n).slice(1)}`;
+    const also = [...here.map(say), ...away.map((n) => `${say(n)} ${FALL_PLACES[fallHome.get(n).s.id]}`)];
+    text += also.length ? `, and ${list(also)}.` : '.';
     if (checkAnswer(chapter.locks.falls, toggleBits(on))) {
       caption(`${text} The ground starts to shake...`, 'good');
       setTimeout(() => solve('p1'), 900);
-    } else if (on.slice(0, 4).every(Boolean) && !on[4]) {
-      caption(`${text} Still not a roar. Dry Falls was 3.5 miles wide. You're only seeing part of it.`);
+    } else if (s.hotspots.filter((x) => x.type === 'channel').every((x) => on[x.n - 1])) {
+      caption(`${text} All pouring here, but no roar. These falls run wider than one view.`);
     } else {
-      caption(`${text} ${CHANNEL_TAILS[presses++ % CHANNEL_TAILS.length]}`);
+      caption(`${text} ${FALL_TAILS[presses++ % FALL_TAILS.length]}`);
     }
   }
 
@@ -173,7 +184,7 @@ export function createChapter2(ctx) {
     const img = el('div', 'fact-photo');
     img.style.backgroundImage = `url('${media('photos/dryfalls-cliffs.jpg')}')`;
     // curtains of water over the cliff faces: [left, top, width, height] in %
-    for (const [x, y, w, h] of FACT_FALLS) {
+    for (const { x, y, w, h } of cliffFalls) {
       const f = el('div', 'fact-fall');
       Object.assign(f.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
       img.append(f);
@@ -241,44 +252,48 @@ export function createChapter2(ctx) {
     const bp = chapter.blueprint;
     const b = el('div', 'blueprint');
     b.append(el('h2', '', '📐 Outlet tube blueprint'));
-    b.append(el('p', 'muted small', 'Tap a pipe to light up a short stretch. Pinch or use + to zoom. Plumb the depths.'));
+    b.append(el('p', 'muted small', 'Tap a pipe to light up its whole run. Pinch or use + to zoom. Plumb the depths.'));
     const scroll = el('div', 'bp-scroll');
-    const labels = (row, y, prefix) =>
-      bp.x
+    const labels = (row, xs, y, prefix) =>
+      xs
         .map(
-          (x, i) => `<g class="bp-${row}"><rect x="${x - 30}" y="${y - 22}" width="60" height="40" rx="6"/>
+          (x, i) => `<g class="bp-${row}" data-n="${i + 1}"><rect x="${x - 30}" y="${y - 22}" width="60" height="40" rx="6"/>
             <text x="${x}" y="${y + 8}" text-anchor="middle">${prefix}${i + 1}</text></g>`
         )
         .join('');
     const pipes = bp.pipes.map((p) => `<path class="bp-pipe" d="${p.d}"/>`).join('');
-    scroll.innerHTML = `<svg class="bp-svg" viewBox="0 0 ${bp.w} ${bp.h}" role="img" aria-label="Blueprint of eight tangled pipes joining outlet tubes T1 to T8 with generators G1 to G8">
+    scroll.innerHTML = `<svg class="bp-svg" viewBox="0 0 ${bp.w} ${bp.h}" role="img" aria-label="Blueprint of tangled, forking pipes joining outlet tubes T1 to T${bp.tubes.length} with generators G1 to G${bp.gens.length}">
       <defs><pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" class="bp-gridline"/></pattern></defs>
       <rect width="${bp.w}" height="${bp.h}" fill="url(#bp-grid)" class="bp-paper"/>
-      <text x="${bp.w / 2}" y="16" text-anchor="middle" class="bp-note">OUTLET TUBES</text>
-      <text x="${bp.w / 2}" y="${bp.h - 6}" text-anchor="middle" class="bp-note">GENERATORS</text>
+      <text x="${bp.w / 2}" y="14" text-anchor="middle" class="bp-note">OUTLET TUBES</text>
+      <text x="${bp.w / 2}" y="${bp.h - 4}" text-anchor="middle" class="bp-note">GENERATORS</text>
       ${pipes}
       <path class="bp-trace" d=""/>
-      ${labels('tube', 40, 'T')}${labels('gen', 520, 'G')}
+      ${labels('tube', bp.tubes, 40, 'T')}${labels('gen', bp.gens, bp.h - 40, 'G')}
     </svg>`;
     const svg = scroll.querySelector('svg');
     const trace = svg.querySelector('.bp-trace');
     const paths = bp.pipes.map((p) => pipePoints(p.d));
-    const SEG = 70;
+    // tapping any stretch lights the whole tube: every branch from its outlet to each generator it reaches
+    const light = (tube) => {
+      const run = tube ? bp.pipes.filter((p) => p.from === tube) : [];
+      trace.setAttribute('d', run.map((p) => p.d).join(' '));
+      svg.querySelectorAll('.bp-tube, .bp-gen').forEach((g) => g.classList.remove('lit'));
+      if (!tube) return;
+      svg.querySelector(`.bp-tube[data-n="${tube}"]`).classList.add('lit');
+      for (const p of run) svg.querySelector(`.bp-gen[data-n="${p.to}"]`).classList.add('lit');
+    };
     svg.addEventListener('click', (ev) => {
       const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      const tubeHit = bp.tubes.findIndex((x) => Math.abs(pt.x - x) < 32 && Math.abs(pt.y - 40) < 24);
       let best = null;
       paths.forEach((pts, i) => {
         const n = nearest(pts, pt.x, pt.y);
         if (!best || n.dist < best.dist) best = { ...n, i };
       });
-      if (!best || best.dist > 24) {
-        trace.setAttribute('d', '');
-        return;
-      }
-      audio.click(true);
-      trace.setAttribute('d', bp.pipes[best.i].d);
-      trace.style.strokeDasharray = `${SEG} ${best.total + SEG}`;
-      trace.style.strokeDashoffset = `${-Math.max(0, best.at - SEG / 2)}`;
+      const tube = tubeHit >= 0 ? tubeHit + 1 : best && best.dist <= 24 ? bp.pipes[best.i].from : 0;
+      if (tube) audio.click(true);
+      light(tube);
     });
     b.append(scroll);
     let zoom = 1;
@@ -323,15 +338,18 @@ export function createChapter2(ctx) {
     const now = generatorStatus(valves, on);
     let text = `Wheel ${n} ${on[n - 1] ? 'opens' : 'closes'} tube ${n}.`;
     for (const m of moved.slice(1)) text += ` Wheel ${m} turns with it, ${on[m - 1] ? 'opening' : 'closing'} tube ${m}.`;
-    const changes = now.map((g, i) => (g !== was[i] ? `G${i + 1} is ${STATUS_TEXT[g]}` : '')).filter(Boolean);
-    if (changes.length) text += ` ${changes.join(', ')}.`;
-    if (checkAnswer(chapter.locks.valves, toggleBits(on))) {
+    const changes = now.map((g, i) => (g !== was[i] ? `G${i + 1} ${STATUS_TEXT[g]}` : '')).filter(Boolean);
+    if (changes.length) text += ` ${list(changes)}.`;
+    const over = now.map((g, i) => (g === 'over' ? `G${i + 1}` : '')).filter(Boolean);
+    const fixing = now.map((g, i) => (g !== 'off' && repair.includes(`G${i + 1}`) ? `G${i + 1}` : '')).filter(Boolean);
+    if (checkAnswer(chapter.locks.valves, statusCode(now))) {
       caption(`${text} The whole dam starts to thrum...`, 'good');
       setTimeout(() => solve('p4'), 1000);
-    } else if (now.includes('over')) {
+    } else if (over.length) {
       audio.whine();
-      const over = now.map((g, i) => (g === 'over' ? `G${i + 1}` : '')).filter(Boolean).join(' and ');
-      caption(`${text} ${over} ${over.includes(' and ') ? 'are' : 'is'} spinning way too fast. Too much pressure!`, 'bad');
+      caption(`${text} ${list(over)} ${over.length > 1 ? 'are' : 'is'} fed twice. Too much pressure!`, 'bad');
+    } else if (fixing.length) {
+      caption(`${text} But ${list(fixing)} ${fixing.length > 1 ? 'are' : 'is'} under repair. Somebody's in hot water.`, 'bad');
     } else {
       caption(`${text} ${VALVE_TAILS[presses++ % VALVE_TAILS.length]}`);
     }
@@ -391,18 +409,19 @@ export function createChapter2(ctx) {
         return turnValve(h.n);
       case 'generator': {
         const gen = status();
-        const parts = h.units.map((u) => `G${u} is ${STATUS_TEXT[gen[u - 1]]}`);
+        const group = (k) => h.units.filter((u) => gen[u - 1] === k).map((u) => `G${u}`);
+        const parts = ['on', 'over', 'off'].filter((k) => group(k).length).map((k) => `${STATUS_TEXT[k][0].toUpperCase()}${STATUS_TEXT[k].slice(1)}: ${list(group(k))}.`);
         const all = h.units.map((u) => gen[u - 1]);
         const tail = all.includes('over')
-          ? 'Somebody spun it out of control.'
-          : all.every((g) => g === 'on')
+          ? 'Somebody spun one out of control.'
+          : S().solved.p4
             ? 'Running like a dream.'
             : all.every((g) => g === 'off')
               ? 'Down and out.'
               : 'A mixed bag of watts.';
         if (all.includes('over')) audio.whine();
         else if (all.includes('on')) audio.hum(1.5);
-        return caption(`${h.units.length > 1 ? 'The far end of the hall. ' : ''}${parts.join(', ')}. ${tail}`, all.includes('over') ? 'bad' : '');
+        return caption(`${parts.join(' ')} ${tail}`, all.includes('over') ? 'bad' : '');
       }
       default:
         return undefined;
@@ -428,7 +447,8 @@ export function createChapter2(ctx) {
     if (!found.length) return;
     b.append(el('h3', '', 'Shift log'));
     const ul = el('ul', 'notes');
-    for (const h of found) ul.append(el('li', '', `<strong class="note-number">${esc(h.page)}</strong> down`));
+    for (const h of found) ul.append(el('li', '', `<strong class="note-number">${esc(h.page)}</strong> must run`));
+    if (found.length === pages.length) ul.append(el('li', '', `<strong class="note-number">${repair.join(', ')}</strong> under repair: keep dry`));
     b.append(ul);
   }
 
@@ -451,7 +471,7 @@ export function createChapter2(ctx) {
     if (pid === 'p3') addItem('blueprint');
     if (pid === 'p4') {
       let on = startToggles(valves);
-      for (const n of [8, 2, 7, 5, 4]) on = pressToggle(valves, on, n).on;
+      for (const n of [1, 4, 7, 8, 9]) on = pressToggle(valves, on, n).on;
       st.toggles.valves = on;
     }
   }
@@ -520,14 +540,16 @@ export function createChapter2(ctx) {
         stage.classList.remove('dim');
         stage.classList.add('spin');
         audio.hum(6);
-        for (const [, , , x, y, k] of chapter.hall.tags) {
+        const gen = status();
+        for (const [i, [, , , x, y, k]] of chapter.hall.tags.entries()) {
+          if (gen[i] === 'off') continue;
           const g = fx('');
           g.className = 'fx gen-glow on';
           g.style.left = `${x}%`;
           g.style.top = `${coverY(y + 6.5 * k, 1600 / 1125)}%`;
           g.style.setProperty('--k', k);
         }
-        text.textContent = '...and all eight spin up together. Grand Coulee makes more power than any other plant in the US. Hydro-electric slide!';
+        text.textContent = '...and the six on the log spin up together. Grand Coulee makes more power than any other plant in the US. Hydro-electric slide!';
         next(6500);
       } else if (n === 2) {
         photo('canola-lines');

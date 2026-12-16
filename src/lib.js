@@ -109,14 +109,10 @@ export function toggleBits(on) {
   return on.map((b) => (b ? '1' : '0')).join('');
 }
 
-// Each generator runs if it was already running or a tube feeds it; fed while already running means overspeed.
+// Each open tube feeds every generator on its route (pipes fork and merge). One feed spins a generator up;
+// two or more at once overspeed it.
 export function generatorStatus(valves, open) {
-  const status = valves.running.map(() => 'off');
-  valves.running.forEach((r, i) => r && (status[i] = 'on'));
-  open.forEach((isOpen, t) => {
-    if (!isOpen) return;
-    const g = valves.route[t] - 1;
-    status[g] = valves.running[g] || status[g] !== 'off' ? 'over' : 'on';
-  });
-  return status;
+  const feeds = Array.from({ length: valves.generators }, () => 0);
+  open.forEach((isOpen, t) => isOpen && valves.route[t].forEach((g) => feeds[g - 1]++));
+  return feeds.map((f) => (f === 0 ? 'off' : f === 1 ? 'on' : 'over'));
 }

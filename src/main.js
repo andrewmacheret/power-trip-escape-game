@@ -276,6 +276,9 @@ function setupBeam(sc) {
 }
 
 function hitRect(s, h) {
+  if (h.poly) {
+    return svgEl('polygon', { class: 'hit', points: h.poly.map(([x, y]) => `${pct(x, s.w)},${pct(y, s.h)}`).join(' ') });
+  }
   return svgEl('rect', {
     class: 'hit',
     x: pct(h.x, s.w),

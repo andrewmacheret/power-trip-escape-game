@@ -16,12 +16,12 @@
       "name": "Turn the Falls Back On",
       "icon": "💧",
       "area": "Dry Falls",
-      "solvedText": "With a roar, all five channels pour over the cliffs. Dry Falls? Not anymore. The road to the dam is open.",
+      "solvedText": "With a roar, every cloud, cliff and teary eye pours at once. Dry Falls? Not anymore. The road to the dam is open.",
       "toast": "{name} turned the falls back on. Gush-tastic! 💧",
       "hints": [
-        "The falls are bigger than the overlook.",
-        "Check the cliffs. There's a fifth channel around the bend, and channel 4 spills into it.",
-        "Start with every channel dry. Click channel 1, then channel 3 on the overlook, then channel 5 on the cliffs."
+        "The numbers run 1 to 12 across four photos: the two deer, the overlook, the cliffs. Each one splashes its next-door numbers, even on the next photo.",
+        "Work left to right: whenever a number is dry, click the one just after it. If 12 is still dry at the end, click 1 and sweep again.",
+        "From the start, with only 5 pouring: click 1, 4, 6, 9 and 12. Clicking anything twice undoes it."
       ]
     },
     {
@@ -29,12 +29,12 @@
       "name": "Wind Check",
       "icon": "🌀",
       "area": "Windmill Garden",
-      "solvedText": "That's all four torn pages of the shift log. The dam gate swings open.",
+      "solvedText": "That's all six torn pages of the shift log. The dam gate swings open.",
       "toast": "{name} found the shift log. Breezy! 🌀",
       "hints": [
         "Spin every whirligig in the garden. The ones that won't turn are hiding something.",
-        "Four whirligigs are jammed, across all four garden photos. Each one hides a torn page.",
-        "The jammed ones: the silver fan and the airplane in the wide garden, the white propeller by the flying girl, and the big red pinwheel."
+        "Six whirligigs are jammed, across the wide garden, the flying girl and the red pinwheel. Each one hides a torn page.",
+        "The jammed ones: the silver fan, the rocket and the airplane in the wide garden, the white propeller by the flying girl, and the big red wheel and blue propeller by the pinwheel."
       ]
     },
     {
@@ -42,7 +42,7 @@
       "name": "Crossed Pipes",
       "icon": "📐",
       "area": "Grand Coulee Dam",
-      "solvedText": "The Outlet Tubes label unfolds into a blueprint: eight tubes, eight generators, and spaghetti in between. Saved to your backpack, and the spillway is open.",
+      "solvedText": "The Outlet Tubes label unfolds into a blueprint: ten tubes, eight generators, and spaghetti in between. Saved to your backpack, and the spillway is open.",
       "toast": "{name} found the blueprint. Tubular! 📐",
       "hints": [
         "The visitor sign labels every part of the dam. Which part carries water down to the generators?",
@@ -55,21 +55,21 @@
       "name": "Under Pressure",
       "icon": "⚙️",
       "area": "Grand Coulee Dam",
-      "solvedText": "All eight generators hum at just the right speed. Turbine-tastic!",
+      "solvedText": "The six on the shift log hum at just the right speed, and the two under repair stay quiet. Turbine-tastic!",
       "toast": "{name} restarted the dam. Power to the people! ⚡",
       "hints": [
-        "The shift log says which generators are down. Trace the blueprint to see which tubes feed them. Open those, close the rest.",
-        "Turn each wheel once and watch. Some wheels are linked, one is rusted, and one tube was already leaking.",
-        "Open tubes 2, 4, 6 and 7 and close the rest: turn wheel 8, then 2, 7, 5 and 4. Wheel 5 drags 6 open, and wheel 4 drags 5 shut."
+        "The shift log lists six generators to run; the other two are under repair and must stay dark. Trace the blueprint: some tubes fork to two generators, and two feeds at once overspeed one.",
+        "Turn each wheel once and watch. Some wheels drag a neighbour along, one is rusted, and two tubes were already leaking.",
+        "Open tubes 1, 4, 7 and 10 and close the rest: turn wheels 1, 4, 7, 8 and 9. Wheel 4 drags 8 open, so 8 closes it again, and 9 stops the leak into G7."
       ]
     }
   ],
   "locks": {
     "falls": {
-      "hash": "a265e6f8"
+      "hash": "befd9501"
     },
     "valves": {
-      "hash": "a4161c0b"
+      "hash": "26c020bf"
     }
   },
   "toggles": {
@@ -82,20 +82,70 @@
         },
         {
           "flips": [
+            1,
             3
           ]
         },
         {
           "flips": [
+            2,
             4
           ]
         },
         {
           "flips": [
+            3,
             5
           ]
         },
-        {}
+        {
+          "flips": [
+            4,
+            6
+          ],
+          "startsOpen": true
+        },
+        {
+          "flips": [
+            5,
+            7
+          ]
+        },
+        {
+          "flips": [
+            6,
+            8
+          ]
+        },
+        {
+          "flips": [
+            7,
+            9
+          ]
+        },
+        {
+          "flips": [
+            8,
+            10
+          ]
+        },
+        {
+          "flips": [
+            9,
+            11
+          ]
+        },
+        {
+          "flips": [
+            10,
+            12
+          ]
+        },
+        {
+          "flips": [
+            11
+          ]
+        }
       ]
     },
     "valves": {
@@ -105,7 +155,7 @@
         {},
         {
           "flips": [
-            5
+            8
           ]
         },
         {
@@ -117,85 +167,148 @@
           "stuck": true
         },
         {},
+        {},
+        {
+          "startsOpen": true
+        },
         {
           "startsOpen": true
         }
       ],
       "route": [
-        4,
-        7,
-        1,
-        2,
-        8,
-        3,
-        6,
-        5
+        [
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          5
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          8
+        ],
+        [
+          7
+        ],
+        [
+          6,
+          5
+        ]
       ],
-      "running": [
-        true,
-        false,
-        false,
-        true,
-        true,
-        false,
-        false,
-        true
-      ]
+      "generators": 8
     }
   },
   "blueprint": {
-    "w": 800,
-    "h": 560,
-    "x": [
-      60,
-      157,
-      254,
-      351,
-      448,
-      545,
-      642,
-      739
+    "w": 1000,
+    "h": 620,
+    "tubes": [
+      55,
+      154,
+      253,
+      352,
+      451,
+      550,
+      649,
+      748,
+      847,
+      946
+    ],
+    "gens": [
+      90,
+      207,
+      324,
+      441,
+      558,
+      675,
+      792,
+      909
     ],
     "pipes": [
       {
         "from": 1,
-        "to": 4,
-        "d": "M60 62V170H496V420H351V498"
+        "to": 2,
+        "d": "M55 62V120H308V300H207V558"
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "d": "M154 62V104H893V509H90V558"
       },
       {
         "from": 2,
         "to": 7,
-        "d": "M157 62V230H302V320H642V498"
+        "d": "M154 62V104H623V490H792V558"
       },
       {
         "from": 3,
-        "to": 1,
-        "d": "M254 62V110H593V380H60V498"
+        "to": 5,
+        "d": "M253 62V168H578V338H558V558"
       },
       {
         "from": 4,
-        "to": 2,
-        "d": "M351 62V250H20V300H157V498"
+        "to": 3,
+        "d": "M352 62V136H713V357H324V558"
+      },
+      {
+        "from": 4,
+        "to": 8,
+        "d": "M352 62V136H173V395H909V558"
       },
       {
         "from": 5,
-        "to": 8,
-        "d": "M448 62V130H205V440H739V498"
+        "to": 4,
+        "d": "M451 62V184H74V433H441V558"
       },
       {
         "from": 6,
-        "to": 3,
-        "d": "M545 62V210H780V360H254V498"
+        "to": 6,
+        "d": "M550 62V232H272V414H675V558"
+      },
+      {
+        "from": 6,
+        "to": 1,
+        "d": "M550 62V232H821V319H90V558"
       },
       {
         "from": 7,
-        "to": 6,
-        "d": "M642 62V150H108V400H545V498"
+        "to": 1,
+        "d": "M649 62V200H767V471H90V558"
       },
       {
         "from": 8,
+        "to": 8,
+        "d": "M748 62V88H416V452H909V558"
+      },
+      {
+        "from": 9,
+        "to": 7,
+        "d": "M847 62V152H407V262H792V558"
+      },
+      {
+        "from": 10,
+        "to": 6,
+        "d": "M946 62V216H290V281H675V558"
+      },
+      {
+        "from": 10,
         "to": 5,
-        "d": "M739 62V190H399V340H448V498"
+        "d": "M946 62V216H110V376H558V558"
       }
     ]
   },
@@ -276,7 +389,7 @@
     "text": "The power's back! The ending plays when everyone's switched on. Stay grounded."
   },
   "allDone": "You solved every puzzle in this chapter. Dam fine work.",
-  "reset": "This wipes your Chapter 2 progress on this device: channels, pages, valves, everything. You'll start over at Dry Falls.",
+  "reset": "This wipes your Chapter 2 progress on this device: waterfalls, pages, valves, everything. You'll start over at Dry Falls.",
   "scenes": [
     {
       "id": "dryfalls-overlook",
@@ -284,19 +397,19 @@
       "title": "Dry Falls",
       "w": 1600,
       "h": 1205,
-      "text": "The rim of Dry Falls, where an Ice Age river once poured. Four old channels, bone dry. Time to make a splash.",
+      "text": "The rim of Dry Falls, once the biggest waterfall on Earth. Today one cloud dribbles and the rest hold out. Time to make a splash.",
       "exits": [
         {
           "to": "dryfalls-cliffs",
           "x": 98.5,
-          "y": 45,
+          "y": 65,
           "dir": "right",
           "label": "Cliffs"
         },
         {
           "to": "deer-stare",
           "x": 1.5,
-          "y": 45,
+          "y": 65,
           "dir": "left",
           "label": "Visitors"
         },
@@ -312,49 +425,13 @@
       ],
       "hotspots": [
         {
-          "id": "channel-1",
-          "type": "channel",
-          "n": 1,
-          "x": 3,
-          "y": 59,
-          "w": 7,
-          "h": 11
-        },
-        {
-          "id": "channel-2",
-          "type": "channel",
-          "n": 2,
-          "x": 19,
-          "y": 59,
-          "w": 7,
-          "h": 11
-        },
-        {
-          "id": "channel-3",
-          "type": "channel",
-          "n": 3,
-          "x": 41,
-          "y": 59,
-          "w": 7,
-          "h": 11
-        },
-        {
-          "id": "channel-4",
-          "type": "channel",
-          "n": 4,
-          "x": 60,
-          "y": 59,
-          "w": 7,
-          "h": 11
-        },
-        {
           "id": "sky",
           "type": "look",
           "x": 0,
           "y": 0,
           "w": 100,
-          "h": 50,
-          "text": "Not a drop falling from up there. Mist opportunity."
+          "h": 34,
+          "text": "Big puffy clouds, keeping it all bottled up. Mist opportunity."
         },
         {
           "id": "lake",
@@ -382,6 +459,46 @@
           "w": 40,
           "h": 18,
           "text": "A campground at the bottom. Tents-ion is low."
+        },
+        {
+          "id": "fall-4",
+          "type": "channel",
+          "n": 4,
+          "kind": "rain",
+          "x": 17,
+          "y": 34,
+          "w": 8,
+          "h": 24
+        },
+        {
+          "id": "fall-5",
+          "type": "channel",
+          "n": 5,
+          "kind": "rain",
+          "x": 35,
+          "y": 34,
+          "w": 8,
+          "h": 24
+        },
+        {
+          "id": "fall-6",
+          "type": "channel",
+          "n": 6,
+          "kind": "rain",
+          "x": 53,
+          "y": 34,
+          "w": 8,
+          "h": 24
+        },
+        {
+          "id": "fall-7",
+          "type": "channel",
+          "n": 7,
+          "kind": "rain",
+          "x": 71,
+          "y": 34,
+          "w": 8,
+          "h": 24
         }
       ]
     },
@@ -391,7 +508,7 @@
       "title": "The cliffs",
       "w": 1600,
       "h": 1031,
-      "text": "Around the bend, the rim keeps going. This cliff really gets around.",
+      "text": "Around the bend, the rim keeps going: five dry cliff faces in a row. This cliff really gets around.",
       "exits": [
         {
           "to": "dryfalls-overlook",
@@ -403,31 +520,13 @@
       ],
       "hotspots": [
         {
-          "id": "channel-5",
-          "type": "channel",
-          "n": 5,
-          "x": 19,
-          "y": 32,
-          "w": 7,
-          "h": 36
-        },
-        {
           "id": "sky",
           "type": "look",
-          "x": 32,
+          "x": 20,
           "y": 0,
-          "w": 50,
-          "h": 40,
+          "w": 62,
+          "h": 30,
           "text": "Clear blue, not a cloud. Out here, the humor is dry."
-        },
-        {
-          "id": "mesas",
-          "type": "look",
-          "x": 30,
-          "y": 52,
-          "w": 48,
-          "h": 12,
-          "text": "Flat mesas in a row, like stepping stones for giants. Rock solid."
         },
         {
           "id": "pool",
@@ -439,13 +538,63 @@
           "text": "Calm water at the base of the cliffs. Very reflective of it."
         },
         {
-          "id": "columns",
+          "id": "scree",
           "type": "look",
-          "x": 82,
-          "y": 34,
-          "w": 18,
-          "h": 30,
-          "text": "Dark columns of old lava. Basalt and pepper."
+          "x": 48,
+          "y": 69,
+          "w": 36,
+          "h": 10,
+          "text": "Broken rock piled at the foot of the cliffs. Talus about it."
+        },
+        {
+          "id": "fall-8",
+          "type": "channel",
+          "n": 8,
+          "kind": "cliff",
+          "x": 0,
+          "y": 19,
+          "w": 17,
+          "h": 48
+        },
+        {
+          "id": "fall-9",
+          "type": "channel",
+          "n": 9,
+          "kind": "cliff",
+          "x": 17,
+          "y": 33,
+          "w": 10,
+          "h": 34
+        },
+        {
+          "id": "fall-10",
+          "type": "channel",
+          "n": 10,
+          "kind": "cliff",
+          "x": 30,
+          "y": 55,
+          "w": 17,
+          "h": 12
+        },
+        {
+          "id": "fall-11",
+          "type": "channel",
+          "n": 11,
+          "kind": "cliff",
+          "x": 47,
+          "y": 61,
+          "w": 23,
+          "h": 7
+        },
+        {
+          "id": "fall-12",
+          "type": "channel",
+          "n": 12,
+          "kind": "cliff",
+          "x": 84,
+          "y": 40,
+          "w": 16,
+          "h": 27
         }
       ]
     },
@@ -455,7 +604,7 @@
       "title": "A curious deer",
       "w": 1600,
       "h": 1204,
-      "text": "A deer stops chewing to stare at you. Oh deer.",
+      "text": "A deer stops chewing to stare at you, eyes all misty. Oh deer.",
       "exits": [
         {
           "to": "dryfalls-overlook",
@@ -499,6 +648,38 @@
           "w": 40,
           "h": 40,
           "text": "Fresh green grass. The salad bar is open."
+        },
+        {
+          "id": "fall-2",
+          "type": "channel",
+          "n": 2,
+          "kind": "tear",
+          "x": 47.5,
+          "y": 37,
+          "w": 5.1,
+          "h": 13,
+          "draw": [
+            50.85,
+            37.2,
+            0.8,
+            7.5
+          ]
+        },
+        {
+          "id": "fall-3",
+          "type": "channel",
+          "n": 3,
+          "kind": "tear",
+          "x": 55.2,
+          "y": 37,
+          "w": 5.3,
+          "h": 13,
+          "draw": [
+            55.55,
+            37,
+            0.8,
+            7.5
+          ]
         }
       ]
     },
@@ -508,7 +689,7 @@
       "title": "A passing deer",
       "w": 1600,
       "h": 1204,
-      "text": "Another deer strolls through. Hoof's counting? That's two.",
+      "text": "Another deer strolls through, a little teary. Hoof's counting? That's two.",
       "exits": [
         {
           "to": "deer-stare",
@@ -536,6 +717,22 @@
           "w": 8,
           "h": 70,
           "text": "A shady old tree. Bark worse than its bite."
+        },
+        {
+          "id": "fall-1",
+          "type": "channel",
+          "n": 1,
+          "kind": "tear",
+          "x": 33.5,
+          "y": 43,
+          "w": 5.5,
+          "h": 9,
+          "draw": [
+            36.1,
+            43.8,
+            0.8,
+            6.5
+          ]
         }
       ]
     },
@@ -683,19 +880,29 @@
           "id": "rocket",
           "type": "whirligig",
           "x": 54,
-          "y": 43,
-          "w": 12,
-          "h": 6,
-          "text": "A rocket whirligig. Out of this whirl."
+          "y": 42,
+          "w": 6,
+          "h": 8,
+          "text": "The rocket's fins are jammed solid. Failure to launch.",
+          "page": "G1"
         },
         {
           "id": "propellers",
           "type": "whirligig",
-          "x": 42,
-          "y": 42,
-          "w": 11,
+          "x": 42.5,
+          "y": 43.5,
+          "w": 4.5,
           "h": 7,
-          "text": "A crowd of little propellers, all buzzing. Prop-er job."
+          "text": "A huddle of tiny propellers, buzzing away. Prop-er job."
+        },
+        {
+          "id": "more-propellers",
+          "type": "whirligig",
+          "x": 49,
+          "y": 44,
+          "w": 5,
+          "h": 6.5,
+          "text": "More little propellers, spinning as a pack. Blade runners."
         },
         {
           "id": "windmill",
@@ -765,10 +972,10 @@
         {
           "id": "vane",
           "type": "whirligig",
-          "x": 6,
+          "x": 5.5,
           "y": 47,
-          "w": 7,
-          "h": 9,
+          "w": 16,
+          "h": 13,
           "text": "It always points into the breeze. A bit vane."
         },
         {
@@ -814,7 +1021,7 @@
           "w": 40,
           "h": 40,
           "text": "The big wheel won't turn. A page is caught in the spokes. Spoke too soon.",
-          "page": "G7"
+          "page": "G8"
         },
         {
           "id": "yellow-paddle",
@@ -832,7 +1039,8 @@
           "y": 70,
           "w": 15,
           "h": 11,
-          "text": "This propeller whirs away. Big fan."
+          "text": "The blue propeller is stuck fast. Not a big fan.",
+          "page": "G5"
         }
       ]
     },
@@ -922,7 +1130,7 @@
           "y": 46.5,
           "w": 8.5,
           "h": 4.5,
-          "text": "The blueprint again: eight tubes, eight generators, one big tangle."
+          "text": "The blueprint again: ten tubes, eight generators, one big tangle."
         },
         {
           "id": "spillway-label",
@@ -973,19 +1181,28 @@
           "id": "crane",
           "type": "look",
           "x": 18,
-          "y": 37,
-          "w": 7.5,
-          "h": 2.5,
+          "y": 39.6,
+          "w": 8,
+          "h": 2.8,
           "text": "The gantry crane lifts the heavy parts. Totally uplifting."
         },
         {
           "id": "penstock",
           "type": "look",
           "x": 24,
-          "y": 35,
-          "w": 12,
-          "h": 2.5,
+          "y": 37.2,
+          "w": 11.8,
+          "h": 2.4,
           "text": "A penstock 40 feet across. One giant straw. Suck it up."
+        },
+        {
+          "id": "elevator",
+          "type": "look",
+          "x": 33.5,
+          "y": 40.8,
+          "w": 8.5,
+          "h": 3,
+          "text": "An elevator that rides the dam's sloped face. Its job has its ups and downs."
         },
         {
           "id": "river",
@@ -999,10 +1216,10 @@
         {
           "id": "facts",
           "type": "look",
-          "x": 14,
-          "y": 61,
-          "w": 33,
-          "h": 12,
+          "x": 12.5,
+          "y": 61.5,
+          "w": 35,
+          "h": 14.5,
           "text": "550 feet high, nearly a mile long, 24 million tons. Concrete evidence."
         },
         {
@@ -1025,7 +1242,7 @@
       "text": "Eight giant generators in a row, but only some are humming. Current events: grim.",
       "after": {
         "puzzle": "p4",
-        "text": "All eight generators humming in harmony. Current-ly perfect."
+        "text": "Six generators humming in harmony, two resting for repairs. Current-ly perfect."
       },
       "exits": [
         {
@@ -1038,62 +1255,108 @@
       ],
       "hotspots": [
         {
-          "id": "unit-1",
+          "id": "generators",
           "type": "generator",
           "units": [
-            1
-          ],
-          "x": 20,
-          "y": 30,
-          "w": 48,
-          "h": 60
-        },
-        {
-          "id": "unit-2",
-          "type": "generator",
-          "units": [
-            2
-          ],
-          "x": 58,
-          "y": 34,
-          "w": 12,
-          "h": 27
-        },
-        {
-          "id": "unit-3",
-          "type": "generator",
-          "units": [
-            3
-          ],
-          "x": 70,
-          "y": 35,
-          "w": 7,
-          "h": 20
-        },
-        {
-          "id": "unit-4",
-          "type": "generator",
-          "units": [
-            4
-          ],
-          "x": 77,
-          "y": 36,
-          "w": 4,
-          "h": 15
-        },
-        {
-          "id": "far-units",
-          "type": "generator",
-          "units": [
+            1,
+            2,
+            3,
+            4,
             5,
             6,
             7,
             8
           ],
-          "x": 81,
-          "y": 37,
-          "w": 9,
-          "h": 12
+          "x": 24,
+          "y": 31,
+          "w": 65,
+          "h": 64,
+          "poly": [
+            [
+              24,
+              57
+            ],
+            [
+              40,
+              53
+            ],
+            [
+              41,
+              35
+            ],
+            [
+              47,
+              31
+            ],
+            [
+              52,
+              36
+            ],
+            [
+              56,
+              47
+            ],
+            [
+              62,
+              40
+            ],
+            [
+              65,
+              35
+            ],
+            [
+              71,
+              37
+            ],
+            [
+              76,
+              36
+            ],
+            [
+              84,
+              37
+            ],
+            [
+              89,
+              41
+            ],
+            [
+              89,
+              45
+            ],
+            [
+              83,
+              52
+            ],
+            [
+              80,
+              57
+            ],
+            [
+              80,
+              63
+            ],
+            [
+              70,
+              64
+            ],
+            [
+              69,
+              90
+            ],
+            [
+              50,
+              95
+            ],
+            [
+              30,
+              94
+            ],
+            [
+              24,
+              90
+            ]
+          ]
         },
         {
           "id": "credit",
@@ -1112,10 +1375,10 @@
       "title": "Spillway",
       "w": 1600,
       "h": 1204,
-      "text": "Eight outlet tubes across the dam face, each with a wheel on the board below. Valve-ue every drop.",
+      "text": "Ten outlet tubes across the dam face, each with a wheel on the board below. Valve-ue every drop.",
       "after": {
         "puzzle": "p4",
-        "text": "The right tubes are pouring and all eight generators hum. Pressure's off."
+        "text": "The right tubes are pouring and the six on the log hum. Pressure's off."
       },
       "exits": [
         {
@@ -1127,78 +1390,6 @@
         }
       ],
       "hotspots": [
-        {
-          "id": "tube-1",
-          "type": "valve",
-          "n": 1,
-          "x": 53.4,
-          "y": 54,
-          "w": 3.2,
-          "h": 12
-        },
-        {
-          "id": "tube-2",
-          "type": "valve",
-          "n": 2,
-          "x": 56.0,
-          "y": 54,
-          "w": 3.2,
-          "h": 12
-        },
-        {
-          "id": "tube-3",
-          "type": "valve",
-          "n": 3,
-          "x": 59.0,
-          "y": 54,
-          "w": 3.2,
-          "h": 12
-        },
-        {
-          "id": "tube-4",
-          "type": "valve",
-          "n": 4,
-          "x": 65.4,
-          "y": 54,
-          "w": 3.2,
-          "h": 12
-        },
-        {
-          "id": "tube-5",
-          "type": "valve",
-          "n": 5,
-          "x": 70.0,
-          "y": 54,
-          "w": 3.2,
-          "h": 12
-        },
-        {
-          "id": "tube-6",
-          "type": "valve",
-          "n": 6,
-          "x": 74.9,
-          "y": 54,
-          "w": 3.2,
-          "h": 12
-        },
-        {
-          "id": "tube-7",
-          "type": "valve",
-          "n": 7,
-          "x": 79.4,
-          "y": 54,
-          "w": 3.2,
-          "h": 12
-        },
-        {
-          "id": "tube-8",
-          "type": "valve",
-          "n": 8,
-          "x": 84.0,
-          "y": 54,
-          "w": 3.2,
-          "h": 12
-        },
         {
           "id": "arches",
           "type": "look",
@@ -1213,7 +1404,7 @@
           "type": "look",
           "x": 5,
           "y": 48,
-          "w": 44,
+          "w": 42,
           "h": 13,
           "text": "The Third Power Plant sits off to the side. Its penstocks are a pipe dream."
         },
@@ -1234,6 +1425,336 @@
           "w": 50,
           "h": 13,
           "text": "The visitor park below. Grass-roots tourism."
+        },
+        {
+          "id": "tube-1",
+          "type": "valve",
+          "n": 1,
+          "poly": [
+            [
+              47.9,
+              62.8
+            ],
+            [
+              50.3,
+              62.8
+            ],
+            [
+              52.2,
+              55.5
+            ],
+            [
+              49.8,
+              55.5
+            ]
+          ],
+          "slot": [
+            49.1,
+            62.8,
+            51.0,
+            55.5
+          ],
+          "x": 47.9,
+          "y": 55.5,
+          "w": 4.3,
+          "h": 7.3
+        },
+        {
+          "id": "tube-2",
+          "type": "valve",
+          "n": 2,
+          "poly": [
+            [
+              50.7,
+              63
+            ],
+            [
+              53.1,
+              63
+            ],
+            [
+              55.0,
+              55.3
+            ],
+            [
+              52.6,
+              55.3
+            ]
+          ],
+          "slot": [
+            51.9,
+            63,
+            53.8,
+            55.3
+          ],
+          "x": 50.7,
+          "y": 55.3,
+          "w": 4.3,
+          "h": 7.7
+        },
+        {
+          "id": "tube-3",
+          "type": "valve",
+          "n": 3,
+          "poly": [
+            [
+              53.1,
+              63.3
+            ],
+            [
+              55.5,
+              63.3
+            ],
+            [
+              57.2,
+              55
+            ],
+            [
+              54.8,
+              55
+            ]
+          ],
+          "slot": [
+            54.3,
+            63.3,
+            56.0,
+            55
+          ],
+          "x": 53.1,
+          "y": 55,
+          "w": 4.1,
+          "h": 8.3
+        },
+        {
+          "id": "tube-4",
+          "type": "valve",
+          "n": 4,
+          "poly": [
+            [
+              55.7,
+              63.8
+            ],
+            [
+              58.1,
+              63.8
+            ],
+            [
+              59.8,
+              54.8
+            ],
+            [
+              57.4,
+              54.8
+            ]
+          ],
+          "slot": [
+            56.9,
+            63.8,
+            58.6,
+            54.8
+          ],
+          "x": 55.7,
+          "y": 54.8,
+          "w": 4.1,
+          "h": 9.0
+        },
+        {
+          "id": "tube-5",
+          "type": "valve",
+          "n": 5,
+          "poly": [
+            [
+              58.55,
+              64
+            ],
+            [
+              61.05,
+              64
+            ],
+            [
+              62.95,
+              54.6
+            ],
+            [
+              60.45,
+              54.6
+            ]
+          ],
+          "slot": [
+            59.8,
+            64,
+            61.7,
+            54.6
+          ],
+          "x": 58.55,
+          "y": 54.6,
+          "w": 4.4,
+          "h": 9.4
+        },
+        {
+          "id": "tube-6",
+          "type": "valve",
+          "n": 6,
+          "poly": [
+            [
+              64.45,
+              64.6
+            ],
+            [
+              67.15,
+              64.6
+            ],
+            [
+              69.25,
+              54.6
+            ],
+            [
+              66.55,
+              54.6
+            ]
+          ],
+          "slot": [
+            65.8,
+            64.6,
+            67.9,
+            54.6
+          ],
+          "x": 64.45,
+          "y": 54.6,
+          "w": 4.8,
+          "h": 10.0
+        },
+        {
+          "id": "tube-7",
+          "type": "valve",
+          "n": 7,
+          "poly": [
+            [
+              68.25,
+              65
+            ],
+            [
+              70.95,
+              65
+            ],
+            [
+              72.95,
+              54.5
+            ],
+            [
+              70.25,
+              54.5
+            ]
+          ],
+          "slot": [
+            69.6,
+            65,
+            71.6,
+            54.5
+          ],
+          "x": 68.25,
+          "y": 54.5,
+          "w": 4.7,
+          "h": 10.5
+        },
+        {
+          "id": "tube-8",
+          "type": "valve",
+          "n": 8,
+          "poly": [
+            [
+              72.15,
+              65
+            ],
+            [
+              74.85,
+              65
+            ],
+            [
+              76.65,
+              54.5
+            ],
+            [
+              73.95,
+              54.5
+            ]
+          ],
+          "slot": [
+            73.5,
+            65,
+            75.3,
+            54.5
+          ],
+          "x": 72.15,
+          "y": 54.5,
+          "w": 4.5,
+          "h": 10.5
+        },
+        {
+          "id": "tube-9",
+          "type": "valve",
+          "n": 9,
+          "poly": [
+            [
+              76.75,
+              65.2
+            ],
+            [
+              79.45,
+              65.2
+            ],
+            [
+              82.05,
+              54.5
+            ],
+            [
+              79.35,
+              54.5
+            ]
+          ],
+          "slot": [
+            78.1,
+            65.2,
+            80.7,
+            54.5
+          ],
+          "x": 76.75,
+          "y": 54.5,
+          "w": 5.3,
+          "h": 10.7
+        },
+        {
+          "id": "tube-10",
+          "type": "valve",
+          "n": 10,
+          "poly": [
+            [
+              81.95,
+              65.6
+            ],
+            [
+              84.85,
+              65.6
+            ],
+            [
+              87.25,
+              54.3
+            ],
+            [
+              84.35,
+              54.3
+            ]
+          ],
+          "slot": [
+            83.4,
+            65.6,
+            85.8,
+            54.3
+          ],
+          "x": 81.95,
+          "y": 54.3,
+          "w": 5.3,
+          "h": 11.3
         }
       ]
     }
