@@ -88,3 +88,35 @@ export function makeRoomCode(random = Math.random) {
 export function cleanRoomCode(text) {
   return String(text || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
 }
+
+// A row of toggles (falls channels, valve wheels), numbered from 1. Pressing one flips it plus anything in its `flips`;
+// a `stuck` one won't move when pressed, though a linked neighbour can still drag it along.
+export function startToggles(group) {
+  return group.toggles.map((t) => !!t.startsOpen);
+}
+
+export function pressToggle(group, on, n) {
+  const t = group.toggles[n - 1];
+  if (!t) return { on: [...on], moved: [], stuck: false };
+  if (t.stuck) return { on: [...on], moved: [], stuck: true };
+  const moved = [n, ...(t.flips || [])];
+  const next = [...on];
+  for (const m of moved) next[m - 1] = !next[m - 1];
+  return { on: next, moved, stuck: false };
+}
+
+export function toggleBits(on) {
+  return on.map((b) => (b ? '1' : '0')).join('');
+}
+
+// Each generator runs if it was already running or a tube feeds it; fed while already running means overspeed.
+export function generatorStatus(valves, open) {
+  const status = valves.running.map(() => 'off');
+  valves.running.forEach((r, i) => r && (status[i] = 'on'));
+  open.forEach((isOpen, t) => {
+    if (!isOpen) return;
+    const g = valves.route[t] - 1;
+    status[g] = valves.running[g] || status[g] !== 'off' ? 'over' : 'on';
+  });
+  return status;
+}

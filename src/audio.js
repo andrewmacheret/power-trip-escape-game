@@ -191,3 +191,103 @@ export function locomotive(duration = 6) {
   tone(311, duration * 0.3, 0.6, 'sawtooth', 0.05);
   tone(370, duration * 0.3, 0.6, 'sawtooth', 0.05);
 }
+
+// ---------- Chapter 2: wind, water and big machines ----------
+
+function noise(when, dur, { type = 'bandpass', from = 800, to = 800, q = 1, gain = 0.3, attack = 0.05 } = {}) {
+  const c = context();
+  const len = Math.max(1, Math.floor(c.sampleRate * dur));
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const filter = c.createBiquadFilter();
+  filter.type = type;
+  filter.Q.value = q;
+  const t = c.currentTime + when;
+  filter.frequency.setValueAtTime(from, t);
+  filter.frequency.exponentialRampToValueAtTime(to, t + dur);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(filter).connect(g).connect(master);
+  src.start(t);
+}
+
+export function whoosh() {
+  noise(0, 0.9, { from: 300, to: 2400, q: 1.4, gain: 0.35, attack: 0.25 });
+}
+
+export function creak() {
+  context();
+  tone(190, 0, 0.18, 'sawtooth', 0.06);
+  tone(170, 0.16, 0.22, 'sawtooth', 0.06);
+}
+
+export function gurgle() {
+  context();
+  for (let i = 0; i < 9; i++) tone(120 + Math.random() * 260, i * 0.09, 0.12, 'sine', 0.16);
+  noise(0, 0.9, { type: 'lowpass', from: 500, to: 200, gain: 0.12 });
+}
+
+export function grind() {
+  context();
+  noise(0, 0.7, { type: 'bandpass', from: 220, to: 160, q: 3, gain: 0.4, attack: 0.02 });
+  tone(70, 0, 0.6, 'square', 0.05);
+}
+
+export function splash(gain = 0.3) {
+  noise(0, 1.2, { type: 'lowpass', from: 2600, to: 400, gain, attack: 0.08 });
+}
+
+// A turbine going too fast: a rising whine.
+export function whine() {
+  const c = context();
+  const t = c.currentTime;
+  const osc = c.createOscillator();
+  const g = c.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(700, t);
+  osc.frequency.exponentialRampToValueAtTime(1900, t + 0.9);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.07, t + 0.1);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+  osc.connect(g).connect(master);
+  osc.start(t);
+  osc.stop(t + 1.2);
+}
+
+// Generators spinning up: a low drone that rises in pitch and swells.
+export function hum(duration = 5) {
+  const c = context();
+  const t = c.currentTime;
+  const out = c.createGain();
+  out.gain.setValueAtTime(0.0001, t);
+  out.gain.exponentialRampToValueAtTime(0.3, t + duration * 0.6);
+  out.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  out.connect(master);
+  [
+    [60, 'sawtooth', 0.2],
+    [120, 'sawtooth', 0.12],
+    [180, 'triangle', 0.08],
+    [360, 'sine', 0.04]
+  ].forEach(([freq, type, gain]) => {
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq * 0.4, t);
+    osc.frequency.exponentialRampToValueAtTime(freq, t + duration * 0.7);
+    g.gain.value = gain;
+    osc.connect(g).connect(out);
+    osc.start(t);
+    osc.stop(t + duration + 0.1);
+  });
+}
+
+export function zap(when = 0) {
+  context();
+  tone(1760, when, 0.12, 'square', 0.03);
+  tone(2637, when + 0.05, 0.18, 'sine', 0.05);
+}

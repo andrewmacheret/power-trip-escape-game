@@ -1,7 +1,9 @@
-import chapter from './chapter1.json';
+import chapter1 from './chapter1.json';
+import chapter2 from './chapter2.json';
 import { checkAnswer, footprints, plates, singers, goatMarkers, phoneNumber, makeRoomCode, cleanRoomCode } from './lib.js';
 import * as audio from './audio.js';
-import { loadState, saveState, clearState, freshState } from './state.js';
+import { loadState, saveState, clearState, freshState, pickChapter, rememberChapter, chapterEnded } from './state.js';
+import { createChapter2 } from './chapter2.js';
 import {
   svgEl,
   footprintShape,
@@ -19,13 +21,20 @@ const media = (path) => `${BASE}media/${path}`;
 const params = new URLSearchParams(location.search);
 const DEV = params.has('dev');
 
+const CHAPTERS = [chapter1, chapter2];
+const CH = pickChapter(params.get('chapter'), CHAPTERS.length);
+const chapter = CHAPTERS[CH - 1];
+rememberChapter(CH);
+const FINAL = chapter.puzzles.at(-1).id;
+
 const scenes = new Map(chapter.scenes.map((s) => [s.id, s]));
 const puzzles = new Map(chapter.puzzles.map((p) => [p.id, p]));
 const allFootprints = footprints(chapter);
 const allPlates = plates(chapter);
 const allSingers = singers(chapter);
 const allNumbers = chapter.scenes.flatMap((s) => s.hotspots.filter((h) => h.type === 'number'));
-const RING_COUNT = chapter.phone.radii.length;
+const RING_COUNT = chapter.phone?.radii.length ?? 0;
+const PHONE_SCENE = chapter.phone?.scene;
 
 let state = loadState(chapter);
 if (!scenes.has(state.scene)) state.scene = chapter.start;
@@ -46,7 +55,37 @@ const els = {
   dev: $('dev')
 };
 
-const mp = createMultiplayer({ onChange: onPlayers });
+const mp = createMultiplayer({ onChange: onPlayers, chapter: chapter.id });
+
+// chapter-specific mechanics beyond Chapter 1's engine
+const hooks =
+  CH === 2
+    ? createChapter2({
+        chapter,
+        get state() {
+          return state;
+        },
+        el: (...a) => el(...a),
+        esc: (...a) => esc(...a),
+        button: (...a) => button(...a),
+        caption: (...a) => caption(...a),
+        toast: (...a) => toast(...a),
+        commit: (...a) => commit(...a),
+        solve: (...a) => solve(...a),
+        renderScene: () => renderScene(),
+        renderScenePanel: () => renderScenePanel(),
+        openModal: (...a) => openModal(...a),
+        closeModal: (...a) => closeModal(...a),
+        media: (...a) => media(...a),
+        markFound: (...a) => markFound(...a),
+        addItem: (...a) => addItem(...a),
+        has: (...a) => has(...a),
+        svgEl: (...a) => svgEl(...a),
+        pct: (...a) => pct(...a),
+        powerMap: (...a) => powerMap(...a),
+        switchChapter: (...a) => switchChapter(...a)
+      })
+    : null;
 
 let dial = [];
 let modalKind = '';
@@ -99,7 +138,9 @@ function summary() {
     name: state.name || 'Someone',
     area: chapter.areas[s.area],
     solved: { ...state.solved },
-    counts: { p1: foundCount(allFootprints), p2: foundCount(allSingers), p3: foundCount(allPlates), p4: foundCount(allNumbers) },
+    counts: hooks
+      ? hooks.counts()
+      : { p1: foundCount(allFootprints), p2: foundCount(allSingers), p3: foundCount(allPlates), p4: foundCount(allNumbers) },
     ended: !!state.ended
   };
 }
@@ -138,8 +179,14 @@ function go(to) {
   commit();
   renderScene();
   const s = scenes.get(to);
-  caption(s.dark && !has('flashlight') ? s.darkText : s.text);
+  caption(sceneText(s));
   preloadNeighbors(s);
+}
+
+function sceneText(s) {
+  if (s.dark && !has('flashlight')) return s.darkText;
+  if (s.after && state.solved[s.after.puzzle]) return s.after.text;
+  return s.text;
 }
 
 function preloadNeighbors(s) {
@@ -182,8 +229,9 @@ function renderScene() {
     const g = renderHotspot(s, h);
     if (g) svg.append(g);
   }
-  if (s.id === chapter.phone.scene) renderPhone(s, svg);
+  if (s.id === PHONE_SCENE) renderPhone(s, svg);
   sc.append(svg);
+  hooks?.decorate(s, sc, svg);
 
   if (dark) {
     sc.append(el('div', 'darkness'));
@@ -296,7 +344,13 @@ function exitButton(e) {
   b.style.top = `${e.y}%`;
   b.addEventListener('click', (ev) => {
     ev.stopPropagation();
-    if (e.lock && !state.solved[e.lock]) return openLock(e.lock);
+    if (e.lock && !state.solved[e.lock]) {
+      if (!chapter.locks?.[e.lock]?.length) {
+        audio.click(false);
+        return caption(e.lockText || "It's locked.", 'bad');
+      }
+      return openLock(e.lock);
+    }
     if (e.needs && !has(e.needs)) return caption("You don't feel like you can make light of a dark situation.");
     go(e.to);
   });
@@ -368,6 +422,7 @@ function activate(s, h, ev) {
       openGoat();
       break;
     default:
+      hooks?.activate(s, h, ev);
       break;
   }
 }
@@ -496,7 +551,7 @@ function renderScenePanel() {
   const s = scenes.get(state.scene);
   const p = els.panel;
   p.replaceChildren();
-  if (s.id === chapter.phone.scene && !state.solved.p2) {
+  if (s.id === PHONE_SCENE && !state.solved.p2) {
     const { melody, labels, dash } = chapter.phone;
     const slots = melody
       .map((_, i) => `${i === dash ? '<span class="dash">-</span>' : ''}<span class="slot${dial[i] ? ' on' : ''}">${dial[i] ? labels[dial[i] - 1] : '·'}</span>`)
@@ -508,9 +563,10 @@ function renderScenePanel() {
       caption('Click. Start over. No hang-ups.');
     }));
   }
-  if (has('voicemail') && (s.id === chapter.phone.scene || s.id === 'trail-trestle') && !state.solved.p2) {
+  if (has('voicemail') && (s.id === PHONE_SCENE || s.id === 'trail-trestle') && !state.solved.p2) {
     p.append(button('▶ Voicemail', () => playVoicemail()));
   }
+  hooks?.panel(s, p);
 }
 
 // ---------- puzzles ----------
@@ -518,15 +574,16 @@ function renderScenePanel() {
 function solve(pid, { quiet = false } = {}) {
   if (state.solved[pid]) return;
   state.solved[pid] = true;
-  if (pid === 'p1') addItem('pass');
-  if (pid === 'p2') addItem('flashlight');
+  if (!hooks && pid === 'p1') addItem('pass');
+  if (!hooks && pid === 'p2') addItem('flashlight');
   commit();
   renderScene();
   const p = puzzles.get(pid);
   caption(p.solvedText, 'good');
   if (quiet) return;
   audio.sparkle();
-  if (pid === 'p4') return finale();
+  if (pid === FINAL) return hooks ? hooks.onSolve(pid, finale) : finale();
+  hooks?.onSolve(pid);
   if (p.clip) playClip(p.clip, p.clipTitle, p.solvedText);
 }
 
@@ -653,7 +710,7 @@ function openNotebook() {
     box.append(ul);
   }
   // always in chapter order, so the notebook reads 1998, +1715, x294 whatever order they're found in
-  const numbers = chapter.numbers.map((n) => allNumbers.find((h) => h.id === n.id)).filter((h) => state.found[h.id]);
+  const numbers = (chapter.numbers || []).map((n) => allNumbers.find((h) => h.id === n.id)).filter((h) => state.found[h.id]);
   if (numbers.length) {
     box.append(el('h3', '', 'Numbers'));
     const ul = el('ul', 'notes');
@@ -673,7 +730,8 @@ function openNotebook() {
     }
     box.append(ul);
   }
-  if (!sung.length && !seen.length && !numbers.length) box.append(el('p', '', 'No entries yet. Note-thing at all.'));
+  hooks?.notebook(box);
+  if (!sung.length && !seen.length && !numbers.length && !box.querySelector('h3')) box.append(el('p', '', 'No entries yet. Note-thing at all.'));
   openModal('notebook', box);
 }
 
@@ -811,7 +869,7 @@ function openHints() {
   const p = currentPuzzle();
   const box = el('div', 'hints');
   if (!p) {
-    box.append(el('h2', '', 'All done!'), el('p', '', 'You solved every puzzle in this chapter. You\'re the GOAT.'));
+    box.append(el('h2', '', 'All done!'), el('p', '', esc(chapter.allDone ?? "You solved every puzzle in this chapter. You're the GOAT.")));
     return openModal('hints', box);
   }
   box.append(el('h2', '', `💡 ${p.icon} ${esc(p.name)}`));
@@ -858,6 +916,7 @@ function openMap() {
 }
 
 function openItem(item) {
+  if (hooks?.openItem(item)) return;
   if (item === 'footprints') return openFootprints();
   if (item === 'sign') return openCloseup('sign');
   if (item === 'pastry') return openCloseup('pastry');
@@ -877,7 +936,8 @@ const ITEMS = {
   pass: ['🎫', 'Forest Pass'],
   voicemail: ['📞', 'Voicemail'],
   notebook: ['📓', 'Notebook'],
-  flashlight: ['🔦', 'Flashlight']
+  flashlight: ['🔦', 'Flashlight'],
+  blueprint: ['📐', 'Blueprint']
 };
 
 function renderInventory() {
@@ -907,7 +967,7 @@ function renderInventory() {
 
 function chips(p) {
   const counts = p.counts || {};
-  const totals = { p1: allFootprints.length, p2: allSingers.length, p3: allPlates.length, p4: allNumbers.length };
+  const totals = hooks ? hooks.totals : { p1: allFootprints.length, p2: allSingers.length, p3: allPlates.length, p4: allNumbers.length };
   return chapter.puzzles
     .map((pz) => {
       const done = p.solved?.[pz.id];
@@ -1004,6 +1064,7 @@ async function leaveRoom() {
 function shareLink(code) {
   const url = new URL(location.href);
   url.search = '';
+  url.searchParams.set('chapter', CH);
   url.searchParams.set('room', code);
   return url.toString();
 }
@@ -1112,7 +1173,7 @@ function openFamily(prefill = '') {
 // ---------- the ending ----------
 
 function finale() {
-  const waitingFor = mp.players.filter((p) => p.online !== false && !p.solved?.p4);
+  const waitingFor = mp.players.filter((p) => p.online !== false && !p.solved?.[FINAL]);
   if (mp.active && waitingFor.length) return openWaiting();
   playEnding();
 }
@@ -1120,15 +1181,15 @@ function finale() {
 function openWaiting() {
   const box = el('div', 'waiting');
   const draw = () => {
-    const waitingFor = mp.players.filter((p) => p.online !== false && !p.solved?.p4);
+    const waitingFor = mp.players.filter((p) => p.online !== false && !p.solved?.[FINAL]);
     if (!waitingFor.length) {
       closeModal();
       playEnding();
       return;
     }
     box.replaceChildren();
-    box.append(el('h2', '', '🚂 Waiting for the crew'));
-    box.append(el('p', '', 'The door is open! The ending plays when everyone\'s aboard. Caboose rules.'));
+    box.append(el('h2', '', esc(chapter.waiting?.title ?? '🚂 Waiting for the crew')));
+    box.append(el('p', '', esc(chapter.waiting?.text ?? "The door is open! The ending plays when everyone's aboard. Caboose rules.")));
     const ul = el('ul', 'players');
     for (const p of mp.players) {
       ul.append(el('li', `player${p.online === false ? ' offline' : ''}`, `<div class="player-name">${esc(p.name)}</div><div class="player-chips">${chips(p)}</div>`));
@@ -1144,18 +1205,21 @@ function openWaiting() {
   modalRefresh = draw;
 }
 
-function powerMap() {
+function powerMap(lit = 1) {
   const dots = [
-    { x: 30, y: 30, label: 'Iron Goat', on: true },
+    { x: 30, y: 30, label: 'Iron Goat' },
     { x: 62, y: 44, label: 'The Coulee', side: 'right' },
     { x: 80, y: 62, label: '?' },
     { x: 55, y: 78, label: '?' },
     { x: 26, y: 66, label: '?' }
-  ];
+  ].map((d, i) => ({ ...d, on: i < lit }));
   const path = dots.map((d, i) => `${i ? 'L' : 'M'}${d.x} ${d.y}`).join(' ');
-  return `<svg class="power-map" viewBox="0 0 100 100" role="img" aria-label="Power map: the first dot, Iron Goat, is lit">
+  const litPath = dots.slice(0, lit).map((d, i) => `${i ? 'L' : 'M'}${d.x} ${d.y}`).join(' ');
+  const names = dots.filter((d) => d.on).map((d) => d.label).join(' and ');
+  return `<svg class="power-map" viewBox="0 0 100 100" role="img" aria-label="Power map: ${esc(names)} ${lit === 1 ? 'is' : 'are'} lit">
     <path d="M8 12 L92 12 L92 88 L8 88 Z" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="2 2"/>
     <path d="${path}" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="1.5 1.5"/>
+    ${lit > 1 ? `<path class="lit-line" d="${litPath}" fill="none" stroke-width="1.2"/>` : ''}
     ${dots
       .map(
         (d) => `<g class="${d.on ? 'lit' : 'unlit'}"><circle cx="${d.x}" cy="${d.y}" r="${d.on ? 3.4 : 2.4}"/>
@@ -1168,6 +1232,7 @@ function powerMap() {
 function playEnding() {
   state.ended = true;
   commit();
+  if (hooks) return hooks.playEnding();
   const box = el('div', 'ending');
   const stageEl = el('div', 'ending-stage');
   stageEl.style.backgroundImage = `url('${media('photos/caboose.jpg')}')`;
@@ -1210,14 +1275,15 @@ function playEnding() {
       stageEl.style.backgroundImage = '';
       stageEl.innerHTML = powerMap();
       text.classList.remove('shout');
-      text.innerHTML = '<strong>Chapter 1 complete!</strong> The power map lights its first dot. In ample time, too!<br><span class="next">Chapter 2: The Coulee, coming soon. Stay current.</span>';
+      text.innerHTML = '<strong>Chapter 1 complete!</strong> The power map lights its first dot. In ample time, too!<br><span class="next">Next stop, Chapter 2: Under Pressure. Stay current.</span>';
       skip.replaceWith(
         el('div', 'ending-buttons'),
       );
       const buttons = box.querySelector('.ending-buttons');
       buttons.append(
         button('Watch again', () => playEnding()),
-        button('Close', () => closeModal(), 'control primary')
+        button('Close', () => closeModal()),
+        button('Continue to Chapter 2 ▶', () => switchChapter(2), 'control primary')
       );
       audio.sparkle();
     }
@@ -1229,7 +1295,8 @@ function playEnding() {
 
 function openIntro() {
   const box = el('div', 'intro');
-  box.append(el('h2', '', 'Power Trip 🐐🚂'));
+  box.append(el('h2', '', `Power Trip ${chapter.emoji ?? '🐐🚂'}`));
+  box.append(el('p', 'intro-chapter', `Chapter ${CH}: ${esc(chapter.title)}`));
   box.append(el('p', 'lede', esc(chapter.intro)));
   box.append(
     el(
@@ -1244,6 +1311,11 @@ function openIntro() {
   );
   const row = el('div', 'intro-buttons');
   row.append(
+    button('Chapters', () => {
+      state.introSeen = true;
+      saveState(state);
+      openChapters();
+    }),
     button('Play with family', () => {
       state.introSeen = true;
       saveState(state);
@@ -1261,6 +1333,37 @@ function openIntro() {
   openModal('intro', box);
 }
 
+// ---------- chapters ----------
+
+function switchChapter(n) {
+  if (n === CH) return closeModal();
+  rememberChapter(n);
+  const url = new URL(location.href);
+  url.searchParams.set('chapter', n);
+  location.href = url.toString();
+}
+
+function openChapters() {
+  const box = el('div', 'chapters');
+  box.append(el('h2', '', '📖 Chapters'));
+  box.append(el('p', 'muted', 'Each chapter saves its own progress. Chapter and verse.'));
+  const list = el('div', 'chapter-list');
+  CHAPTERS.forEach((c, i) => {
+    const n = i + 1;
+    const done = chapterEnded(c);
+    list.append(
+      button(
+        `<img src="${media(`photos/${c.start}.jpg`)}" alt="" loading="lazy">
+         <span class="chapter-name"><small>Chapter ${n}${done ? ' ✓' : ''}</small>${esc(c.title)}</span>`,
+        () => switchChapter(n),
+        `chapter-card${n === CH ? ' here' : ''}`
+      )
+    );
+  });
+  box.append(list);
+  openModal('chapters', box);
+}
+
 // ---------- dev mode ----------
 
 const FAKE_NAMES = ['Anonycow', 'Anonymoose', 'Anonymom', 'Anonydod', 'Anonymil'];
@@ -1274,6 +1377,7 @@ function solveAll(upTo) {
 }
 
 function collectFor(pid) {
+  if (hooks) return hooks.collectFor(pid);
   const now = Date.now();
   if (pid === 'p1') {
     allFootprints.forEach((f, i) => (state.found[f.id] ||= now + i));
@@ -1306,7 +1410,7 @@ function renderDev() {
   for (const p of chapter.puzzles) {
     d.append(button(`${p.icon} ${state.solved[p.id] ? '✓' : 'solve'}`, () => {
       collectFor(p.id);
-      solve(p.id, { quiet: p.id !== 'p4' });
+      solve(p.id, { quiet: p.id !== FINAL });
     }, 'control small'));
   }
   const pick = el('select', 'select small');
@@ -1323,30 +1427,28 @@ function renderDev() {
   });
   d.append(pick);
   d.append(button('Clues', () => {
-    collectFor('p1');
-    collectFor('p2');
-    collectFor('p3');
-    collectFor('p4');
+    chapter.puzzles.forEach((p) => collectFor(p.id));
     commit();
     renderScene();
   }));
   d.append(button('+ player', () => {
     const name = FAKE_NAMES[mp.fakes.size % FAKE_NAMES.length];
-    mp.addFake({ name, area: 'Espresso Chalet', solved: {}, counts: { p1: 1 } });
+    mp.addFake({ name, area: chapter.areas[scenes.get(chapter.start).area], solved: {}, counts: { p1: 1 } });
     renderDrawer();
   }));
   d.append(button('Fakes ▶', () => {
+    const totals = hooks ? hooks.totals : { p1: allFootprints.length, p2: allSingers.length, p3: allPlates.length, p4: allNumbers.length };
     for (const [id, p] of mp.fakes) {
       const next = chapter.puzzles.find((pz) => !p.solved?.[pz.id]);
       if (!next) continue;
-      const area = { p1: 'Iron Goat Trail', p2: 'Tunnels', p3: 'Caboose', p4: 'Caboose' }[next.id];
-      mp.setFake(id, { solved: { ...p.solved, [next.id]: true }, area, counts: { p1: allFootprints.length, p2: allSingers.length, p3: allPlates.length, p4: allNumbers.length } });
+      const area = next.area ?? { p1: 'Iron Goat Trail', p2: 'Tunnels', p3: 'Caboose', p4: 'Caboose' }[next.id];
+      mp.setFake(id, { solved: { ...p.solved, [next.id]: true }, area, counts: totals });
     }
   }));
   d.append(button('Outlines', () => document.body.classList.toggle('outlines')));
   d.append(button('Reset', () => {
     clearState();
-    location.href = location.pathname + '?dev';
+    location.href = `${location.pathname}?dev&chapter=${CH}`;
   }));
 }
 
@@ -1364,7 +1466,7 @@ function setMusicButton() {
 function openReset() {
   const box = el('div', 'confirm');
   box.append(el('h2', '', 'Reset the game?'));
-  box.append(el('p', '', "This wipes your progress on this device: footprints, notebook, solved locks, everything. You'll start over at the Espresso Chalet."));
+  box.append(el('p', '', esc(chapter.reset ?? "This wipes your progress on this device: footprints, notebook, solved locks, everything. You'll start over at the Espresso Chalet.")));
   const row = el('div', 'confirm-buttons');
   row.append(
     button('Cancel', () => closeModal()),
@@ -1383,6 +1485,8 @@ $('btn-map').addEventListener('click', openMap);
 $('btn-hint').addEventListener('click', openHints);
 $('btn-family').addEventListener('click', () => openFamily());
 $('btn-reset').addEventListener('click', openReset);
+$('btn-chapter').textContent = `Chapter ${CH}: ${chapter.title} ▾`;
+$('btn-chapter').addEventListener('click', openChapters);
 $('btn-music').addEventListener('click', () => {
   state.music = state.music === false;
   audio.unlock();
@@ -1410,15 +1514,12 @@ document.addEventListener('keydown', (e) => {
 });
 
 if (DEV) {
-  window.powerTrip = { state: () => state, chapter, mp, solve, go, goatMarkers };
+  window.powerTrip = { state: () => state, chapter, mp, solve, go, goatMarkers, hooks };
 }
 
 setMusicButton();
 renderScene();
-caption((() => {
-  const s = scenes.get(state.scene);
-  return s.dark && !has('flashlight') ? s.darkText : s.text;
-})());
+caption(sceneText(scenes.get(state.scene)));
 renderInventory();
 renderDrawer();
 renderDev();

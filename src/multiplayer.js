@@ -2,7 +2,7 @@
 // the browsers to each other. Each player shares only their own progress summary.
 const APP_ID = 'andrewmacheret/power-trip-escape-game';
 
-export function createMultiplayer({ onChange }) {
+export function createMultiplayer({ onChange, chapter = 'chapter1' }) {
   let room = null;
   let progress = null;
   let mine = null;
@@ -25,7 +25,7 @@ export function createMultiplayer({ onChange }) {
     emit({});
     try {
       const { joinRoom } = await import('trystero');
-      room = joinRoom({ appId: APP_ID }, `chapter1-${roomCode}`);
+      room = joinRoom({ appId: APP_ID }, `${chapter}-${roomCode}`);
       mine = summary;
       progress = room.makeUserState('progress', summary);
       unsubscribe.push(

@@ -11,8 +11,13 @@ import {
   plates,
   signCell,
   singers,
-  tunnelWord
+  tunnelWord,
+  startToggles,
+  pressToggle,
+  toggleBits,
+  generatorStatus
 } from '../src/lib.js';
+import { storageKey, pickChapter } from '../src/state.js';
 
 const root = new URL('../', import.meta.url);
 const chapter = JSON.parse(readFileSync(new URL('src/chapter1.json', root), 'utf8'));
@@ -114,4 +119,81 @@ test('every scene can be reached from the start', () => {
     }
   }
   assert.deepEqual([...seen].sort(), [...sceneIds].sort());
+});
+
+// ---------- Chapter 2: Under Pressure ----------
+
+const ch2 = JSON.parse(readFileSync(new URL('src/chapter2.json', root), 'utf8'));
+const press = (group, presses) => presses.reduce((on, n) => pressToggle(group, on, n).on, startToggles(group));
+
+test('toggle links: flips drag neighbours, stuck wheels refuse, leaks start open', () => {
+  const group = { toggles: [{ flips: [2] }, { stuck: true }, { startsOpen: true }] };
+  assert.deepEqual(startToggles(group), [false, false, true]);
+  assert.deepEqual(pressToggle(group, [false, false, true], 1), { on: [true, true, true], moved: [1, 2], stuck: false });
+  assert.deepEqual(pressToggle(group, [true, true, true], 2), { on: [true, true, true], moved: [], stuck: true });
+  assert.deepEqual(pressToggle(group, [true, true, true], 3).on, [true, true, false]);
+  assert.deepEqual(pressToggle(group, [true, true, true], 9).on, [true, true, true]);
+});
+
+test('the falls need the hidden fifth channel: 1, 3, then 5', () => {
+  const falls = ch2.toggles.falls;
+  assert.equal(toggleBits(press(falls, [1, 3])), '11110');
+  assert.ok(!checkAnswer(ch2.locks.falls, '11110'), 'four channels is not enough');
+  assert.ok(checkAnswer(ch2.locks.falls, toggleBits(press(falls, [1, 3, 5]))));
+  // with only the four visible channels, no combination ever reaches all five flowing
+  for (let mask = 0; mask < 16; mask++) {
+    const presses = [1, 2, 3, 4].filter((n) => mask & (1 << (n - 1)));
+    assert.ok(!checkAnswer(ch2.locks.falls, toggleBits(press(falls, presses))), `presses ${presses}`);
+  }
+});
+
+test('the valve board opens with 8, 2, 7, 5, 4 and runs every generator', () => {
+  const valves = ch2.toggles.valves;
+  assert.deepEqual(generatorStatus(valves, startToggles(valves)), ['on', 'off', 'off', 'on', 'over', 'off', 'off', 'on']);
+  assert.equal(pressToggle(valves, startToggles(valves), 6).stuck, true);
+  const open = press(valves, [8, 2, 7, 5, 4]);
+  assert.equal(toggleBits(open), '01010110');
+  assert.ok(checkAnswer(ch2.locks.valves, toggleBits(open)));
+  assert.deepEqual(generatorStatus(valves, open), Array(8).fill('on'));
+});
+
+test('the blueprint pipes and shift-log pages agree with the valve routing', () => {
+  const { route, running } = ch2.toggles.valves;
+  assert.deepEqual(ch2.blueprint.pipes.map((p) => [p.from, p.to]), route.map((g, i) => [i + 1, g]));
+  const pages = ch2.scenes.flatMap((s) => s.hotspots).filter((h) => h.page).map((h) => h.page).sort();
+  const dark = running.map((r, i) => !r && `G${i + 1}`).filter(Boolean);
+  assert.deepEqual(pages, dark);
+  assert.deepEqual(dark, ['G2', 'G3', 'G6', 'G7']);
+});
+
+test('chapter 2 scenes link up, have media and hints, and are all reachable', () => {
+  const ids = new Set(ch2.scenes.map((s) => s.id));
+  const seen = new Set([ch2.start]);
+  const queue = [ch2.start];
+  while (queue.length) {
+    const id = queue.shift();
+    for (const e of ch2.scenes.find((x) => x.id === id).exits) {
+      assert.ok(ids.has(e.to), `exit to ${e.to}`);
+      if (e.lock) assert.ok(e.lockText && ch2.puzzles.some((p) => p.id === e.lock), `${e.to} lock`);
+      if (!seen.has(e.to)) {
+        seen.add(e.to);
+        queue.push(e.to);
+      }
+    }
+  }
+  assert.deepEqual([...seen].sort(), [...ids].sort());
+  for (const s of ch2.scenes) {
+    assert.ok(ch2.areas[s.area], `${s.id} area`);
+    assert.ok(existsSync(media(`photos/${s.id}.jpg`)), `${s.id} photo`);
+    for (const h of s.hotspots) if (h.type === 'look') assert.ok(h.text, `${s.id}/${h.id} text`);
+  }
+  for (const p of ch2.puzzles) assert.equal(p.hints.length, 3, `${p.id} hints`);
+});
+
+test('each chapter keeps its own save, and the URL picks the chapter', () => {
+  assert.equal(storageKey(chapter), 'power-trip:v2');
+  assert.equal(storageKey(ch2), 'power-trip:chapter2:v1');
+  assert.equal(pickChapter('2', 2), 2);
+  assert.equal(pickChapter('9', 2), 1);
+  assert.equal(pickChapter(null, 2), 1);
 });
